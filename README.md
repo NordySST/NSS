@@ -25,6 +25,8 @@ As fases seguintes (relacionamentos e contrato, economia e vida, profundidade, p
 
 ## Como jogar
 
+- **Jogar agora (versão publicada):** https://claude.ai/artifact/HNa4DThspxVgRF1W4ejLQs
+  (página privada: só abre para quem tiver acesso; para outras pessoas, compartilhe pelo menu da página)
 - **No navegador:** abra `index.html` (ou sirva a pasta por HTTP para usar como PWA instalável/offline).
 - **Arquivo único:** `python3 tools/build.py` gera `dist/rumo-a-gloria.html`.
 
