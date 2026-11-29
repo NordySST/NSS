@@ -11,6 +11,10 @@ var STR = {
     wage: 'Salário', goalBonus: 'Bônus por gol', assistBonus: 'Bônus por assistência', total: 'Total',
     goals: 'Gols', assists: 'Assistências', passes: 'Passes', chances: 'Chances', rating: 'Nota', motm: 'Craque do Jogo',
     apps: 'Jogos', age: 'Idade', value: 'Valor de mercado', club: 'Clube', delete: 'Apagar carreira',
+    love: 'Namorada(o)', spons: 'Patrocinadores', happiness: 'Felicidade', captain: 'Capitão', boos: 'Vaias da torcida',
+    contract: 'Contrato', table: 'Tabela', calendar: 'Calendário', transfers: 'Transferências', national: 'Seleção',
+    achievements: 'Conquistas', retire: 'Aposentar', renegotiate: 'Renegociar', requestTransfer: 'Pedir transferência',
+    matchesLeft: 'Partidas restantes', stop: 'Parar e aceitar', titles: 'Títulos', ncup: 'Copa nacional', ccup: 'Copa continental',
   },
   passWords: { simple: 'SIMPLES', good: 'BOM', great: 'ÓTIMO', stunning: 'ESPETACULAR' },
   headlines: {
@@ -75,6 +79,34 @@ var STR = {
       ['#ps-rels', 'Como técnico, time e torcida reagiram.'],
       ['#ps-pay', 'Pagamento: salário + bônus por gol e assistência.'],
     ],
+    social: [
+      ['#so-boss', 'Toque numa pessoa para socializar (memória). Custa 20% de energia.'],
+      ['.happy', 'Felicidade: média das relações + estilo de vida.'],
+      ['#so-love', 'Quem não recebe atenção cai um pouco a cada partida.'],
+    ],
+    memory: [
+      ['#mem-grid', 'Memorize os ícones. As cartas viram e são embaralhadas: siga com os olhos e ache 2 pares em 2 tentativas.'],
+      ['#mem-ring', 'Tempo restante.'],
+      ['#mem-tries', 'Tentativas. 2 pares = +8, 1 par = +4, nenhum = +1.'],
+    ],
+    career_contract: [
+      ['#cc-card', 'Seu contrato: salário por jogo, bônus por gol, bônus por assistência e partidas restantes.'],
+      ['#cc-reneg', 'Renegociar: disponível quando você subiu de nível desde o contrato e o técnico está em 60% ou mais. Pedir antes disso irrita o técnico.'],
+      ['#cc-transfer', 'Pedir transferência: o técnico perde 10% e chegam propostas em 1 a 3 partidas.'],
+    ],
+    career_table: [
+      ['.tsel', 'Escolha o país, a divisão ou as copas (🏺 nacional, 🌐 continental).'],
+      ['#tscroll', 'Verde: sobe ou vai para a copa continental. Vermelho: desce. Arraste para rolar.'],
+    ],
+    career_calendar: [['#tscroll', 'Seus jogos da temporada: 🏆 liga, 🏺 copa nacional, 🌐 copa continental.']],
+    career_transfers: [['.cbody', 'Propostas: força do clube, país, divisão e contrato oferecido. ✔ aceita, ✖ recusa.']],
+    hilo: [
+      ['#hl-card', 'A próxima carta (1 a 11) é maior ou menor?'],
+      ['#hl-arrows', 'Aposte: ▲ maior, ▼ menor. Carta igual não conta.'],
+      ['#hl-ladder', 'Cada acerto sobe um degrau de bônus no contrato.'],
+      ['#hl-boss', 'Cada erro irrita o técnico (−4%). Abaixo de 40% a negociação acaba.'],
+      ['#hl-stop', 'Parar e aceitar o que já conquistou.'],
+    ],
     profile: [
       ['#pf-skills', 'Suas habilidades (0 a 60).'],
       ['#pf-stats', 'Estatísticas da carreira.'],
@@ -84,5 +116,8 @@ var STR = {
     train: 'Cada sessão custa 40% de energia e tem 3 tentativas. Acertar na 1ª = ★★★ (+3), na 2ª = ★★ (+2), na 3ª = ★ (+1). Acima de 30 a habilidade só sobe com ★★★. Habilidades sem treino por várias partidas começam a cair. A partir do nível 15 aparece vento.',
     moment: 'Passes: menos de 15 m ou para trás = Simples; 15 m = Bom; 20 m = Ótimo; 30 m = Espetacular. Com Visão 25+ você vê quem está impedido (bandeira).',
     match: 'O técnico valoriza empenho e passes e não gosta de chances desperdiçadas. O time gosta de passes e assistências. A torcida gosta de gols, empenho e principalmente vitórias.',
+    social: 'Relações abaixo de certos níveis têm consequências: técnico abaixo de 40% te deixa no banco; com técnico em 80% ou mais por 5 jogos você vira capitão; torcida abaixo de 30% vaia nos jogos em casa (a mira treme mais). Boas atuações contam como atenção para técnico, time e torcida.',
+    hilo: 'Escada: 2 acertos = +1 salário; 3 = +1 salário e +1 bônus por gol; 4 = +2 salário, +1 gol, +1 assistência; 5 = +3 salário, +2 gol, +1 assistência. Os valores são multiplicados conforme o seu Star Rating.',
+    career_table: 'Liga: 3 sobem e 3 descem. Os 4 primeiros da 1ª divisão de cada país jogam a copa continental na temporada seguinte. Copa nacional: mata-mata com todas as divisões; empate vai para os pênaltis.',
   },
 };

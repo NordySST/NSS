@@ -4,7 +4,9 @@ Jogo de carreira de futebol para celular: você controla **um único atleta**, c
 semiprofissional da divisão mais baixa e tenta virar uma estrela. Tela cheia, paisagem, quase sem texto
 (ícones, barras e números) e botão **?** com ajuda em todas as telas. Todos os clubes e marcas são fictícios.
 
-## Status: Fase 1 (núcleo)
+## Status: Fases 1 e 2
+
+### Fase 1 (núcleo)
 
 - Criação do jogador (nome, gênero, país, aparência, posição)
 - Hub com Star Rating, dinheiro, energia, relacionamentos (técnico, time, torcida) e próximo jogo
@@ -21,7 +23,23 @@ semiprofissional da divisão mais baixa e tenta virar uma estrela. Tela cheia, p
 - Liga com 4 divisões × 18 clubes, turno e returno, acesso/rebaixamento de 3
 - 3 slots de save (versionado), PWA instalável e offline
 
-As fases seguintes (relacionamentos e contrato, economia e vida, profundidade, polimento) seguem a especificação.
+### Fase 2 (relações e contrato)
+
+- 5 relacionamentos (técnico, time, torcida, namorada(o), patrocinadores) que caem sem atenção; boas
+  atuações contam como atenção para técnico, time e torcida; felicidade
+- Social: minigame da memória (4×4, embaralha, 2 pares em 2 tentativas; +8/+4/+1; custa 20% de energia)
+- Titular/reserva (técnico abaixo de 40% ou energia baixa), capitania (técnico ≥ 80% por 5 jogos),
+  vaias em casa com torcida abaixo de 30% (mira treme mais)
+- Contrato (salário, bônus por gol/assistência, partidas restantes) baseado só no Star Rating;
+  renegociação Hi-Lo com escada de bônus, erro custa 4% do técnico, ✋ para aceitar; renovação ao vencer
+- Transferências: propostas no fim da temporada e na janela do meio, pedido de transferência (técnico −10%),
+  ao mudar de clube técnico/time/torcida reiniciam em 60/40/40
+- 6 países × 4 divisões × 18 clubes, tabela com acesso/rebaixamento de 3, copa nacional (mata-mata com
+  todas as divisões, pênaltis no empate) e copa continental (top 4 de cada país, grupos + mata-mata)
+- Carreira: abas Contrato, Tabela (por país/divisão e copas), Calendário e Transferências
+- Save versão 2 com migração automática dos saves da Fase 1
+
+As fases seguintes (economia e vida, profundidade, polimento) seguem a especificação.
 
 ## Como jogar
 
@@ -33,8 +51,8 @@ As fases seguintes (relacionamentos e contrato, economia e vida, profundidade, p
 ## Testes
 
 `npm test` (ou `node --test tests/*.test.js`) roda os testes unitários dos sistemas: energia, ganho de
-habilidade, declínio, pagamento, Star Rating, classificação de passe, tabela e calendário da liga, e uma
-simulação de 10 partidas.
+habilidade, declínio, pagamento, Star Rating, classificação de passe, tabela, calendário, copas, temporada
+completa, relações, capitania, renegociação e Hi-Lo, transferências e migração do save.
 
 ## Estrutura
 

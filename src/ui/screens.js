@@ -2,9 +2,11 @@
 var G = null;   // GameState da carreira aberta
 
 var REL = {
-  boss: { icon: '🧑‍🏫', color: '#42a5f5' },
-  team: { icon: '🎽', color: '#66bb6a' },
-  fans: { icon: '📣', color: '#ffa726' },
+  boss: { icon: '🧑‍🏫', face: '🧑‍🏫', color: '#42a5f5' },
+  team: { icon: '🎽', face: '👥', color: '#66bb6a' },
+  fans: { icon: '📣', face: '🙌', color: '#ffa726' },
+  love: { icon: '💗', face: '💑', color: '#f06292' },
+  spons: { icon: '💲', face: '🤝', color: '#ffca28' },
 };
 var SK_COLOR = { pace: '#26c6da', power: '#ef5350', technique: '#ab47bc', vision: '#ffca28', freekick: '#66bb6a' };
 
@@ -87,7 +89,7 @@ var Screens = {
     const p = G.player, need = Progression.xpToNext(p.star);
     return `<div class="topbar">
       <button class="tb-avatar" onclick="Screens.profile()" data-tip="${STR.icons.profile}">${UI.avatar(p.look, 46, p.gender)}</button>
-      <div class="tb-name"><b>${Util.esc(p.name)}</b><button class="gender" onclick="G.player.gender=G.player.gender==='m'?'f':'m';Save.write(G);Screens.hub()">${p.gender === 'm' ? '♂' : '♀'}</button></div>
+      <div class="tb-name">${p.captain ? `<span class="captain" data-tip="${STR.icons.captain}">©</span>` : ''}<b>${Util.esc(p.name)}</b><button class="gender" onclick="G.player.gender=G.player.gender==='m'?'f':'m';Save.write(G);Screens.hub()">${p.gender === 'm' ? '♂' : '♀'}</button></div>
       <div id="hub-star" class="tb-item" data-tip="${STR.icons.star}"><span class="gold">⭐ ${p.star}</span>${UI.bar(p.xp, need, '#ffd54f', 'star-bar', 'thin')}</div>
       <div id="hub-money" class="tb-item" data-tip="${STR.icons.money}"><span class="money">🪙 ${Util.fmt(p.money)}</span></div>
       <div id="hub-energy" class="tb-item energy" data-tip="${STR.icons.energy}"><span>⚡</span>${UI.bar(p.energy, 100, p.energy < BALANCE.energy.reserveThreshold ? '#ff5252' : '#ffee58', 'energy-bar')}<b>${Math.round(p.energy)}%</b></div>
@@ -96,15 +98,18 @@ var Screens = {
 
   hub(after) {
     if (!G) return Screens.menu();
+    if (!State.nextFixture(G)) { Career.advance(G); Save.write(G); }   // o clube não joga nesta data
     const p = G.player, club = State.club(G), fx = State.nextFixture(G);
-    const div = State.division(G);
+    const div = State.division(G), date = League.date(G.world), comp = date.kind;
+    const compLabel = comp === 'league' ? `${TIER_ICON[club.tier]} ${Util.esc(div.name)}` : comp === 'ncup' ? '🏺' : '🌐';
     const home = fx && fx.h === p.clubId, opp = fx && G.world.clubs[home ? fx.a : fx.h];
     const reserve = Energy.isReserve(G);
-    const nav = [['train', '🏃', true], ['social', '🤝', false], ['shop', '🛒', false], ['life', '🏠', false], ['career', '📋', false], ['extras', '🎰', false]];
+    const nav = [['train', '🏃', true], ['social', '🤝', true], ['shop', '🛒', false], ['life', '🏠', false], ['career', '📋', true], ['extras', '🎰', false]];
+    const bang = { career: Career.pending(G) };
     UI.show(`
       ${Screens.topBar()}
       <div class="hub-body">
-        <div id="hub-rels" class="rels">${Object.entries(REL).map(([k, r]) => UI.vbar(p.rel[k], r.color, 'rel-' + k, r.icon, STR.icons[k])).join('')}</div>
+        <div id="hub-rels" class="rels">${Object.entries(REL).map(([k, r]) => `<button class="rel-btn" onclick="Screens.social('${k}')">${UI.vbar(p.rel[k], r.color, 'rel-' + k, r.icon, STR.icons[k])}</button>`).join('')}</div>
         <div class="hub-center">
           <div class="match-card">
             <div class="mc-teams">
@@ -112,14 +117,14 @@ var Screens = {
               <div class="mc-vs">VS</div>
               <div class="mc-team">${UI.crest(home ? opp : club, 92)}</div>
             </div>
-            <div class="mc-info"><span data-tip="${STR.icons.league}">🏆 ${Util.esc(div.name)}</span><span data-tip="${home ? STR.icons.home : STR.icons.away}">${home ? '🏠' : '✈'}</span>
-              <span>📅 ${G.world.round + 1}/${League.roundsInSeason(G.world)}</span></div>
+            <div class="mc-info"><span data-tip="${STR.icons[comp]}">${COMP_ICON[comp]} ${compLabel}</span><span data-tip="${home ? STR.icons.home : STR.icons.away}">${home ? '🏠' : '✈'}</span>
+              <span data-tip="${STR.icons.calendar}">📅 ${G.world.dateIdx + 1}/${G.world.schedule.length}</span>${Rel.boos(G, home) ? `<span data-tip="${STR.icons.boos}">👎</span>` : ''}</div>
             <button id="hub-play" class="btn-main play" onclick="Screens.prematch()">▶</button>
           </div>
           ${reserve ? `<div class="reserve-band">RESERVA</div>` : ''}
         </div>
       </div>
-      <div class="nav">${nav.map(([k, i, on]) => `<button id="nav-${k}" class="nav-btn ${on ? '' : 'nav-locked'}" data-tip="${STR.icons[k]}" onclick="${on ? `Screens.${k}()` : `UI.toast('🔒','${STR.icons.locked}')`}">${i}${on ? '' : '<span class="lock">🔒</span>'}</button>`).join('')}</div>`, 'hub');
+      <div class="nav">${nav.map(([k, i, on]) => `<button id="nav-${k}" class="nav-btn ${on ? '' : 'nav-locked'}" data-tip="${STR.icons[k]}" onclick="${on ? `Screens.${k}()` : `UI.toast('🔒','${STR.icons.locked}')`}">${i}${on ? '' : '<span class="lock">🔒</span>'}${bang[k] ? '<span class="bang">!</span>' : ''}</button>`).join('')}</div>`, 'hub');
     if (after) after();
   },
 
@@ -130,7 +135,9 @@ var Screens = {
       ${Screens.topBar()}
       <div class="profile">
         <div class="pf-left">${UI.avatar(p.look, 170, p.gender)}<div class="pf-boot" style="background:${p.look.boot}">👟</div>
-          <div class="pf-tags"><span>${C.flag}</span><span>🎂 ${p.age}</span>${UI.crest(club, 40)}<span>${p.pos === 'ATA' ? '⚽' : '🔁'}</span></div></div>
+          <div class="pf-tags"><span>${C.flag}</span><span>🎂 ${p.age}</span>${UI.crest(club, 40)}<span>${p.pos === 'ATA' ? '⚽' : '🔁'}</span>${p.captain ? '<span class="captain">©</span>' : ''}</div>
+          <div class="pf-happy" data-tip="${STR.icons.happiness}">😊 ${UI.bar(Rel.happiness(G), 100, '#f48fb1')}</div>
+          <div class="trophies" data-tip="${STR.icons.titles}">${(p.trophies || []).map(t => `<span>${t.kind === 'league' ? '🏆' : t.kind === 'ncup' ? '🏺' : '🌐'}</span>`).join('') || '<span class="dim">🏆</span>'}</div></div>
         <div id="pf-skills" class="pf-skills">${SKILLS.map(k => `<div class="sk-row" data-tip="${STR.icons[k]}"><span class="sk-icon">${Drills.icons[k]}</span>${UI.bar(p.skills[k], 60, SK_COLOR[k])}<b>${p.skills[k]}</b></div>`).join('')}</div>
         <div id="pf-stats" class="pf-stats">
           ${[['👕', p.stats.apps, 'apps'], ['⚽', p.stats.goals, 'goals'], ['🅰', p.stats.assists, 'assists'], ['🔁', p.stats.passes, 'passes'], ['🏅', p.stats.motm, 'motm'], ['💎', '🪙 ' + Util.fmt(Progression.marketValue(G)), 'value']]
@@ -191,7 +198,7 @@ var Screens = {
       <div class="prematch">
         <div class="pm-teams">
           <div class="pm-team">${UI.crest(H, 110)}${UI.bar(H.strength, 100, H.id === p.clubId ? '#66bb6a' : '#ef5350')}<b>${H.strength}</b></div>
-          <div class="pm-mid"><span>🏆</span><span>${fx.h === p.clubId ? '🏠' : '✈'}</span><span>${weather}</span>${reserve ? '<span class="pm-res" data-tip="RESERVA">🪑</span>' : ''}</div>
+          <div class="pm-mid"><span data-tip="${STR.icons[League.date(G.world).kind]}">${COMP_ICON[League.date(G.world).kind]}${fx.ko ? '⚔' : ''}</span><span>${fx.h === p.clubId ? '🏠' : '✈'}</span><span>${weather}</span>${reserve ? '<span class="pm-res" data-tip="RESERVA">🪑</span>' : ''}${p.captain ? '<span class="captain">©</span>' : ''}${Rel.boos(G, fx.h === p.clubId) ? `<span data-tip="${STR.icons.boos}">👎</span>` : ''}</div>
           <div class="pm-team">${UI.crest(A, 110)}${UI.bar(A.strength, 100, A.id === p.clubId ? '#66bb6a' : '#ef5350')}<b>${A.strength}</b></div>
         </div>
         <div class="pm-controls">
@@ -207,6 +214,7 @@ var Screens = {
 
   // ================= PARTIDA =================
   startMatch() {
+    Career.autoRenewIfExpired(G);
     const p = G.player, fx = State.nextFixture(G);
     const m = Match.create(G, fx, { scheme: p.scheme, effort: p.effort });
     m.weather = Screens._weather;
@@ -325,7 +333,7 @@ var Screens = {
     const host = document.getElementById('mt-moment');
     host.hidden = false;
     const my = G.world.clubs[G.player.clubId], opp = G.world.clubs[m.mySide === 0 ? m.fixture.a : m.fixture.h];
-    const ctxInfo = { oppStrength: opp.strength, myColors: [my.c1, my.c2], oppColors: [opp.c1, opp.c2] };
+    const ctxInfo = { oppStrength: opp.strength, myColors: [my.c1, my.c2], oppColors: [opp.c1, opp.c2], boos: m.boos };
     const runOne = (mo) => {
       const n0 = m.events.length;
       const done = (res) => {
@@ -356,7 +364,7 @@ var Screens = {
     const headline = Util.fill(RNG.pick(pool), { n: name });
     UI.show(`
       <div class="post">
-        <div class="ps-score">${UI.crest(H, 70)}<b>${s.score[0]} × ${s.score[1]}</b>${UI.crest(A, 70)}</div>
+        <div class="ps-score"><span class="ps-comp">${COMP_ICON[s.competition]}</span>${UI.crest(H, 70)}<b>${s.score[0]} × ${s.score[1]}</b>${UI.crest(A, 70)}${s.ko ? `<span class="ps-ko">${s.pens ? '🥅' : ''}${s.advanced ? '✅' : '❌'}</span>` : ''}</div>
         <div class="ps-headline">📰 ${Util.esc(headline)}</div>
         <div class="ps-grid">
           <div id="ps-rating" class="ps-box">
@@ -388,6 +396,8 @@ var Screens = {
     setTimeout(() => UI.float('#ps-total', '+' + s.pay.total, true), 1100);
     Object.keys(s.decayed).forEach((k, i) => setTimeout(() => UI.toast(Drills.icons[k] + '↓', STR.icons[k] + ' −1'), 1600 + i * 400));
     if (s.levels) setTimeout(() => Screens.levelUp(s.starAfter), 1500);
+    if (s.captain === 'new') setTimeout(() => UI.toast('©', STR.icons.captain), 2200);
+    if (s.window && !s.season) setTimeout(() => UI.toast('✈', '+' + s.window), 2600);
     void moneyBefore;
   },
   levelUp(level) {
@@ -405,12 +415,14 @@ var Screens = {
     Screens.hub(() => {
       UI.animateBar('#energy-bar', e0, G.player.energy, 100);
       if (s && s.season) {
-        const champ = G.world.clubs[s.season.champions[G.world.clubs[G.player.clubId].tier]] || null;
-        UI.popup(`<div class="pop-icon">🏁</div><div class="season-pos">${s.season.pos}º</div>${champ ? `<div class="row-center">🏆 ${UI.crest(champ, 48)}</div>` : ''}<div class="row-center">🎂 ${G.player.age}</div><button class="btn-main" onclick="UI.closePopup()">✔</button>`);
+        const S = s.season;
+        UI.popup(`<div class="pop-icon">🏁</div>
+          <div class="season-pos">${TIER_ICON[S.tier]} ${S.pos}º ${S.moved === 'up' ? '<span class="okc">⬆</span>' : S.moved === 'down' ? '<span class="noc">⬇</span>' : ''}</div>
+          ${S.trophies.length ? `<div class="row-center big">${S.trophies.map(t => t.kind === 'league' ? '🏆' : t.kind === 'ncup' ? '🏺' : '🌐').join(' ')}</div>` : ''}
+          <div class="row-center">🎂 ${S.age} ${S.offers ? `· ✈ ${S.offers}` : ''}</div>
+          <div class="row-center"><button class="btn-main" onclick="UI.closePopup()">✔</button>${S.offers ? `<button class="btn-main" onclick="UI.closePopup();Screens.career('transfers')">✈</button>` : ''}</div>`, { locked: true });
       }
     });
   },
 
-  // botões ainda bloqueados (próximas fases)
-  social() { UI.toast('🔒', STR.icons.locked); },
 };

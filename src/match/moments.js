@@ -3,6 +3,7 @@
 var Moments = {
   run(host, type, g, ctxInfo, onDone) {
     const pr = Skills.params(g), look = g.player.look;
+    if (ctxInfo.boos) pr.shake *= BALANCE.relationships.boosShake;   // vaias da torcida em casa
     const q = Util.clamp(ctxInfo.oppStrength / 100, 0.15, 0.95);   // dificuldade vem da força do adversário
     const myColors = ctxInfo.myColors, oppColors = ctxInfo.oppColors;
     host.innerHTML = `

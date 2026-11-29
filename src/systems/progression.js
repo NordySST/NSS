@@ -17,9 +17,9 @@ var Progression = {
     const D = BALANCE.relDelta;
     const passes = perf.passes.simple + perf.passes.good + perf.passes.great + perf.passes.stunning;
     const good = perf.passes.good + perf.passes.great + perf.passes.stunning;
-    if (!perf.played) return { boss: -1, team: 0, fans: result > 0 ? 1 : result < 0 ? -1 : 0 };
+    if (!perf.played) return { boss: 0, team: 0, fans: result > 0 ? 1 : result < 0 ? -1 : 0 };
     return {
-      boss: Math.round(D.boss.effort[perf.effort - 1] + good * D.boss.pass + perf.wasted * D.boss.wasted + perf.fails * D.boss.fail),
+      boss: Math.round(D.boss.effort[perf.effort - 1] + D.boss.played + good * D.boss.pass + perf.wasted * D.boss.wasted + perf.fails * D.boss.fail),
       team: Math.round(passes * D.team.pass + perf.assists * D.team.assist + perf.greedy * D.team.greedyShot + perf.lost * D.team.lostBall),
       fans: Math.round(D.fans.effort[perf.effort - 1] + perf.goals * D.fans.goal + (result > 0 ? D.fans.win : result < 0 ? D.fans.loss : D.fans.draw)),
     };
@@ -27,20 +27,12 @@ var Progression = {
 
   applyRel(g, deltas) {
     const out = {};
-    for (const k in deltas) {
-      const before = g.player.rel[k];
-      g.player.rel[k] = Util.clamp(before + deltas[k], 0, 100);
-      out[k] = g.player.rel[k] - before;
-    }
+    for (const k in deltas) out[k] = Rel.add(g, k, deltas[k]);
     return out;
   },
 
   // decaimento leve de quem não recebeu atenção (aplicado antes dos ganhos da partida)
-  decayRel(g) {
-    if (!BALANCE.relationships.decayEnabled) return;
-    const d = BALANCE.relationships.decayPerMatch;
-    for (const k in g.player.rel) g.player.rel[k] = Util.clamp(g.player.rel[k] - d, 0, 100);
-  },
+  decayRel(g) { return Rel.decay(g); },
 
   // XP vem da combinação de técnico + time + torcida
   xpFrom(deltas, perf) {

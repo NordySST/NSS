@@ -5,7 +5,7 @@ var BALANCE = {
     age: 16, money: 10, energy: 100, wage: 1, goalBonus: 1, assistBonus: 0, starRating: 1,
     skills: { pace: 8, power: 8, technique: 6, vision: 6, freekick: 4 },
     positionBonus: { ATA: { power: 3, freekick: 1 }, MEI: { vision: 3, technique: 1 } },
-    rel: { boss: 55, team: 45, fans: 40 },
+    rel: { boss: 55, team: 45, fans: 40, love: 50, spons: 40 },
     contractMatches: 34,
   },
   skills: {
@@ -23,14 +23,19 @@ var BALANCE = {
   energy: {
     trainCost: 40, socialCost: 20, eventCost: 25, baseRecovery: 25, reserveThreshold: 45,
     effortMult: [0.6, 1.0, 1.5],
-    matchDrainPerMin: 0.34,   // por minuto em campo, antes dos multiplicadores
-    momentCost: 2,            // por lance, multiplicado pelo dreno do Pace
+    matchDrainPerMin: 0.3,    // por minuto em campo, antes dos multiplicadores
+    momentCost: 1.2,          // por lance, multiplicado pelo dreno do Pace
     lowEnergyShake: 0.8,      // tremido extra da mira com energia 0
   },
   relationships: {
     bossReserveBelow: 40, renegotiateMinBoss: 60, hiloFailPenalty: 4, askTooEarlyPenalty: 3,
     transferRequestPenalty: 10, decayPerMatch: 1.5,
-    decayEnabled: false,   // liga na Fase 2, junto com o Social (que compensa a queda)
+    decayEnabled: true,          // quem não recebe atenção (Social) cai um pouco a cada partida
+    captainBoss: 80, captainMatches: 5, captainLoseBelow: 60,
+    boosFansBelow: 30, boosShake: 1.6,          // torcida baixa vaia em casa: mira treme mais
+    loveLowDilemma: 20, sponsLoseBelow: 25,     // efeitos usados nas fases 3 e 4
+    newClub: { boss: 60, team: 40, fans: 40 },
+    happiness: { boss: 0.2, team: 0.2, fans: 0.2, love: 0.3, spons: 0.1, lifestyleWeight: 0.3, lifestyleStart: 50 },
   },
   passRating: { good: 15, great: 20, stunning: 30 },
   match: {
@@ -55,12 +60,28 @@ var BALANCE = {
     chance: 0.15, fail: -0.35, effort: [-0.2, 0, 0.25], win: 0.2, loss: -0.2,
   },
   relDelta: {
-    boss: { effort: [-1, 1, 3], pass: 0.8, wasted: -1.5, fail: -0.5 },
-    team: { pass: 0.8, assist: 4, greedyShot: -3, lostBall: -2 },
+    boss: { effort: [-1, 1, 3], played: 1, pass: 0.8, wasted: -1.5, fail: -0.5 },
+    team: { pass: 1, assist: 4, greedyShot: -3, lostBall: -1 },
     fans: { effort: [0, 1, 2], goal: 4, win: 5, draw: 1, loss: -3 },
   },
   star: { max: 100, xpBase: 20, xpPerLevel: 4, xpPerMatch: 2 },
   pay: { },
+  // contrato base: depende SÓ do Star Rating atual
+  contract: {
+    wage: [1, 0.5, 1.35], goalBonus: [1, 0.25, 1.2], assistBonus: [0, 0.15, 1.2],   // [base, fator, expoente]
+    matches: 34, renewAtZero: true,
+    hilo: { rounds: 5, cardMin: 1, cardMax: 11,
+      ladder: [null, { wage: 0, goal: 0, assist: 0 }, { wage: 1, goal: 0, assist: 0 }, { wage: 1, goal: 1, assist: 0 }, { wage: 2, goal: 1, assist: 1 }, { wage: 3, goal: 2, assist: 1 }],
+      factorPerStars: 10 },
+  },
+  transfers: {
+    midSeasonAfterRound: 16, offersMin: 0, offersMax: 3, foreignFromStar: 15,
+    targetStrength: [22, 0.75], fansWeight: 0.12, spread: 12, requestDelay: [1, 3],
+  },
+  social: { cost: 20, grid: 16, showSeconds: 2, swaps: 6, swapMs: 380, tapSeconds: 9, gain: [1, 4, 8] },
+  cups: {
+    nationalAfter: [2, 6, 10, 15, 20, 25, 30], continentalAfter: [4, 8, 12, 17, 22, 27, 31], continentalPerCountry: 4,
+  },
   season: { promotionSlots: 3, teamsPerDivision: 18, divisionsPerCountry: 4 },
   clubs: { strengthByTier: [[72, 92], [52, 72], [36, 54], [20, 38]] },
   minigame: {

@@ -18,9 +18,24 @@ var Save = {
   // migração entre versões do save
   migrate(g) {
     if (!g || !g.saveVersion) return null;
-    // (versão 1 é a atual; futuras migrações entram aqui em sequência)
+    if (g.saveVersion < 2) Save.v1to2(g);
     g.saveVersion = SAVE_VERSION;
     return g;
+  },
+  // v1 tinha só 1 país e sem copas: gera o mundo novo e mantém o jogador (mesma divisão)
+  v1to2(g) {
+    const p = g.player, oldTier = g.world.clubs[p.clubId].tier;
+    RNG.seed(g.rng || g.seed);
+    const w = League.createWorld(p.country);
+    const div = w.countries[p.country].divisions[oldTier];
+    p.clubId = RNG.pick(div.teams);
+    w.season = g.world.season || 1;
+    g.world = w;
+    const B = BALANCE.start;
+    p.rel = { love: B.rel.love, spons: B.rel.spons, ...p.rel };
+    p.contract.star = p.contract.star ?? p.star;
+    Object.assign(p, { attention: {}, captain: false, captainStreak: 0, offers: [], transferRequest: null, trophies: [], clubHistory: [], lifestyle: BALANCE.relationships.happiness.lifestyleStart, ...p });
+    g.rng = RNG.state;
   },
   load(slot) {
     const g = Save.read(slot);

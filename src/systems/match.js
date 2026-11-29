@@ -4,6 +4,7 @@ var Match = {
     const p = g.player, M = BALANCE.match;
     const mySide = fixture.h === p.clubId ? 0 : 1;
     const reserve = Energy.isReserve(g);
+    const date = League.date(g.world);
     const m = {
       fixture: { h: fixture.h, a: fixture.a }, mySide, minute: 0, score: [0, 0], events: [],
       scheme: opts.scheme || p.scheme, effort: opts.effort || p.effort,
@@ -11,6 +12,7 @@ var Match = {
       weather: RNG.pick(['sun', 'sun', 'cloud', 'rain']),
       perf: { goals: 0, assists: 0, passes: { simple: 0, good: 0, great: 0, stunning: 0 }, chances: 0, fails: 0, wasted: 0, greedy: 0, lost: 0, effort: opts.effort || p.effort, played: false },
       moments: [], pending: null,
+      competition: date ? date.kind : 'league', ko: !!fixture.ko, boos: Rel.boos(g, mySide === 0), captain: !!p.captain,
     };
     Match.planMoments(g, m);
     return m;
@@ -141,11 +143,13 @@ var Match = {
     const my = m.score[m.mySide], ot = m.score[1 - m.mySide];
     const result = Math.sign(my - ot);
     const fx = League.fixtureFor(W, p.clubId);
-    fx.r = m.score.slice();
+    League.setResult(W, fx, m.score);
+    const advanced = fx.ko ? fx.w === p.clubId : null;
     const rating = Progression.rating(m.perf, result);
-    Progression.decayRel(g);
     const deltas = Progression.relDeltas(m.perf, result);
     const relOut = Progression.applyRel(g, deltas);
+    Object.keys(relOut).forEach(k => { if (deltas[k] > 0) Rel.attend(g, k); });   // boa atuação conta como atenção
+    const decayed = Rel.decay(g);
     const xp = Progression.xpFrom(deltas, m.perf);
     const starBefore = p.star;
     const levels = Progression.addXp(g, xp);
@@ -160,20 +164,16 @@ var Match = {
     const motm = rating != null && rating >= 7 && rating >= best;
     if (motm) p.stats.motm++;
     p.contract.matchesLeft = Math.max(0, p.contract.matchesLeft - 1);
-    const decayed = Skills.tickDecay(g);
-    League.playRound(W);
-    let season = null;
-    if (W.round >= League.roundsInSeason(W)) {
-      const div = League.divisionOf(W, p.clubId);
-      const pos = League.table(div).findIndex(r => r.id === p.clubId) + 1;
-      season = League.endSeason(W);
-      season.pos = pos; season.divName = div.name;
-      p.age++;
-      p.season = { apps: 0, goals: 0, assists: 0, passes: 0, ratings: [] };
-    }
+    const skillDecay = Skills.tickDecay(g);
+    const captain = Rel.updateCaptain(g);
+    const adv = Career.advance(g);
+    const requested = Transfers.tick(g);
+    Career.checkContract(g);
     const summary = {
       score: m.score.slice(), mySide: m.mySide, fixture: m.fixture, result, rating, motm,
-      perf: m.perf, passes, deltas: relOut, xp, levels, starBefore, starAfter: p.star, pay, decayed, season,
+      perf: m.perf, passes, deltas: relOut, relDecay: decayed, xp, levels, starBefore, starAfter: p.star, pay, decayed: skillDecay,
+      season: adv.season, window: adv.window + requested, skipped: adv.skipped, captain,
+      competition: m.competition, ko: m.ko, pens: !!fx.pens, advanced,
       reserve: m.reserve, subbedOff: m.subbedOff,
     };
     g.lastMatch = summary;

@@ -20,6 +20,18 @@ var COUNTRIES = {
     cities: ['Villa Serena', 'Puerto Calmo', 'San Lucero', 'Las Colinas', 'Río Hondo Norte', 'Pampa Alta', 'Cerro Azul', 'Bahía Mansa'] },
 };
 
+// sílabas para gerar cidades fictícias quando a lista acabar (72 clubes por país)
+var CITY_SYLLABLES = {
+  BR: [['Porto ', 'Vila ', 'Serra ', 'Rio ', 'Campo ', 'Monte ', 'Lagoa ', 'Barra ', 'Santa ', 'Nova ', 'Pedra ', 'Ponta '], ['Alegre', 'Verde', 'Bonita', 'Formosa', 'Dourada', 'Clara', 'Grande', 'Azul', 'Serena', 'Branca', 'Nova', 'Funda']],
+  EN: [['Ash', 'Brook', 'Cal', 'Dun', 'East', 'Fern', 'Grey', 'Har', 'Ivy', 'King', 'Lyn', 'Mar', 'North', 'Oak', 'Pen', 'Red', 'Stan', 'Thorn', 'Wes', 'Wil'], ['ford', 'mere', 'ton', 'moor', 'holm', 'wick', 'stow', 'gate', 'leigh', 'field', 'bury', 'dale', 'port', 'by', 'ham']],
+  ES: [['Val', 'Mont', 'Rio', 'Castel', 'Peña', 'Agua', 'Torre', 'Villa', 'Puerto', 'Sierra', 'Campo', 'Alca', 'Mira', 'Bena'], ['luz', 'nar', 'sol', 'lar', 'blanca', 'mar', 'alta', 'verde', 'real', 'fría', 'nueva', 'dorada', 'mora', 'seca']],
+  IT: [['Val', 'Porto', 'Borgo', 'Castel', 'Lago', 'Rocca', 'Mare', 'Monte', 'Villa', 'Pian', 'Colle', 'Fonte', 'Terra'], ['monte', 'alto', 'verde', 'fino', 'bello', 'nera', 'nova', 'rosa', 'chiaro', 'luce', 'forte', 'dolce']],
+  DE: [['Alten', 'Berg', 'Dorn', 'Eichen', 'Falken', 'Grün', 'Hohen', 'Kessel', 'Linden', 'Mühl', 'Rosen', 'Stein', 'Wald', 'Wolfs'], ['burg', 'feld', 'hain', 'tal', 'au', 'wald', 'bruck', 'bach', 'dorf', 'heim', 'stadt', 'berg']],
+  AR: [['Villa ', 'Puerto ', 'San ', 'Río ', 'Pampa ', 'Cerro ', 'Bahía ', 'Monte ', 'Laguna ', 'Paso ', 'Colonia '], ['Serena', 'Calmo', 'Lucero', 'Hondo', 'Alta', 'Azul', 'Mansa', 'Grande', 'Bravo', 'Verde', 'Dorada', 'Sur', 'Norte']],
+};
+// força média de cada país (as ligas mais fortes pagam e jogam mais)
+var COUNTRY_STRENGTH = { EN: 1.0, ES: 1.0, IT: 0.97, DE: 0.97, BR: 0.93, AR: 0.9 };
+
 // cores de escudo (pares)
 var CREST_COLORS = [
   ['#c62828', '#ffffff'], ['#1565c0', '#ffffff'], ['#111111', '#e53935'], ['#2e7d32', '#ffffff'], ['#6a1b9a', '#ffd54f'],

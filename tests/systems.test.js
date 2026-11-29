@@ -18,6 +18,7 @@ test('criação: valores iniciais do balance', () => {
   assert.strictEqual(g.player.energy, 100);
   assert.strictEqual(g.player.contract.wage, 1);
   assert.strictEqual(g.world.clubs[g.player.clubId].tier, 3, 'começa na divisão mais baixa');
+  assert.strictEqual(g.world.clubs[g.player.clubId].country, 'BR');
   assert.strictEqual(g.player.skills.power, 8 + 3, 'bônus de atacante em força');
 });
 
@@ -94,7 +95,7 @@ test('tabela da liga: pontos, saldo e ordem', () => {
 
 test('calendário: cada time joga 34 vezes, ida e volta', () => {
   const G = load(); const g = newGame(G);
-  const div = g.world.divisions[3];
+  const div = g.world.countries.BR.divisions[3];
   assert.strictEqual(div.fixtures.length, 34);
   const count = {};
   div.fixtures.forEach(rd => rd.forEach(f => { count[f.h] = (count[f.h] || 0) + 1; count[f.a] = (count[f.a] || 0) + 1; }));
