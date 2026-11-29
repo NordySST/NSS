@@ -11,7 +11,7 @@ var Transfers = {
     const target = Transfers.targetStrength(g);
     const foreign = p.star >= T.foreignFromStar;
     const taken = new Set((p.offers || []).map(o => o.clubId));
-    const cands = Object.values(w.clubs).filter(c => c.id !== p.clubId && !taken.has(c.id) && (foreign || c.country === p.country)
+    const cands = Object.values(w.clubs).filter(c => !c.isNation && c.id !== p.clubId && !taken.has(c.id) && (foreign || c.country === p.country)
       && Math.abs(c.strength - target) < T.spread);
     const picks = RNG.shuffle(cands).slice(0, n);
     p.offers = p.offers || [];

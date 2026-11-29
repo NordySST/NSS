@@ -117,7 +117,7 @@ Object.assign(Screens, {
   career(tab) {
     if (tab) Screens.careerTab = tab;
     const t = Screens.careerTab, p = G.player;
-    const tabs = [['contract', '📄'], ['table', '📊'], ['calendar', '📅'], ['transfers', '✈'], ['national', '🌍', true], ['achievements', '🏆', true], ['retire', '🚪', true]];
+    const tabs = [['contract', '📄'], ['table', '📊'], ['calendar', '📅'], ['transfers', '✈'], ['national', '🌍'], ['achievements', '🏆'], ['retire', '🚪']];
     const badge = { contract: Contract.canRenegotiate(G).ok, transfers: (p.offers || []).length > 0 };
     UI.show(`
       ${Screens.topBar()}

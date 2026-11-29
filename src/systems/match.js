@@ -2,17 +2,20 @@
 var Match = {
   create(g, fixture, opts) {
     const p = g.player, M = BALANCE.match;
-    const mySide = fixture.h === p.clubId ? 0 : 1;
-    const reserve = Energy.isReserve(g);
+    const teamId = State.teamId(g), intl = !!g.world.clubs[teamId].isNation;
+    const mySide = fixture.h === teamId ? 0 : 1;
+    const injured = Injury.out(g);   // lesionado: fica fora
+    const reserve = !injured && (intl ? p.energy < BALANCE.energy.reserveThreshold : Energy.isReserve(g));
     const date = League.date(g.world);
     const m = {
       fixture: { h: fixture.h, a: fixture.a }, mySide, minute: 0, score: [0, 0], events: [],
       scheme: opts.scheme || p.scheme, effort: opts.effort || p.effort,
-      reserve, onPitch: !reserve, enterAt: reserve ? 46 : 0, subbedOff: false, done: false,
+      reserve, onPitch: !reserve && !injured, enterAt: injured ? 999 : reserve ? 46 : 0, subbedOff: false, done: false,
+      teamId, intl, injured, bribe: !!p.bribe, fxRef: fixture,
       weather: RNG.pick(['sun', 'sun', 'cloud', 'rain']),
       perf: { goals: 0, assists: 0, passes: { simple: 0, good: 0, great: 0, stunning: 0 }, chances: 0, fails: 0, wasted: 0, greedy: 0, lost: 0, effort: opts.effort || p.effort, played: false },
       moments: [], pending: null,
-      competition: date ? date.kind : 'league', ko: !!fixture.ko, boos: Rel.boos(g, mySide === 0), captain: !!p.captain,
+      competition: date ? date.kind : 'league', ko: !!fixture.ko, boos: !intl && Rel.boos(g, mySide === 0), captain: !!p.captain && !intl,
     };
     Match.planMoments(g, m);
     return m;
@@ -23,6 +26,7 @@ var Match = {
     const M = BALANCE.match;
     let n = RNG.int(M.momentsMin, M.momentsMax) * M.effortMoments[m.effort - 1] * (0.85 + g.player.rel.team / 333);
     if (m.reserve) n *= M.reserveMoments;
+    if (m.injured) { m.moments = []; return; }
     n = Math.max(1, Math.round(n));
     const from = Math.max(3, m.enterAt + 2), mins = new Set();
     let guard = 0;
@@ -43,12 +47,19 @@ var Match = {
     return { att, def };
   },
 
+  // cobrador oficial de bola parada: Bola Parada acima do limite da divisão
+  isTaker(g, m) {
+    const tier = Math.max(0, g.world.clubs[m.teamId].tier);
+    return Skills.effective(g, 'freekick') >= BALANCE.setPieces.takerByTier[tier];
+  },
   momentType(g, m) {
     const M = BALANCE.match;
     const mix = { ...M.momentMix[g.player.pos] };
     if (m.scheme === 'att') { mix.attack += M.schemeShift; mix.intercept = Math.max(0.05, mix.intercept - M.schemeShift); }
     if (m.scheme === 'def') { mix.intercept += M.schemeShift; mix.attack = Math.max(0.05, mix.attack - M.schemeShift); }
-    return RNG.weighted(['intercept', 'pass', 'attack'], [mix.intercept, mix.pass, mix.attack]);
+    if (Match.isTaker(g, m)) mix.setpiece = BALANCE.setPieces.weight;
+    const keys = Object.keys(mix);
+    return RNG.weighted(keys, keys.map(k => mix[k]));
   },
 
   ev(m, type, side, extra) { const e = { min: m.minute, type, side, ...extra }; m.events.push(e); return e; },
@@ -59,7 +70,7 @@ var Match = {
     const start = m.events.length;
     m.minute++;
     const p = g.player;
-    if (!m.onPitch && !m.subbedOff && m.minute >= m.enterAt && m.enterAt > 0) {
+    if (!m.onPitch && !m.subbedOff && !m.injured && m.minute >= m.enterAt && m.enterAt > 0) {
       m.onPitch = true; Match.ev(m, 'enter', m.mySide);
     }
     if (m.onPitch) {
@@ -117,13 +128,19 @@ var Match = {
           m.score[s]++; pf.assists++; Match.ev(m, 'goal', s, { assist: true, mine: true });
         } else if (!res.backwards && RNG.chance(0.35)) next = { type: 'attack' };
       } else { pf.fails++; pf.lost++; Match.ev(m, 'lost', s, { mine: true }); }
-    } else if (res.type === 'attack') {
+    } else if (res.type === 'dribble') {
+      if (res.ok) { Match.ev(m, 'dribble', s, { mine: true }); pf.chances++; next = { type: 'attack' }; }
+      else { pf.fails++; pf.lost++; Match.ev(m, 'lost', s, { mine: true }); }
+    } else if (res.type === 'heading' || res.type === 'setpiece' || res.type === 'attack') {
       if (res.greedy) pf.greedy++;
       if (res.result === 'goal') { m.score[s]++; pf.goals++; pf.chances++; Match.ev(m, 'goal', s, { mine: true }); }
       else if (res.result === 'assist') { m.score[s]++; pf.assists++; pf.chances++; Match.ev(m, 'goal', s, { assist: true, mine: true }); }
       else if (res.result === 'saved' || res.result === 'miss') { pf.chances++; pf.wasted++; Match.ev(m, res.result === 'saved' ? 'save' : 'shot', s, { mine: true }); }
       else { pf.fails++; pf.lost++; Match.ev(m, 'lost', s, { mine: true }); }
     }
+    // empenho máximo com energia baixa: risco de lesão
+    const inj = Injury.momentRisk(g, m.effort);
+    if (inj) { m.onPitch = false; m.subbedOff = true; m.injuredNow = inj; Match.ev(m, 'injury', s, { mine: true }); next = null; }
     if (next) m.pending = next;
     return next;
   },
@@ -133,6 +150,8 @@ var Match = {
     const pr = Skills.params(g), sk = Util.avg(SKILLS.map(k => Skills.effective(g, k))) / 60;
     if (moment.type === 'intercept') return { type: 'intercept', ok: RNG.chance(0.35 + sk * 0.4) };
     if (moment.type === 'pass') return { type: 'pass', ok: RNG.chance(0.55 + sk * 0.35), dist: RNG.range(8, pr.passRange) };
+    if (moment.type === 'dribble') return { type: 'dribble', ok: RNG.chance(0.35 + sk * 0.4) };
+    if (moment.type === 'heading' || moment.type === 'setpiece') { const r = RNG.next(); return { type: moment.type, result: r < 0.15 + sk * 0.25 ? 'goal' : r < 0.6 ? 'saved' : 'miss' }; }
     const r = RNG.next();
     return { type: 'attack', result: r < 0.12 + sk * 0.25 ? 'goal' : r < 0.2 + sk * 0.3 ? 'assist' : r < 0.6 ? 'saved' : 'lost' };
   },
@@ -142,34 +161,50 @@ var Match = {
     const p = g.player, W = g.world;
     const my = m.score[m.mySide], ot = m.score[1 - m.mySide];
     const result = Math.sign(my - ot);
-    const fx = League.fixtureFor(W, p.clubId);
+    const fx = m.fxRef || League.fixtureFor(W, m.teamId);
     League.setResult(W, fx, m.score);
-    const advanced = fx.ko ? fx.w === p.clubId : null;
+    const advanced = fx.ko ? fx.w === m.teamId : null;
     const rating = Progression.rating(m.perf, result);
     const deltas = Progression.relDeltas(m.perf, result);
-    const relOut = Progression.applyRel(g, deltas);
-    Object.keys(relOut).forEach(k => { if (deltas[k] > 0) Rel.attend(g, k); });   // boa atuação conta como atenção
-    const decayed = Rel.decay(g);
+    let relOut, decayed = {};
+    if (m.intl) {
+      // seleção: só mudam as relações da seleção
+      relOut = {};
+      for (const k in deltas) { const b = p.nrel[k]; p.nrel[k] = Util.clamp(b + deltas[k], 0, 100); relOut[k] = p.nrel[k] - b; }
+    } else {
+      relOut = Progression.applyRel(g, deltas);
+      Object.keys(relOut).forEach(k => { if (deltas[k] > 0) Rel.attend(g, k); });   // boa atuação conta como atenção
+      decayed = Rel.decay(g);
+    }
     const xp = Progression.xpFrom(deltas, m.perf);
     const starBefore = p.star;
     const levels = Progression.addXp(g, xp);
-    const pay = Progression.payment(g, m.perf);
+    let pay = Progression.payment(g, m.perf);
+    if (m.intl) {   // pela seleção não há salário nem bônus, só patrocínio
+      const sub = pay.sponsors, ag = Math.round(sub * Staff.agentPct(g));
+      pay = { wage: 0, goals: 0, assists: 0, sponsors: sub, agent: ag, total: sub + ag, intl: true };
+    }
     p.money += pay.total;
     const passes = Object.values(m.perf.passes).reduce((a, b) => a + b, 0);
     p.stats.apps += m.perf.played ? 1 : 0; p.stats.goals += m.perf.goals; p.stats.assists += m.perf.assists; p.stats.passes += passes;
     p.season.apps += m.perf.played ? 1 : 0; p.season.goals += m.perf.goals; p.season.assists += m.perf.assists; p.season.passes += passes;
+    if (m.intl && m.perf.played) p.stats.intl++;
     if (rating != null) p.season.ratings.push(rating);
+    p.perfectStreak = rating != null && rating >= 9.5 ? (p.perfectStreak || 0) + 1 : 0;
     // craque do jogo: sua nota contra uma nota estimada dos outros
     const best = 6.5 + RNG.range(0, 1.6) + (result < 0 ? -0.5 : 0);
     const motm = rating != null && rating >= 7 && rating >= best;
     if (motm) p.stats.motm++;
-    p.contract.matchesLeft = Math.max(0, p.contract.matchesLeft - 1);
+    if (!m.intl) p.contract.matchesLeft = Math.max(0, p.contract.matchesLeft - 1);
+    if (m.injured) p.injury = Math.max(0, p.injury - 1);
+    const bribe = m.bribe ? Bribe.settle(g, result) : null;
     const skillDecay = Skills.tickDecay(g);
-    const bootBroke = Boots.wear(g);
+    const bootBroke = m.perf.played ? Boots.wear(g) : null;
     const lifeBroke = Life.wear(g);
     const spons = Sponsors.tick(g);
     const staffEnded = Staff.tick(g);
-    const captain = Rel.updateCaptain(g);
+    const horses = Horses.tick(g);
+    const captain = m.intl ? null : Rel.updateCaptain(g);
     const adv = Career.advance(g);
     const requested = Transfers.tick(g);
     Career.checkContract(g);
@@ -177,10 +212,11 @@ var Match = {
       score: m.score.slice(), mySide: m.mySide, fixture: m.fixture, result, rating, motm,
       perf: m.perf, passes, deltas: relOut, relDecay: decayed, xp, levels, starBefore, starAfter: p.star, pay, decayed: skillDecay,
       season: adv.season, window: adv.window + requested, skipped: adv.skipped, captain, bootBroke, lifeBroke, spons, staffEnded,
-      competition: m.competition, ko: m.ko, pens: !!fx.pens, advanced,
-      reserve: m.reserve, subbedOff: m.subbedOff,
+      competition: m.competition, ko: m.ko, pens: !!fx.pens, advanced, intl: m.intl, injured: m.injured, injuredNow: m.injuredNow || 0,
+      bribe, horses, margin: my - ot, reserve: m.reserve, subbedOff: m.subbedOff,
     };
     g.lastMatch = summary;
+    summary.achievements = Achievements.check(g, { match: summary });
     return summary;
   },
 };

@@ -29,8 +29,16 @@ var League = {
       }
       w.countries[code] = { divisions, cup: null };
     }
+    // seleções (clubes especiais: isNation)
+    w.nations = {};
+    for (const [code, str] of Object.entries(NATIONS)) {
+      const [c1, c2] = NATION_COLORS[code] || ['#fff', '#000'];
+      const nm = COUNTRIES[code] ? COUNTRIES[code].name : NATION_NAMES[code][0];
+      w.clubs[id] = { id, name: nm, short: code, c1, c2, shape: 'round', tier: -1, isNation: true, country: code, strength: str };
+      w.nations[code] = id++;
+    }
     League.newSeasonCups(w, null);
-    w.schedule = League.buildSchedule();
+    w.schedule = League.buildSchedule(w.season);
     return w;
   },
 
@@ -68,14 +76,18 @@ var League = {
   },
 
   // calendário: 34 rodadas de liga com as fases das copas intercaladas
-  buildSchedule() {
-    const C = BALANCE.cups, sch = [];
+  buildSchedule(season = 1) {
+    const C = BALANCE.cups, N = BALANCE.national, sch = [];
     const rounds = (BALANCE.season.teamsPerDivision - 1) * 2;
     for (let r = 0; r < rounds; r++) {
       sch.push({ kind: 'league', round: r });
       const nc = C.nationalAfter.indexOf(r); if (nc >= 0) sch.push({ kind: 'ncup', round: nc });
       const cc = C.continentalAfter.indexOf(r); if (cc >= 0) sch.push({ kind: 'ccup', stage: cc });
+      const it = N.intlAfter.indexOf(r); if (it >= 0) sch.push({ kind: 'intl', t: 'friendly', stage: it });
     }
+    // torneio de seleções a cada 4 temporadas (mundial e continental intercalados), no fim da temporada
+    const t = season % N.worldEvery === N.worldOffset ? 'world' : season % N.worldEvery === N.contOffset ? 'cont' : null;
+    if (t) for (let s = 0; s < 5; s++) sch.push({ kind: 'intl', t, stage: s });
     return sch;
   },
 
@@ -127,6 +139,7 @@ var League = {
     if (!date) return [];
     if (date.kind === 'league') return Object.values(w.countries).flatMap(c => c.divisions.flatMap(d => d.fixtures[date.round] || []));
     if (date.kind === 'ncup') return Object.values(w.countries).flatMap(c => League.ncupRound(w, c.cup, date.round));
+    if (date.kind === 'intl') return League.intlFixtures(w, date);
     const cc = w.ccup;
     if (date.stage < 3) return cc.groups.flatMap(g => g.fixtures[date.stage]);
     return League.ccupKoRound(w, date.stage - 3);
@@ -161,6 +174,26 @@ var League = {
     if (entrants.length < 2) { cc.winner = entrants[0] || null; return []; }
     cc.ko[k] = League.pairUp(entrants);
     return cc.ko[k];
+  },
+
+  // jogos de seleções: amistosos/eliminatórias em pares; torneio com 4 grupos, semifinal e final
+  intlFixtures(w, date) {
+    if (date.fx) return date.fx;
+    const ids = Object.values(w.nations);
+    if (date.t === 'friendly') { date.fx = League.pairUp(ids).map(f => ({ ...f, ko: false, w: null })); return date.fx; }
+    if (date.stage === 0 || !w.tourn || w.tourn.season !== w.season) {
+      const s = RNG.shuffle(ids), groups = [];
+      for (let i = 0; i < s.length; i += 4) {
+        const g = s.slice(i, i + 4);
+        groups.push({ teams: g, fixtures: [[{ h: g[0], a: g[1], r: null }, { h: g[2], a: g[3], r: null }], [{ h: g[3], a: g[0], r: null }, { h: g[1], a: g[2], r: null }], [{ h: g[0], a: g[2], r: null }, { h: g[3], a: g[1], r: null }]] });
+      }
+      w.tourn = { season: w.season, t: date.t, groups, sf: null, final: null, winner: null };
+    }
+    const T = w.tourn;
+    if (date.stage < 3) date.fx = T.groups.flatMap(g => g.fixtures[date.stage]);
+    else if (date.stage === 3) { const win = T.groups.map(g => League.tableOf(g.teams, g.fixtures)[0].id); T.sf = [{ h: win[0], a: win[1], r: null, ko: true, w: null }, { h: win[2], a: win[3], r: null, ko: true, w: null }]; date.fx = T.sf; }
+    else { T.final = [{ h: T.sf[0].w, a: T.sf[1].w, r: null, ko: true, w: null }]; date.fx = T.final; }
+    return date.fx;
   },
 
   // ---------- jogos ----------
@@ -212,6 +245,7 @@ var League = {
     // copa terminou nesta data?
     if (d.kind === 'ncup') Object.values(w.countries).forEach(c => { const rd = c.cup.rounds[d.round]; if (rd && rd.length === 1 && rd[0].w) c.cup.winner = rd[0].w; });
     if (d.kind === 'ccup' && d.stage >= 3) { const rd = w.ccup.ko[d.stage - 3]; if (rd && rd.length === 1 && rd[0].w) w.ccup.winner = rd[0].w; }
+    if (d.kind === 'intl' && d.t !== 'friendly' && d.stage === 4 && w.tourn) w.tourn.winner = w.tourn.final[0].w;
     w.dateIdx++;
     if (w.dateIdx >= w.schedule.length) return League.endSeason(w);
     return null;
@@ -243,13 +277,15 @@ var League = {
     }
     // força dos clubes acompanha a divisão aos poucos
     Object.values(w.clubs).forEach(cl => {
+      if (cl.isNation) return;
       const [lo, hi] = BALANCE.clubs.strengthByTier[cl.tier], mid = (lo + hi) / 2 * (COUNTRY_STRENGTH[cl.country] || 1);
       cl.strength = Math.round(Util.clamp(cl.strength + (mid - cl.strength) * 0.15 + RNG.range(-2, 2), 10, 99));
     });
     League.newSeasonCups(w, finalTables);
     w.history.push({ season: w.season, champions: summary.champions, cups: summary.cups, continental: summary.continental });
+    summary.tourn = w.tourn && w.tourn.season === w.season ? { t: w.tourn.t, winner: w.tourn.winner } : null;
     w.season++; w.dateIdx = 0;
-    w.schedule = League.buildSchedule();
+    w.schedule = League.buildSchedule(w.season);
     return summary;
   },
 };

@@ -13,7 +13,7 @@ var Career = {
     };
     step();
     let guard = 0;
-    while (!League.fixtureFor(w, p.clubId) && guard++ < 100) { out.skipped++; step(); }
+    while (!State.nextFixture(g) && guard++ < 100) { out.skipped++; step(); }
     return out;
   },
 
@@ -27,10 +27,14 @@ var Career = {
     if (s.continental === p.clubId) trophies.push({ kind: 'ccup' });
     trophies.forEach(t => { p.stats.titles++; (p.trophies = p.trophies || []).push({ ...t, season: s.season, clubId: p.clubId }); });
     const moved = s.moves.find(([id]) => id === p.clubId);
+    const awards = Awards.season(g, p.season);
     p.age++;
+    p.seasonsPlayed = (p.seasonsPlayed || 0) + 1;
     p.season = { apps: 0, goals: 0, assists: 0, passes: 0, ratings: [] };
+    const tourn = s.tourn && s.tourn.winner === w.nations[p.country] && p.stats.intl > 0 ? s.tourn.t : null;
+    if (tourn) { p.stats.titles++; (p.trophies = p.trophies || []).push({ kind: tourn, season: s.season, clubId: w.nations[p.country] }); trophies.push({ kind: tourn }); }
     const offers = Transfers.window(g);
-    return { season: s.season, pos, tier: tierBefore, trophies, moved: moved ? (moved[1] < tierBefore ? 'up' : 'down') : null, offers, age: p.age };
+    return { season: s.season, pos, tier: tierBefore, trophies, awards, moved: moved ? (moved[1] < tierBefore ? 'up' : 'down') : null, offers, age: p.age, forcedRetire: Retire.forced(g) };
   },
 
   // contrato acabou: o clube oferece renovação pelo valor base; se ignorar, renova sozinho no próximo jogo

@@ -57,7 +57,27 @@ semiprofissional da divisão mais baixa e tenta virar uma estrela. Tela cheia, p
 - Social: variante "compras com o time" (comprar ou reparar algo conta como sucesso com o time)
 - Moeda premium opcional desligada; save versão 3 com migração
 
-As fases seguintes (profundidade, polimento) seguem a especificação.
+### Fase 4 (profundidade)
+
+- Acontecimentos entre partidas: obrigatórios (fotos, autógrafos, palestra, mudança, entrevista; custam 25% de
+  energia), dilemas com duas opções (ícones ↑/↓ e riscos escondidos ❔), entrevista coletiva (🙏 😎 🔥),
+  dilemas negativos com namorada(o) abaixo de 20%, suborno raro (paga se o time perder; se descoberto, técnico,
+  torcida e patrocinadores despencam e pode haver demissão)
+- Lesões: risco em lances com empenho máximo e energia baixa, e em alguns dilemas; o jogador fica fora 1–3 jogos
+- Seleção: 16 seleções, 3 datas internacionais por temporada, torneio continental e mundial a cada 4 temporadas
+  (grupos, semifinal e final); convocação exige Star Rating e clube forte; relações próprias da seleção; sem
+  salário, só patrocínio
+- Novos lances: drible (guiar com o dedo, toque duplo finta), cabeceio (círculo que encolhe + direção),
+  bola parada para o cobrador oficial (falta com barreira, pênalti, escanteio), capitão arrasta companheiros
+  antes do chute, replay do gol com linha do tempo
+- Extras: cavalos (exigem estábulo; comprar, treinar, vender, corridas a cada 2 partidas) e cassino
+  (blackjack, roleta, caça-níqueis; menor de 18 anos é punido; perdas grandes derrubam felicidade)
+- Fim de carreira: aposentar aos 30+ ou depois de 10 temporadas, obrigatório aos 40; pontuação final
+  (gols×10 + assistências×8 + títulos×500 + jogos pela seleção×50 + prêmios×300 + patrimônio/100 +
+  Star Rating máximo×20); recordes (top 10); prêmios de temporada e Melhor Jogador do Mundo
+- 42 conquistas com aviso de medalha
+
+A fase seguinte (polimento de interface) segue a especificação.
 
 ## Como jogar
 
@@ -81,6 +101,6 @@ completa, relações, capitania, renegociação e Hi-Lo, transferências e migra
 | `src/save` | Save versionado com 3 slots |
 | `src/systems` | Energia, habilidades, liga, partida, nota/relacionamentos/Star Rating/pagamento |
 | `src/minigames` | Física da bola, controle de chute e os 5 treinos |
-| `src/match` | Lances jogáveis da partida |
+| `src/match` | Lances jogáveis da partida (interceptação, passe, ataque, drible, cabeceio, bola parada, replay) |
 | `src/ui` | Palco 16:9, componentes, ajuda "?", som e telas |
 | `tests` | Testes unitários (node:test) |

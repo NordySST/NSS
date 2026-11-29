@@ -26,10 +26,10 @@ test('mundo: 6 países × 4 divisões × 18 clubes, nomes únicos por país', ()
   }
 });
 
-test('calendário: 34 rodadas de liga + 7 fases de copa nacional + 7 da continental', () => {
+test('calendário: 34 rodadas de liga + 7 de copa nacional + 7 da continental + 3 datas de seleção', () => {
   const G = load(); const g = newGame(G);
   const k = g.world.schedule.reduce((a, d) => (a[d.kind] = (a[d.kind] || 0) + 1, a), {});
-  assert.deepStrictEqual({ ...k }, { league: 34, ncup: 7, ccup: 7 });
+  assert.deepStrictEqual({ ...k }, { league: 34, ncup: 7, ccup: 7, intl: 3 });
 });
 
 test('temporada inteira: tabela consistente, copas com campeão, acesso/rebaixamento de 3', () => {

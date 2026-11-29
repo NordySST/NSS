@@ -437,6 +437,79 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pf-partner { display: flex; align-items: center; gap: 10px; font-size: 26px; }
 .locked-rel { opacity: .45; }
 
+/* ===== Fase 4 ===== */
+.nation-crest { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: #0b1420; border: 3px solid #fff3; }
+.reserve-band.injury { background: repeating-linear-gradient(45deg, #fff, #fff 22px, #e53935 22px, #e53935 44px); color: #b71c1c; text-shadow: none; }
+.ev-text { font-size: 20px; text-align: center; max-width: 520px; }
+.ev-opts { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.ev-opt { position: relative; min-width: 180px; padding: 12px 16px; border-radius: 18px; border: 2px solid var(--line); background: var(--card2); display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 20px; }
+.ev-oi { font-size: 40px; }
+.risk { position: absolute; top: 6px; right: 10px; font-size: 18px; }
+.danger-btn { background: #5d1c1c; border-color: var(--danger); }
+.replay-btn { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); width: 76px; height: 76px; border-radius: 50%; border: 3px solid #fff; background: #d32f2f; color: #fff; font-size: 40px; z-index: 5; animation: pulse 1s infinite; }
+.replay { position: absolute; inset: 0; z-index: 10; background: #000; }
+.replay canvas { position: absolute; inset: 0; width: 960px; height: 540px; }
+.replay-bar { position: absolute; left: 30px; right: 30px; bottom: 16px; display: flex; gap: 14px; align-items: center; }
+.replay-bar input { flex: 1; height: 40px; accent-color: #ff5252; touch-action: pan-x; }
+.ach-grid { height: calc(100% - 40px); overflow-y: auto; touch-action: pan-y; display: grid; grid-template-columns: repeat(9, 1fr); gap: 8px; align-content: start; }
+.ach { height: 64px; border-radius: 14px; background: var(--card); border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 22px; filter: grayscale(1); opacity: .4; }
+.ach.got { filter: none; opacity: 1; border-color: var(--gold); background: #3a3210; }
+.ach-count { text-align: center; font-size: 22px; margin-top: 6px; }
+.car-national { display: flex; gap: 20px; height: 100%; }
+.nat-left { width: 220px; display: flex; flex-direction: column; align-items: center; gap: 10px; background: var(--card); border-radius: 20px; padding: 14px; }
+.nat-status { font-size: 44px; }
+.need-row.small { font-size: 18px; gap: 10px; }
+.nat-rels { flex: 1; display: flex; flex-direction: column; gap: 10px; background: var(--card); border-radius: 20px; padding: 14px; overflow-y: auto; }
+.groups.four { grid-template-columns: repeat(4, 1fr); padding: 0; }
+.car-retire { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; height: 100%; }
+.btn-main.off { filter: grayscale(1); opacity: .5; }
+.final, .records { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: radial-gradient(circle, #3a3210, var(--bg)); }
+.final-trophy { font-size: 110px; animation: pop .8s; }
+.final-name { display: flex; align-items: center; gap: 14px; font-size: 28px; }
+.final-score { font-size: 64px; font-weight: 900; color: var(--gold); }
+.final-stats { display: flex; gap: 22px; font-size: 26px; }
+.final-stats b { margin-left: 6px; }
+.rec-list { width: 760px; display: flex; flex-direction: column; gap: 6px; max-height: 360px; overflow-y: auto; touch-action: pan-y; }
+.rec { display: flex; align-items: center; gap: 14px; background: var(--card); border-radius: 12px; padding: 8px 14px; font-size: 18px; }
+.rec-pos { width: 30px; font-weight: 900; color: var(--gold); }
+.rec-score { margin-left: auto; color: var(--gold); font-size: 22px; }
+.extras { position: absolute; top: 90px; left: 40px; right: 40px; bottom: 100px; display: flex; gap: 20px; }
+.ex-card { position: relative; flex: 1; border-radius: 26px; border: 2px solid var(--line); background: linear-gradient(170deg, var(--card2), var(--card)); font-size: 90px; }
+.ex-card.off { opacity: .5; }
+.ex-card .lock { position: absolute; top: 12px; right: 16px; font-size: 26px; }
+.horses { position: absolute; top: 80px; left: 20px; right: 20px; bottom: 80px; display: flex; flex-direction: column; gap: 12px; }
+.horse-list { flex: 1; display: flex; gap: 12px; overflow-x: auto; touch-action: pan-x; }
+.horse { flex: none; width: 200px; background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.h-ic { font-size: 50px; }
+.h-en { width: 100%; display: flex; align-items: center; gap: 6px; }
+.horse-shop { display: flex; gap: 10px; justify-content: center; }
+.race-in { text-align: center; font-size: 22px; }
+.race { position: absolute; inset: 0; }
+.race canvas { width: 960px; height: 540px; }
+.chips { display: flex; gap: 10px; justify-content: center; }
+.chip { width: 64px; height: 64px; border-radius: 50%; border: 4px dashed #fff8; background: #1565c0; font-weight: 900; font-size: 18px; }
+.chip.on { background: #c62828; border-color: #fff; transform: scale(1.1); }
+.chip.off { opacity: .35; }
+.bj, .rl, .sl { position: absolute; top: 80px; left: 30px; right: 30px; bottom: 80px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.bj-row { display: flex; align-items: center; gap: 10px; font-size: 34px; }
+.pcard { width: 64px; height: 90px; border-radius: 10px; background: #fff; color: #111; display: inline-flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 900; box-shadow: 0 4px 10px #0008; }
+.pcard.back { background: repeating-linear-gradient(45deg, #1565c0, #1565c0 8px, #0d47a1 8px, #0d47a1 16px); }
+.rl-wheel { width: 100px; height: 100px; border-radius: 50%; background: conic-gradient(#c62828 0 10%, #111 10% 20%, #c62828 20% 30%, #111 30% 40%, #2e7d32 40% 45%, #c62828 45% 55%, #111 55% 65%, #c62828 65% 75%, #111 75% 85%, #c62828 85% 100%); display: flex; align-items: center; justify-content: center; font-size: 44px; }
+.rl-wheel.spin { animation: spin .8s ease-out; }
+.rl-wheel b { width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 30px; }
+.rl-wheel b.r { background: #c62828; } .rl-wheel b.k { background: #111; } .rl-wheel b.g { background: #2e7d32; }
+.rl-bets { display: flex; gap: 8px; }
+.rl-nums { display: grid; grid-template-columns: repeat(19, 1fr); gap: 3px; }
+.rbet { min-width: 52px; height: 40px; border-radius: 10px; border: 2px solid var(--line); background: var(--card2); font-size: 18px; }
+.rl-nums .rbet { min-width: 0; width: 38px; height: 30px; font-size: 13px; padding: 0; }
+.rbet.r { background: #8e1d1d; } .rbet.k { background: #1b1b1b; } .rbet.g { background: #1b5e20; }
+.rbet.on { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+.reels { display: flex; gap: 14px; }
+.reel { width: 110px; height: 130px; border-radius: 16px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 72px; box-shadow: inset 0 0 20px #0004; }
+.reel.roll { animation: roll .5s ease-out both; }
+@keyframes roll { from { transform: translateY(-40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.pay-table { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; font-size: 15px; color: var(--muted); }
+
 </style>
 <div id="stage"></div>
 <div id="rotate" hidden><span>📱</span><span class="rot">↻</span></div>
@@ -495,8 +568,8 @@ var BALANCE = {
     reserveMoments: 0.5,
     // probabilidade de cada tipo de lance por posição e esquema
     momentMix: {
-      ATA: { intercept: 0.2, pass: 0.3, attack: 0.5 },
-      MEI: { intercept: 0.3, pass: 0.45, attack: 0.25 },
+      ATA: { intercept: 0.15, pass: 0.25, attack: 0.35, dribble: 0.13, heading: 0.12 },
+      MEI: { intercept: 0.25, pass: 0.38, attack: 0.15, dribble: 0.15, heading: 0.07 },
     },
     schemeShift: 0.15,
     chancePerMin: 0.1, goalPerChance: 0.11, homeAdv: 1.08, strengthExp: 1.1,
@@ -546,8 +619,17 @@ var BALANCE = {
     vision: { dist: [14, 38], moveFrom: 20, decoyFrom: 30, radius: 0.55 },
     freekick: { dist: [18, 30], gkFrom: 20, gk: [0.4, 0.85] },
   },
-  events: { chancePerMatch: 0.35, bribeChance: 0.02 },
-  casino: { minAge: 18, underagePenalty: { boss: 20, fans: 15 } },
+  events: { chancePerMatch: 0.35, bribeChance: 0.02, mandatoryShare: 0.3, pressShare: 0.15 },
+  injury: { chance: 0.05, energyBelow: 35, matches: [1, 3] },
+  bribe: { amountWages: 12, amountMin: 40, discover: 0.3, punish: 40, fireChance: 0.5 },
+  national: { minStar: 20, clubStrength: 70, payOnlySponsors: true, intlAfter: [7, 17, 27], worldEvery: 4, worldOffset: 0, contOffset: 2 },
+  awards: { seasonMinApps: 15, seasonAvg: 7.5, worldStar: 80, worldAvg: 8 },
+  horses: { price: [400, 1200, 3500, 9000, 22000], trainCostPct: 0.6, sellPct: 0.5, raceEvery: 2, prize: [300, 150, 75], idealEnergy: [30, 70], raceDrain: 30, recover: 15 },
+  captain: { dragRadius: 10 },
+  dribble: { baseSpeed: 6.5, sprintBoost: 1.15, feintWindow: 0.35, feintFreeze: 0.7, goalY: 20 },
+  heading: { shrinkTime: 1.3, minQuality: 0.3 },
+  setPieces: { takerByTier: [40, 30, 20, 10], weight: 0.15 },
+  casino: { minAge: 18, underagePenalty: { boss: 20, fans: 15 }, chips: [1, 5, 25, 100, 500], bigLossPct: 0.5 },
   retire: { minAge: 30, forcedAge: 40, slots: 3 },
 };
 
@@ -716,6 +798,89 @@ var STAFF = {
   ],
 };
 
+// Acontecimentos entre partidas. fx: mudanças nas relações (boss, team, fans, love, spons), energy, money.
+// risk: risco escondido { p: chance, injury: partidas fora, skill: -pontos }
+var EVENTS = {
+  // obrigatórios: custam energia (BALANCE.energy.eventCost) e dão um pouco de torcida/patrocínio
+  mandatory: [
+    { id: 'photo', icon: '📸', text: 'Sessão de fotos para o clube.', fx: { spons: 3, fans: 1 } },
+    { id: 'autograph', icon: '✍', text: 'Tarde de autógrafos com a torcida.', fx: { fans: 4 } },
+    { id: 'school', icon: '🏫', text: 'Palestra numa escola.', fx: { fans: 3, boss: 1 } },
+    { id: 'moving', icon: '📦', text: 'Dia de mudança de casa.', fx: { love: 2 } },
+    { id: 'interview', icon: '🎙', text: 'Entrevista para a TV.', fx: { spons: 2, fans: 2 } },
+  ],
+  // dilemas: 2 opções, cada uma com ícones de efeito; algumas com risco escondido
+  dilemmas: [
+    { id: 'party', icon: '🎉', text: 'Festa do time na véspera do jogo.', o: [
+      { icon: '🎉', fx: { team: 5, boss: -5 }, risk: { p: 0.15, injury: 1 } },
+      { icon: '🛏', fx: { boss: 3, team: -4 } }] },
+    { id: 'extra', icon: '🏋', text: 'O técnico propõe treino extra puxado.', o: [
+      { icon: '💪', fx: { boss: 5, energy: -15 }, risk: { p: 0.1, injury: 1 } },
+      { icon: '🙅', fx: { boss: -4 } }] },
+    { id: 'fanfight', icon: '📣', text: 'Torcedores protestam contra o elenco.', o: [
+      { icon: '🗣', fx: { fans: 4, team: -3 } },
+      { icon: '🤐', fx: { team: 3, fans: -3 } }] },
+    { id: 'charity', icon: '🎗', text: 'Convite para jogo beneficente.', o: [
+      { icon: '⚽', fx: { fans: 4, spons: 3, energy: -15 }, risk: { p: 0.08, injury: 2 } },
+      { icon: '🙅', fx: { fans: -2 } }] },
+    { id: 'ad', icon: '📺', text: 'Comercial na TV no dia de folga.', o: [
+      { icon: '🎬', fx: { spons: 6, love: -3, money: 'wage2' } },
+      { icon: '🏠', fx: { love: 4, spons: -3 } }] },
+    { id: 'rival', icon: '😠', text: 'Provocação de um rival nas redes.', o: [
+      { icon: '🔥', fx: { fans: 5, boss: -3 } },
+      { icon: '🙏', fx: { boss: 2, fans: -1 } }] },
+    { id: 'mate', icon: '🤕', text: 'Um colega pede ajuda para treinar.', o: [
+      { icon: '🤝', fx: { team: 5, energy: -10 } },
+      { icon: '🙅', fx: { team: -3 } }] },
+    { id: 'trip', icon: '✈', text: 'Viagem romântica no fim de semana.', o: [
+      { icon: '💑', fx: { love: 7, boss: -2, energy: -10 } },
+      { icon: '⚽', fx: { boss: 2, love: -5 } }] },
+    { id: 'pain', icon: '🦵', text: 'Dor na coxa antes do jogo.', o: [
+      { icon: '🩺', fx: { boss: -2 } },
+      { icon: '😤', fx: { boss: 3 }, risk: { p: 0.35, injury: 2, skill: -3 } }] },
+    { id: 'gamble', icon: '🃏', text: 'Colegas chamam para jogar cartas a dinheiro.', o: [
+      { icon: '🃏', fx: { team: 4, money: 'lose' } },
+      { icon: '🙅', fx: { team: -2 } }] },
+  ],
+  // relação com namorada(o) abaixo de 20%: dilemas negativos que derrubam o técnico
+  loveLow: [
+    { id: 'fight', icon: '💔', text: 'Briga em casa antes da viagem.', o: [
+      { icon: '🏠', fx: { love: 6, boss: -6 } },
+      { icon: '🚌', fx: { love: -6, boss: -2 } }] },
+    { id: 'tabloid', icon: '📰', text: 'Fofoca sobre o casal nos jornais.', o: [
+      { icon: '🗣', fx: { love: 4, boss: -4, fans: -2 } },
+      { icon: '🤐', fx: { love: -5, boss: -3 } }] },
+  ],
+  // entrevista coletiva: humilde / confiante / polêmico
+  press: { icon: '🎤', text: 'Entrevista coletiva depois do treino.', o: [
+    { icon: '🙏', fx: { boss: 3, team: 2, fans: -1 } },
+    { icon: '😎', fx: { fans: 3, spons: 2, team: -1 } },
+    { icon: '🔥', fx: { fans: 5, boss: -5, team: -3, spons: 1 } }] },
+};
+
+// seleções (além dos 6 países das ligas): força
+var NATIONS = {
+  BR: 88, EN: 86, ES: 87, IT: 84, DE: 85, AR: 86,
+  FR: 87, PT: 83, NL: 81, BE: 80, UY: 77, MX: 74, US: 72, JP: 73, NG: 71, HR: 78,
+};
+var NATION_COLORS = {
+  BR: ['#fdd835', '#2e7d32'], EN: ['#ffffff', '#c62828'], ES: ['#c62828', '#fdd835'], IT: ['#1565c0', '#ffffff'], DE: ['#ffffff', '#111111'],
+  AR: ['#81d4fa', '#ffffff'], FR: ['#283593', '#ffffff'], PT: ['#b71c1c', '#2e7d32'], NL: ['#ef6c00', '#ffffff'], BE: ['#c62828', '#111111'],
+  UY: ['#4fc3f7', '#111111'], MX: ['#2e7d32', '#ffffff'], US: ['#ffffff', '#1a237e'], JP: ['#1a237e', '#ffffff'], NG: ['#2e7d32', '#ffffff'], HR: ['#ffffff', '#c62828'],
+};
+var NATION_NAMES = { FR: ['França', '🇫🇷'], PT: ['Portugal', '🇵🇹'], NL: ['Holanda', '🇳🇱'], BE: ['Bélgica', '🇧🇪'], UY: ['Uruguai', '🇺🇾'], MX: ['México', '🇲🇽'], US: ['Estados Unidos', '🇺🇸'], JP: ['Japão', '🇯🇵'], NG: ['Nigéria', '🇳🇬'], HR: ['Croácia', '🇭🇷'] };
+
+// conquistas: id, ícone e regra (avaliada em Achievements.check)
+var ACHIEVEMENTS = [
+  ['contract', '✍'], ['goal1', '⚽'], ['hattrick', '🎩'], ['pass5', '🔁'], ['pass10', '🔁🔁'], ['assist1', '🅰'], ['assist3', '🅰🅰🅰'],
+  ['motm1', '🏅'], ['motm10', '🏅10'], ['motm25', '🏅25'], ['motm50', '🏅50'], ['perfect5', '💯'],
+  ['winLeague1', '✅'], ['winCup1', '🏺✅'], ['cup', '🏺'], ['league', '🏆'], ['lowerTitle', '🥉'], ['win5', '5️⃣'],
+  ['goals20s', '⚽20'], ['passes200s', '🔁200'], ['assists20s', '🅰20'], ['goals50', '⚽50'], ['goals100', '⚽100'],
+  ['buyCan', '🥫'], ['buyBoots', '👟'], ['buySuper', '👟✨'], ['allItems', '💍'], ['allHomes', '🏠'], ['allVehicles', '🚗'],
+  ['life100', '✨'], ['roulette', '🎡'], ['partner', '💑'], ['rel100boss', '🧑‍🏫'], ['rel100team', '🎽'], ['rel100fans', '📣'],
+  ['rel100love', '💗'], ['rel100spons', '💲'], ['happy100', '😊'], ['trainer', '🏋'], ['agent', '🕴'], ['national', '🌍'], ['worldBest', '👑'],
+];
+
 // Textos pt-BR. Fora da ajuda "?" e dos pop-ups, o jogo usa só ícones, barras e números.
 var STR = {
   game: 'Rumo à Glória',
@@ -737,6 +902,24 @@ var STR = {
     lifestyle: 'Estilo de vida', recovery: 'Recuperação de energia', items: 'Itens', homes: 'Imóveis', vehicles: 'Veículos',
     sponsors: 'Patrocínios', staff: 'Staff', agent: 'Agente', trainer: 'Preparador físico', hire: 'Contratar',
     partner: 'Namorada(o)', endPartner: 'Terminar', partnerLocked: 'Surge com estilo de vida e torcida altos', shopping: 'Compras com o time',
+    replay: 'Replay', horses: 'Cavalos', casino: 'Cassino', needStable: 'Precisa de um estábulo (Vida > Imóveis)', trainHorse: 'Treinar cavalo',
+    sell: 'Vender', race: 'Corrida de cavalos disponível', retireLocked: 'A partir dos 30 anos ou depois de 10 temporadas', records: 'Recordes',
+    injury: 'Lesionado: partidas fora', intl: 'Seleção',
+  },
+  events: {
+    bribe: 'Um desconhecido oferece dinheiro para você "entregar" o próximo jogo.',
+    underage: 'Menor de idade no cassino vira manchete!',
+  },
+  ach: {
+    contract: 'Assinar contrato', goal1: 'Primeiro gol', hattrick: 'Hat-trick', pass5: '5 passes num jogo', pass10: '10 passes num jogo',
+    assist1: 'Primeira assistência', assist3: '3 assistências num jogo', motm1: 'Craque do Jogo', motm10: '10× Craque do Jogo', motm25: '25× Craque do Jogo',
+    motm50: '50× Craque do Jogo', perfect5: '5 notas máximas seguidas', winLeague1: 'Vencer jogo de liga', winCup1: 'Vencer jogo de copa', cup: 'Ganhar uma copa',
+    league: 'Ganhar a liga principal', lowerTitle: 'Título de divisão inferior', win5: 'Vencer por 5 gols', goals20s: '20 gols na temporada',
+    passes200s: '200 passes na temporada', assists20s: '20 assistências na temporada', goals50: '50 gols na carreira', goals100: '100 gols na carreira',
+    buyCan: 'Comprar lata', buyBoots: 'Comprar chuteira', buySuper: 'Chuteira Super', allItems: 'Todos os itens', allHomes: 'Todos os imóveis',
+    allVehicles: 'Todos os veículos', life100: '100% estilo de vida', roulette: 'Ganhar na roleta', partner: 'Ter namorada(o)', rel100boss: '100% técnico',
+    rel100team: '100% time', rel100fans: '100% torcida', rel100love: '100% namorada(o)', rel100spons: '100% patrocinadores', happy100: '100% felicidade',
+    trainer: 'Contratar preparador', agent: 'Contratar agente', national: 'Jogar pela seleção', worldBest: 'Melhor Jogador do Mundo',
   },
   cans: { classic: 'Raio Clássica', skill: 'Raio Foco', social: 'Raio Social', bolt: 'Raio Turbo' },
   feat: { control: 'Controle: mira treme menos', swerve: 'Curva: deslize o dedo com a bola no ar', header: 'Cabeceio', sprint: 'Arrancada' },
@@ -846,6 +1029,12 @@ var STR = {
     life_vehicles: [['.goods', 'Veículos dão estilo de vida e se desgastam.']],
     life_sponsors: [['.goods', 'Patrocinadores pagam por jogo, independente do desempenho. Requisitos: ⭐ nível, ✨ estilo de vida, 📣 torcida.'], ['.spons-rel', 'Relação com patrocinadores abaixo de 25% faz perder um contrato.']],
     life_staff: [['.staff-row', 'Agente: +% no salário/bônus/patrocínio, luvas ao assinar com outro clube e ❗ quando o clube aceita renegociar. Preparador: treino gasta menos energia e a recuperação aumenta.']],
+    career_national: [['.nat-left', 'Convocação: precisa de Star Rating mínimo e clube forte (ou da 1ª divisão). Pela seleção não há salário nem bônus, só patrocínio; o cansaço conta.'], ['.nat-rels', 'Relações da seleção: só mudam com atuações pela seleção. Torneios a cada 4 temporadas.']],
+    career_achievements: [['#tscroll', 'Conquistas. Segure uma para ver o nome.']],
+    career_retire: [['#ret-btn', 'Aposentar a partir dos 30 anos ou depois de 10 temporadas. Aos 40 é obrigatório. A pontuação final vai para os recordes.']],
+    extras: [['#ex-horses', 'Cavalos: precisa de estábulo. Corridas a cada 2 partidas.'], ['#ex-casino', 'Cassino. Menor de 18 anos é punido!']],
+    horses: [['.horse-list', 'Seus cavalos: estrelas, energia (ideal entre 30% e 70%) e vitórias. ⬆ treina, 🪙 vende por 50%, 🏁 corre.'], ['.horse-shop', 'Comprar cavalo de 1 a 5 estrelas.']],
+    casino: [['#chips', 'Escolha o valor da aposta.']],
     profile: [
       ['#pf-skills', 'Suas habilidades (0 a 60).'],
       ['#pf-stats', 'Estatísticas da carreira.'],
@@ -853,9 +1042,9 @@ var STR = {
   },
   more: {
     train: 'Cada sessão custa 40% de energia e tem 3 tentativas. Acertar na 1ª = ★★★ (+3), na 2ª = ★★ (+2), na 3ª = ★ (+1). Acima de 30 a habilidade só sobe com ★★★. Habilidades sem treino por várias partidas começam a cair. A partir do nível 15 aparece vento.',
-    moment: 'Passes: menos de 15 m ou para trás = Simples; 15 m = Bom; 20 m = Ótimo; 30 m = Espetacular. Com Visão 25+ você vê quem está impedido (bandeira).',
     match: 'O técnico valoriza empenho e passes e não gosta de chances desperdiçadas. O time gosta de passes e assistências. A torcida gosta de gols, empenho e principalmente vitórias.',
     social: 'Relações abaixo de certos níveis têm consequências: técnico abaixo de 40% te deixa no banco; com técnico em 80% ou mais por 5 jogos você vira capitão; torcida abaixo de 30% vaia nos jogos em casa (a mira treme mais). Boas atuações contam como atenção para técnico, time e torcida.',
+    moment: 'Passes: menos de 15 m ou para trás = Simples; 15 m = Bom; 20 m = Ótimo; 30 m = Espetacular. Com Visão 25+ você vê quem está impedido (bandeira). Drible: guie com o dedo e toque duas vezes para fintar. Cabeceio: toque no gol quando o círculo chegar ao anel. Capitão: arraste companheiros antes do chute. Depois de um gol, ⟲ mostra o replay.',
     hilo: 'Escada: 2 acertos = +1 salário; 3 = +1 salário e +1 bônus por gol; 4 = +2 salário, +1 gol, +1 assistência; 5 = +3 salário, +2 gol, +1 assistência. Os valores são multiplicados conforme o seu Star Rating.',
     career_table: 'Liga: 3 sobem e 3 descem. Os 4 primeiros da 1ª divisão de cada país jogam a copa continental na temporada seguinte. Copa nacional: mata-mata com todas as divisões; empate vai para os pênaltis.',
   },
@@ -931,7 +1120,8 @@ var State = {
         rel: { ...B.rel },
         contract: { wage: B.wage, goalBonus: B.goalBonus, assistBonus: B.assistBonus, matchesLeft: B.contractMatches, star: B.starRating },
         attention: {}, captain: false, captainStreak: 0, offers: [], transferRequest: null, trophies: [],
-        clubHistory: [],
+        clubHistory: [], injury: 0, bribe: null, nrel: { boss: 50, team: 50, fans: 50 }, horses: [], raceIn: BALANCE.horses.raceEvery,
+        achievements: {}, awards: [], retired: false, seasonsPlayed: 0, perfectStreak: 0,
         ...State.economyFields(opts.look),
         stats: { apps: 0, goals: 0, assists: 0, passes: 0, motm: 0, titles: 0, intl: 0 },
         season: { apps: 0, goals: 0, assists: 0, passes: 0, ratings: [] },
@@ -960,7 +1150,13 @@ var State = {
   },
   club(g, id) { return g.world.clubs[id ?? g.player.clubId]; },
   division(g) { return League.division(g.world, g.player.clubId); },
-  nextFixture(g) { return League.fixtureFor(g.world, g.player.clubId); },
+  // o jogador joga pela seleção nas datas internacionais em que está convocado
+  teamId(g) {
+    const d = League.date(g.world);
+    if (d && d.kind === 'intl' && National.called(g)) return g.world.nations[g.player.country];
+    return g.player.clubId;
+  },
+  nextFixture(g) { return League.fixtureFor(g.world, State.teamId(g)); },
 };
 
 // Save versionado com 3 slots (localStorage). Autosave após partida, compra e evento.
@@ -1041,8 +1237,16 @@ var League = {
       }
       w.countries[code] = { divisions, cup: null };
     }
+    // seleções (clubes especiais: isNation)
+    w.nations = {};
+    for (const [code, str] of Object.entries(NATIONS)) {
+      const [c1, c2] = NATION_COLORS[code] || ['#fff', '#000'];
+      const nm = COUNTRIES[code] ? COUNTRIES[code].name : NATION_NAMES[code][0];
+      w.clubs[id] = { id, name: nm, short: code, c1, c2, shape: 'round', tier: -1, isNation: true, country: code, strength: str };
+      w.nations[code] = id++;
+    }
     League.newSeasonCups(w, null);
-    w.schedule = League.buildSchedule();
+    w.schedule = League.buildSchedule(w.season);
     return w;
   },
 
@@ -1080,14 +1284,18 @@ var League = {
   },
 
   // calendário: 34 rodadas de liga com as fases das copas intercaladas
-  buildSchedule() {
-    const C = BALANCE.cups, sch = [];
+  buildSchedule(season = 1) {
+    const C = BALANCE.cups, N = BALANCE.national, sch = [];
     const rounds = (BALANCE.season.teamsPerDivision - 1) * 2;
     for (let r = 0; r < rounds; r++) {
       sch.push({ kind: 'league', round: r });
       const nc = C.nationalAfter.indexOf(r); if (nc >= 0) sch.push({ kind: 'ncup', round: nc });
       const cc = C.continentalAfter.indexOf(r); if (cc >= 0) sch.push({ kind: 'ccup', stage: cc });
+      const it = N.intlAfter.indexOf(r); if (it >= 0) sch.push({ kind: 'intl', t: 'friendly', stage: it });
     }
+    // torneio de seleções a cada 4 temporadas (mundial e continental intercalados), no fim da temporada
+    const t = season % N.worldEvery === N.worldOffset ? 'world' : season % N.worldEvery === N.contOffset ? 'cont' : null;
+    if (t) for (let s = 0; s < 5; s++) sch.push({ kind: 'intl', t, stage: s });
     return sch;
   },
 
@@ -1139,6 +1347,7 @@ var League = {
     if (!date) return [];
     if (date.kind === 'league') return Object.values(w.countries).flatMap(c => c.divisions.flatMap(d => d.fixtures[date.round] || []));
     if (date.kind === 'ncup') return Object.values(w.countries).flatMap(c => League.ncupRound(w, c.cup, date.round));
+    if (date.kind === 'intl') return League.intlFixtures(w, date);
     const cc = w.ccup;
     if (date.stage < 3) return cc.groups.flatMap(g => g.fixtures[date.stage]);
     return League.ccupKoRound(w, date.stage - 3);
@@ -1173,6 +1382,26 @@ var League = {
     if (entrants.length < 2) { cc.winner = entrants[0] || null; return []; }
     cc.ko[k] = League.pairUp(entrants);
     return cc.ko[k];
+  },
+
+  // jogos de seleções: amistosos/eliminatórias em pares; torneio com 4 grupos, semifinal e final
+  intlFixtures(w, date) {
+    if (date.fx) return date.fx;
+    const ids = Object.values(w.nations);
+    if (date.t === 'friendly') { date.fx = League.pairUp(ids).map(f => ({ ...f, ko: false, w: null })); return date.fx; }
+    if (date.stage === 0 || !w.tourn || w.tourn.season !== w.season) {
+      const s = RNG.shuffle(ids), groups = [];
+      for (let i = 0; i < s.length; i += 4) {
+        const g = s.slice(i, i + 4);
+        groups.push({ teams: g, fixtures: [[{ h: g[0], a: g[1], r: null }, { h: g[2], a: g[3], r: null }], [{ h: g[3], a: g[0], r: null }, { h: g[1], a: g[2], r: null }], [{ h: g[0], a: g[2], r: null }, { h: g[3], a: g[1], r: null }]] });
+      }
+      w.tourn = { season: w.season, t: date.t, groups, sf: null, final: null, winner: null };
+    }
+    const T = w.tourn;
+    if (date.stage < 3) date.fx = T.groups.flatMap(g => g.fixtures[date.stage]);
+    else if (date.stage === 3) { const win = T.groups.map(g => League.tableOf(g.teams, g.fixtures)[0].id); T.sf = [{ h: win[0], a: win[1], r: null, ko: true, w: null }, { h: win[2], a: win[3], r: null, ko: true, w: null }]; date.fx = T.sf; }
+    else { T.final = [{ h: T.sf[0].w, a: T.sf[1].w, r: null, ko: true, w: null }]; date.fx = T.final; }
+    return date.fx;
   },
 
   // ---------- jogos ----------
@@ -1224,6 +1453,7 @@ var League = {
     // copa terminou nesta data?
     if (d.kind === 'ncup') Object.values(w.countries).forEach(c => { const rd = c.cup.rounds[d.round]; if (rd && rd.length === 1 && rd[0].w) c.cup.winner = rd[0].w; });
     if (d.kind === 'ccup' && d.stage >= 3) { const rd = w.ccup.ko[d.stage - 3]; if (rd && rd.length === 1 && rd[0].w) w.ccup.winner = rd[0].w; }
+    if (d.kind === 'intl' && d.t !== 'friendly' && d.stage === 4 && w.tourn) w.tourn.winner = w.tourn.final[0].w;
     w.dateIdx++;
     if (w.dateIdx >= w.schedule.length) return League.endSeason(w);
     return null;
@@ -1255,13 +1485,15 @@ var League = {
     }
     // força dos clubes acompanha a divisão aos poucos
     Object.values(w.clubs).forEach(cl => {
+      if (cl.isNation) return;
       const [lo, hi] = BALANCE.clubs.strengthByTier[cl.tier], mid = (lo + hi) / 2 * (COUNTRY_STRENGTH[cl.country] || 1);
       cl.strength = Math.round(Util.clamp(cl.strength + (mid - cl.strength) * 0.15 + RNG.range(-2, 2), 10, 99));
     });
     League.newSeasonCups(w, finalTables);
     w.history.push({ season: w.season, champions: summary.champions, cups: summary.cups, continental: summary.continental });
+    summary.tourn = w.tourn && w.tourn.season === w.season ? { t: w.tourn.t, winner: w.tourn.winner } : null;
     w.season++; w.dateIdx = 0;
-    w.schedule = League.buildSchedule();
+    w.schedule = League.buildSchedule(w.season);
     return summary;
   },
 };
@@ -1534,7 +1766,7 @@ var Transfers = {
     const target = Transfers.targetStrength(g);
     const foreign = p.star >= T.foreignFromStar;
     const taken = new Set((p.offers || []).map(o => o.clubId));
-    const cands = Object.values(w.clubs).filter(c => c.id !== p.clubId && !taken.has(c.id) && (foreign || c.country === p.country)
+    const cands = Object.values(w.clubs).filter(c => !c.isNation && c.id !== p.clubId && !taken.has(c.id) && (foreign || c.country === p.country)
       && Math.abs(c.strength - target) < T.spread);
     const picks = RNG.shuffle(cands).slice(0, n);
     p.offers = p.offers || [];
@@ -1596,7 +1828,7 @@ var Career = {
     };
     step();
     let guard = 0;
-    while (!League.fixtureFor(w, p.clubId) && guard++ < 100) { out.skipped++; step(); }
+    while (!State.nextFixture(g) && guard++ < 100) { out.skipped++; step(); }
     return out;
   },
 
@@ -1610,10 +1842,14 @@ var Career = {
     if (s.continental === p.clubId) trophies.push({ kind: 'ccup' });
     trophies.forEach(t => { p.stats.titles++; (p.trophies = p.trophies || []).push({ ...t, season: s.season, clubId: p.clubId }); });
     const moved = s.moves.find(([id]) => id === p.clubId);
+    const awards = Awards.season(g, p.season);
     p.age++;
+    p.seasonsPlayed = (p.seasonsPlayed || 0) + 1;
     p.season = { apps: 0, goals: 0, assists: 0, passes: 0, ratings: [] };
+    const tourn = s.tourn && s.tourn.winner === w.nations[p.country] && p.stats.intl > 0 ? s.tourn.t : null;
+    if (tourn) { p.stats.titles++; (p.trophies = p.trophies || []).push({ kind: tourn, season: s.season, clubId: w.nations[p.country] }); trophies.push({ kind: tourn }); }
     const offers = Transfers.window(g);
-    return { season: s.season, pos, tier: tierBefore, trophies, moved: moved ? (moved[1] < tierBefore ? 'up' : 'down') : null, offers, age: p.age };
+    return { season: s.season, pos, tier: tierBefore, trophies, awards, moved: moved ? (moved[1] < tierBefore ? 'up' : 'down') : null, offers, age: p.age, forcedRetire: Retire.forced(g) };
   },
 
   // contrato acabou: o clube oferece renovação pelo valor base; se ignorar, renova sozinho no próximo jogo
@@ -1811,21 +2047,309 @@ var Partner = {
 
 Util.lowestKey = (obj, keys) => keys.slice().sort((a, b) => obj[a] - obj[b])[0];
 
+// Acontecimentos entre partidas, suborno e lesões.
+var Events = {
+  // sorteia um acontecimento depois da partida (ou nenhum)
+  next(g) {
+    const E = BALANCE.events, p = g.player;
+    if (RNG.chance(E.bribeChance) && !p.bribe) return { kind: 'bribe', amount: Math.max(BALANCE.bribe.amountMin, p.contract.wage * BALANCE.bribe.amountWages) };
+    if (!RNG.chance(E.chancePerMatch)) return null;
+    if (p.partner && p.rel.love < BALANCE.relationships.loveLowDilemma && RNG.chance(0.6)) return { kind: 'dilemma', ev: RNG.pick(EVENTS.loveLow) };
+    const r = RNG.next();
+    if (r < E.mandatoryShare) return { kind: 'mandatory', ev: RNG.pick(EVENTS.mandatory) };
+    if (r < E.mandatoryShare + E.pressShare) return { kind: 'press', ev: EVENTS.press };
+    const pool = EVENTS.dilemmas.filter(d => d.id !== 'trip' || p.partner);
+    return { kind: 'dilemma', ev: RNG.pick(pool) };
+  },
+  // aplica os efeitos de uma opção (e o risco escondido)
+  apply(g, fx, risk) {
+    const p = g.player, out = { rel: {}, energy: 0, money: 0, injury: 0, skill: null };
+    for (const [k, v] of Object.entries(fx || {})) {
+      if (k === 'energy') out.energy = Energy.spend(g, -v) ;
+      else if (k === 'money') {
+        const m = v === 'wage2' ? p.contract.wage * 2 + 5 : v === 'lose' ? -Math.min(p.money, Math.max(5, Math.round(p.money * 0.1))) : v;
+        p.money += m; out.money = m;
+      } else if (k === 'love' && !p.partner) continue;
+      else { out.rel[k] = Rel.add(g, k, v); Rel.attend(g, k); }
+    }
+    if (risk && RNG.chance(risk.p)) {
+      if (risk.injury) out.injury = Injury.add(g, risk.injury);
+      if (risk.skill) { const k = RNG.pick(SKILLS); const b = p.skills[k]; p.skills[k] = Math.max(0, b + risk.skill); out.skill = { k, d: p.skills[k] - b }; }
+    }
+    return out;
+  },
+  mandatory(g, ev) {
+    Energy.spend(g, BALANCE.energy.eventCost);
+    return Events.apply(g, ev.fx);
+  },
+};
+
+var Injury = {
+  add(g, n) { const [a, b] = BALANCE.injury.matches; const m = n || RNG.int(a, b); g.player.injury = Math.max(g.player.injury || 0, m); return m; },
+  // risco de lesão num lance com empenho máximo e energia baixa
+  momentRisk(g, effort) {
+    const I = BALANCE.injury;
+    if (effort === 3 && g.player.energy < I.energyBelow && RNG.chance(I.chance)) return Injury.add(g);
+    return 0;
+  },
+  out(g) { return (g.player.injury || 0) > 0; },
+};
+
+var Bribe = {
+  accept(g, amount) { g.player.bribe = { amount }; },
+  // depois da partida: paga se o time perdeu; pode ser descoberto (punição enorme e possível demissão)
+  settle(g, result) {
+    const p = g.player, b = p.bribe, B = BALANCE.bribe;
+    if (!b) return null;
+    p.bribe = null;
+    const out = { paid: 0, discovered: false, fired: false };
+    if (RNG.chance(B.discover + (result >= 0 ? 0.15 : 0))) {
+      out.discovered = true;
+      ['boss', 'fans', 'spons'].forEach(k => Rel.add(g, k, -B.punish));
+      p.sponsors = [];
+      if (RNG.chance(B.fireChance)) {
+        out.fired = true;
+        const w = g.world, c = w.clubs[p.clubId];
+        const lowest = w.countries[c.country].divisions[w.countries[c.country].divisions.length - 1];
+        const to = RNG.pick(lowest.teams.filter(id => id !== p.clubId));
+        p.clubId = to; p.contract = Contract.base(Math.max(1, Math.round(p.star / 2)));
+        const N = BALANCE.relationships.newClub; p.rel.boss = N.boss - 20; p.rel.team = N.team; p.rel.fans = N.fans - 20;
+        out.newClub = to;
+      }
+    } else if (result < 0) { p.money += b.amount; out.paid = b.amount; }
+    return out;
+  },
+};
+
+// Seleção nacional: convocação, relações próprias (só mudam com atuações pela seleção).
+var National = {
+  eligible(g) {
+    const N = BALANCE.national, p = g.player, c = g.world.clubs[p.clubId];
+    return p.star >= N.minStar && (c.strength >= N.clubStrength || c.tier === 0);
+  },
+  called(g) { return National.eligible(g) && !!g.world.nations[g.player.country]; },
+  nationId(g) { return g.world.nations[g.player.country]; },
+};
+
+// Cavalos (exigem estábulo) e cassino.
+var Horses = {
+  price(stars) { return BALANCE.horses.price[stars - 1]; },
+  buy(g, stars) {
+    const p = g.player, c = Horses.price(stars);
+    if (!Life.unlocked(g, 'horses') || p.money < c) return false;
+    p.money -= c; p.horses.push({ id: Date.now() % 1e7 + RNG.int(0, 999), stars, energy: 60, wins: 0 });
+    return true;
+  },
+  trainCost(h) { return h.stars >= 5 ? 0 : Math.round(Horses.price(h.stars + 1) * BALANCE.horses.trainCostPct); },
+  train(g, i) {
+    const h = g.player.horses[i], c = Horses.trainCost(h);
+    if (!h || h.stars >= 5 || g.player.money < c) return false;
+    g.player.money -= c; h.stars++; h.energy = Math.max(0, h.energy - 20);
+    return true;
+  },
+  sell(g, i) {
+    const h = g.player.horses[i]; if (!h) return 0;
+    const v = Math.round(Horses.price(h.stars) * BALANCE.horses.sellPct);
+    g.player.money += v; g.player.horses.splice(i, 1);
+    return v;
+  },
+  // chance relativa: estrelas e energia (ideal entre 30% e 70%)
+  power(h) {
+    const [lo, hi] = BALANCE.horses.idealEnergy;
+    const ef = h.energy < lo ? 0.6 + h.energy / lo * 0.4 : h.energy > hi ? 1 - (h.energy - hi) / 100 : 1;
+    return h.stars * ef;
+  },
+  raceReady(g) { return g.player.horses.length > 0 && g.player.raceIn <= 0; },
+  // corrida: cavalo do jogador contra 5 rivais. Retorna colocação e prêmio
+  race(g, i) {
+    const H = BALANCE.horses, h = g.player.horses[i];
+    if (!h || !Horses.raceReady(g)) return null;
+    const rivals = Array.from({ length: 5 }, () => ({ rival: true, p: RNG.range(1, 5) }));
+    const field = rivals.concat([{ me: true, p: Horses.power(h) }]).map(x => ({ ...x, score: x.p * RNG.range(0.6, 1.4) }));
+    field.sort((a, b) => b.score - a.score);
+    const place = field.findIndex(x => x.me) + 1;
+    const prize = place <= 3 ? H.prize[place - 1] * h.stars : 0;
+    g.player.money += prize;
+    if (place === 1) h.wins++;
+    h.energy = Math.max(0, h.energy - H.raceDrain);
+    g.player.raceIn = H.raceEvery;
+    return { place, prize, order: field.map(x => (x.me ? 'me' : 'r')) };
+  },
+  // a cada partida: cavalos descansam; contador da próxima corrida
+  tick(g) {
+    const p = g.player;
+    p.horses.forEach(h => { h.energy = Math.min(100, h.energy + BALANCE.horses.recover); });
+    if (p.raceIn > 0) p.raceIn--;
+    return Horses.raceReady(g);
+  },
+};
+
+var Casino = {
+  underage(g) { return g.player.age < BALANCE.casino.minAge; },
+  // entrar com menos de 18: punição forte (uma vez por visita)
+  enter(g) {
+    g.player.casinoSession = { start: g.player.money };
+    if (!Casino.underage(g)) return null;
+    const P = BALANCE.casino.underagePenalty;
+    return { boss: Rel.add(g, 'boss', -P.boss), fans: Rel.add(g, 'fans', -P.fans) };
+  },
+  // perdas grandes na sessão derrubam felicidade e namorada(o)
+  leave(g) {
+    const s = g.player.casinoSession; g.player.casinoSession = null;
+    if (!s) return null;
+    if (s.start - g.player.money > s.start * BALANCE.casino.bigLossPct) {
+      const out = { fans: Rel.add(g, 'fans', -3) };
+      if (g.player.partner) out.love = Rel.add(g, 'love', -10);
+      return out;
+    }
+    return null;
+  },
+  bet(g, v) { if (v <= 0 || g.player.money < v) return false; g.player.money -= v; return true; },
+  // ----- blackjack -----
+  card() { return RNG.int(1, 13); },
+  bjValue(hand) {
+    let t = 0, aces = 0;
+    hand.forEach(c => { const v = c > 10 ? 10 : c; if (c === 1) aces++; t += c === 1 ? 11 : v; });
+    while (t > 21 && aces) { t -= 10; aces--; }
+    return t;
+  },
+  bjStart(g, bet) { if (!Casino.bet(g, bet)) return null; return { bet, me: [Casino.card(), Casino.card()], dealer: [Casino.card(), Casino.card()], over: false, res: null }; },
+  bjHit(s) { s.me.push(Casino.card()); if (Casino.bjValue(s.me) > 21) { s.over = true; s.res = 'lose'; } return s; },
+  bjStand(g, s) {
+    while (Casino.bjValue(s.dealer) < 17) s.dealer.push(Casino.card());
+    const me = Casino.bjValue(s.me), d = Casino.bjValue(s.dealer);
+    s.over = true;
+    const bj = me === 21 && s.me.length === 2;
+    s.res = d > 21 || me > d ? 'win' : me === d ? 'push' : 'lose';
+    const pay = s.res === 'win' ? s.bet * (bj ? 2.5 : 2) : s.res === 'push' ? s.bet : 0;
+    g.player.money += Math.round(pay); s.pay = Math.round(pay);
+    return s;
+  },
+  // ----- roleta: aposta em cor, par/ímpar, metade ou número -----
+  REDS: [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36],
+  rouletteWins(bet, n) {
+    if (typeof bet === 'number') return n === bet;
+    if (n === 0) return false;
+    return { red: Casino.REDS.includes(n), black: !Casino.REDS.includes(n), even: n % 2 === 0, odd: n % 2 === 1, low: n <= 18, high: n >= 19 }[bet];
+  },
+  roulette(g, bet, value) {
+    if (!Casino.bet(g, value)) return null;
+    const n = RNG.int(0, 36), win = Casino.rouletteWins(bet, n);
+    const pay = win ? value * (typeof bet === 'number' ? 36 : 2) : 0;
+    g.player.money += pay;
+    if (win) g.player.rouletteWin = true;
+    return { n, win, pay };
+  },
+  // ----- caça-níqueis -----
+  SLOTS: ['🍒', '🍋', '🔔', '⭐', '💎', '7️⃣'],
+  SLOT_PAY: { '🍒': 3, '🍋': 5, '🔔': 8, '⭐': 12, '💎': 25, '7️⃣': 50 },
+  slots(g, value) {
+    if (!Casino.bet(g, value)) return null;
+    const r = [0, 1, 2].map(() => RNG.weighted(Casino.SLOTS, [30, 25, 18, 13, 9, 5]));
+    let pay = 0;
+    if (r[0] === r[1] && r[1] === r[2]) pay = value * Casino.SLOT_PAY[r[0]];
+    else if (r[0] === r[1] || r[1] === r[2]) pay = value;   // par devolve a aposta
+    g.player.money += pay;
+    return { r, pay };
+  },
+};
+
+// Aposentadoria, pontuação final, recordes, prêmios de temporada e conquistas.
+var Retire = {
+  canRetire(g) { const p = g.player, R = BALANCE.retire; return p.age >= R.minAge || (p.seasonsPlayed || 0) >= 10; },
+  forced(g) { return g.player.age >= BALANCE.retire.forcedAge; },
+  wealth(g) {
+    const p = g.player;
+    const goods = Object.keys(p.owned).reduce((s, id) => s + (Life.def(id) ? Life.def(id).price : 0), 0);
+    const horses = p.horses.reduce((s, h) => s + Horses.price(h.stars), 0);
+    return p.money + goods + horses;
+  },
+  // gols×10 + assistências×8 + títulos×500 + jogos seleção×50 + prêmios×300 + patrimônio/100 + Star Rating máximo×20
+  score(g) {
+    const p = g.player, s = p.stats;
+    return Math.round(s.goals * 10 + s.assists * 8 + s.titles * 500 + s.intl * 50 + (p.awards || []).length * 300 + Retire.wealth(g) / 100 + p.starMax * 20);
+  },
+  KEY: 'rag2_records',
+  records() { try { return JSON.parse(localStorage.getItem(Retire.KEY) || '[]'); } catch (e) { return []; } },
+  retire(g) {
+    const p = g.player;
+    if (p.retired) return p.finalScore;
+    p.retired = true; p.finalScore = Retire.score(g);
+    const rec = { name: p.name, score: p.finalScore, age: p.age, goals: p.stats.goals, titles: p.stats.titles, star: p.starMax, country: p.country, date: Date.now() };
+    try {
+      const list = Retire.records().concat([rec]).sort((a, b) => b.score - a.score).slice(0, 10);
+      localStorage.setItem(Retire.KEY, JSON.stringify(list));
+    } catch (e) { /* sem armazenamento */ }
+    return p.finalScore;
+  },
+};
+
+var Awards = {
+  // prêmios de fim de temporada
+  season(g, seasonStats) {
+    const A = BALANCE.awards, p = g.player, out = [];
+    const avg = seasonStats.ratings.length ? Util.avg(seasonStats.ratings) : 0;
+    if (seasonStats.apps >= A.seasonMinApps && avg >= A.seasonAvg) out.push('season');
+    if (p.star >= A.worldStar && avg >= A.worldAvg && seasonStats.apps >= A.seasonMinApps) out.push('world');
+    out.forEach(k => p.awards.push({ kind: k, season: g.world.season - 1 }));
+    return out;
+  },
+};
+
+var Achievements = {
+  rules: {
+    contract: (g) => (g.player.clubHistory || []).length > 0 || (g.player.contract.star || 1) > 1,
+    goal1: (g) => g.player.stats.goals >= 1, hattrick: (g, c) => c.match && c.match.perf.goals >= 3,
+    pass5: (g, c) => c.match && c.match.passes >= 5, pass10: (g, c) => c.match && c.match.passes >= 10,
+    assist1: (g) => g.player.stats.assists >= 1, assist3: (g, c) => c.match && c.match.perf.assists >= 3,
+    motm1: (g) => g.player.stats.motm >= 1, motm10: (g) => g.player.stats.motm >= 10, motm25: (g) => g.player.stats.motm >= 25, motm50: (g) => g.player.stats.motm >= 50,
+    perfect5: (g) => (g.player.perfectStreak || 0) >= 5,
+    winLeague1: (g, c) => c.match && c.match.result > 0 && c.match.competition === 'league',
+    winCup1: (g, c) => c.match && c.match.result > 0 && (c.match.competition === 'ncup' || c.match.competition === 'ccup'),
+    cup: (g) => (g.player.trophies || []).some(t => t.kind !== 'league'), league: (g) => (g.player.trophies || []).some(t => t.kind === 'league' && t.tier === 0),
+    lowerTitle: (g) => (g.player.trophies || []).some(t => t.kind === 'league' && t.tier > 0),
+    win5: (g, c) => c.match && c.match.margin >= 5,
+    goals20s: (g) => g.player.season.goals >= 20, passes200s: (g) => g.player.season.passes >= 200, assists20s: (g) => g.player.season.assists >= 20,
+    goals50: (g) => g.player.stats.goals >= 50, goals100: (g) => g.player.stats.goals >= 100,
+    buyCan: (g) => Object.values(g.player.cans).some(n => n > 0), buyBoots: (g) => g.player.boots.some(b => b.id !== 'b0'),
+    buySuper: (g) => g.player.boots.some(b => Boots.def(b.id).tier === 3),
+    allItems: (g) => LIFE.items.every(d => g.player.owned[d.id]), allHomes: (g) => LIFE.homes.every(d => g.player.owned[d.id]), allVehicles: (g) => LIFE.vehicles.every(d => g.player.owned[d.id]),
+    life100: (g) => Life.lifestyle(g) >= 100, roulette: (g) => !!g.player.rouletteWin, partner: (g) => !!g.player.partner,
+    rel100boss: (g) => g.player.rel.boss >= 100, rel100team: (g) => g.player.rel.team >= 100, rel100fans: (g) => g.player.rel.fans >= 100,
+    rel100love: (g) => !!g.player.partner && g.player.rel.love >= 100, rel100spons: (g) => g.player.rel.spons >= 100,
+    happy100: (g) => Rel.happiness(g) >= 100, trainer: (g) => !!g.player.staff.trainer, agent: (g) => !!g.player.staff.agent,
+    national: (g) => g.player.stats.intl >= 1, worldBest: (g) => (g.player.awards || []).some(a => a.kind === 'world'),
+  },
+  // retorna as conquistas desbloqueadas agora
+  check(g, ctx = {}) {
+    const got = g.player.achievements = g.player.achievements || {}, out = [];
+    for (const [id] of ACHIEVEMENTS) {
+      if (got[id]) continue;
+      const f = Achievements.rules[id];
+      try { if (f && f(g, ctx)) { got[id] = { season: g.world.season }; out.push(id); } } catch (e) { /* ignora */ }
+    }
+    return out;
+  },
+};
+
 // Simulador da partida (sem interface). Gera eventos minuto a minuto e pausa nos lances do jogador.
 var Match = {
   create(g, fixture, opts) {
     const p = g.player, M = BALANCE.match;
-    const mySide = fixture.h === p.clubId ? 0 : 1;
-    const reserve = Energy.isReserve(g);
+    const teamId = State.teamId(g), intl = !!g.world.clubs[teamId].isNation;
+    const mySide = fixture.h === teamId ? 0 : 1;
+    const injured = Injury.out(g);   // lesionado: fica fora
+    const reserve = !injured && (intl ? p.energy < BALANCE.energy.reserveThreshold : Energy.isReserve(g));
     const date = League.date(g.world);
     const m = {
       fixture: { h: fixture.h, a: fixture.a }, mySide, minute: 0, score: [0, 0], events: [],
       scheme: opts.scheme || p.scheme, effort: opts.effort || p.effort,
-      reserve, onPitch: !reserve, enterAt: reserve ? 46 : 0, subbedOff: false, done: false,
+      reserve, onPitch: !reserve && !injured, enterAt: injured ? 999 : reserve ? 46 : 0, subbedOff: false, done: false,
+      teamId, intl, injured, bribe: !!p.bribe, fxRef: fixture,
       weather: RNG.pick(['sun', 'sun', 'cloud', 'rain']),
       perf: { goals: 0, assists: 0, passes: { simple: 0, good: 0, great: 0, stunning: 0 }, chances: 0, fails: 0, wasted: 0, greedy: 0, lost: 0, effort: opts.effort || p.effort, played: false },
       moments: [], pending: null,
-      competition: date ? date.kind : 'league', ko: !!fixture.ko, boos: Rel.boos(g, mySide === 0), captain: !!p.captain,
+      competition: date ? date.kind : 'league', ko: !!fixture.ko, boos: !intl && Rel.boos(g, mySide === 0), captain: !!p.captain && !intl,
     };
     Match.planMoments(g, m);
     return m;
@@ -1836,6 +2360,7 @@ var Match = {
     const M = BALANCE.match;
     let n = RNG.int(M.momentsMin, M.momentsMax) * M.effortMoments[m.effort - 1] * (0.85 + g.player.rel.team / 333);
     if (m.reserve) n *= M.reserveMoments;
+    if (m.injured) { m.moments = []; return; }
     n = Math.max(1, Math.round(n));
     const from = Math.max(3, m.enterAt + 2), mins = new Set();
     let guard = 0;
@@ -1856,12 +2381,19 @@ var Match = {
     return { att, def };
   },
 
+  // cobrador oficial de bola parada: Bola Parada acima do limite da divisão
+  isTaker(g, m) {
+    const tier = Math.max(0, g.world.clubs[m.teamId].tier);
+    return Skills.effective(g, 'freekick') >= BALANCE.setPieces.takerByTier[tier];
+  },
   momentType(g, m) {
     const M = BALANCE.match;
     const mix = { ...M.momentMix[g.player.pos] };
     if (m.scheme === 'att') { mix.attack += M.schemeShift; mix.intercept = Math.max(0.05, mix.intercept - M.schemeShift); }
     if (m.scheme === 'def') { mix.intercept += M.schemeShift; mix.attack = Math.max(0.05, mix.attack - M.schemeShift); }
-    return RNG.weighted(['intercept', 'pass', 'attack'], [mix.intercept, mix.pass, mix.attack]);
+    if (Match.isTaker(g, m)) mix.setpiece = BALANCE.setPieces.weight;
+    const keys = Object.keys(mix);
+    return RNG.weighted(keys, keys.map(k => mix[k]));
   },
 
   ev(m, type, side, extra) { const e = { min: m.minute, type, side, ...extra }; m.events.push(e); return e; },
@@ -1872,7 +2404,7 @@ var Match = {
     const start = m.events.length;
     m.minute++;
     const p = g.player;
-    if (!m.onPitch && !m.subbedOff && m.minute >= m.enterAt && m.enterAt > 0) {
+    if (!m.onPitch && !m.subbedOff && !m.injured && m.minute >= m.enterAt && m.enterAt > 0) {
       m.onPitch = true; Match.ev(m, 'enter', m.mySide);
     }
     if (m.onPitch) {
@@ -1930,13 +2462,19 @@ var Match = {
           m.score[s]++; pf.assists++; Match.ev(m, 'goal', s, { assist: true, mine: true });
         } else if (!res.backwards && RNG.chance(0.35)) next = { type: 'attack' };
       } else { pf.fails++; pf.lost++; Match.ev(m, 'lost', s, { mine: true }); }
-    } else if (res.type === 'attack') {
+    } else if (res.type === 'dribble') {
+      if (res.ok) { Match.ev(m, 'dribble', s, { mine: true }); pf.chances++; next = { type: 'attack' }; }
+      else { pf.fails++; pf.lost++; Match.ev(m, 'lost', s, { mine: true }); }
+    } else if (res.type === 'heading' || res.type === 'setpiece' || res.type === 'attack') {
       if (res.greedy) pf.greedy++;
       if (res.result === 'goal') { m.score[s]++; pf.goals++; pf.chances++; Match.ev(m, 'goal', s, { mine: true }); }
       else if (res.result === 'assist') { m.score[s]++; pf.assists++; pf.chances++; Match.ev(m, 'goal', s, { assist: true, mine: true }); }
       else if (res.result === 'saved' || res.result === 'miss') { pf.chances++; pf.wasted++; Match.ev(m, res.result === 'saved' ? 'save' : 'shot', s, { mine: true }); }
       else { pf.fails++; pf.lost++; Match.ev(m, 'lost', s, { mine: true }); }
     }
+    // empenho máximo com energia baixa: risco de lesão
+    const inj = Injury.momentRisk(g, m.effort);
+    if (inj) { m.onPitch = false; m.subbedOff = true; m.injuredNow = inj; Match.ev(m, 'injury', s, { mine: true }); next = null; }
     if (next) m.pending = next;
     return next;
   },
@@ -1946,6 +2484,8 @@ var Match = {
     const pr = Skills.params(g), sk = Util.avg(SKILLS.map(k => Skills.effective(g, k))) / 60;
     if (moment.type === 'intercept') return { type: 'intercept', ok: RNG.chance(0.35 + sk * 0.4) };
     if (moment.type === 'pass') return { type: 'pass', ok: RNG.chance(0.55 + sk * 0.35), dist: RNG.range(8, pr.passRange) };
+    if (moment.type === 'dribble') return { type: 'dribble', ok: RNG.chance(0.35 + sk * 0.4) };
+    if (moment.type === 'heading' || moment.type === 'setpiece') { const r = RNG.next(); return { type: moment.type, result: r < 0.15 + sk * 0.25 ? 'goal' : r < 0.6 ? 'saved' : 'miss' }; }
     const r = RNG.next();
     return { type: 'attack', result: r < 0.12 + sk * 0.25 ? 'goal' : r < 0.2 + sk * 0.3 ? 'assist' : r < 0.6 ? 'saved' : 'lost' };
   },
@@ -1955,34 +2495,50 @@ var Match = {
     const p = g.player, W = g.world;
     const my = m.score[m.mySide], ot = m.score[1 - m.mySide];
     const result = Math.sign(my - ot);
-    const fx = League.fixtureFor(W, p.clubId);
+    const fx = m.fxRef || League.fixtureFor(W, m.teamId);
     League.setResult(W, fx, m.score);
-    const advanced = fx.ko ? fx.w === p.clubId : null;
+    const advanced = fx.ko ? fx.w === m.teamId : null;
     const rating = Progression.rating(m.perf, result);
     const deltas = Progression.relDeltas(m.perf, result);
-    const relOut = Progression.applyRel(g, deltas);
-    Object.keys(relOut).forEach(k => { if (deltas[k] > 0) Rel.attend(g, k); });   // boa atuação conta como atenção
-    const decayed = Rel.decay(g);
+    let relOut, decayed = {};
+    if (m.intl) {
+      // seleção: só mudam as relações da seleção
+      relOut = {};
+      for (const k in deltas) { const b = p.nrel[k]; p.nrel[k] = Util.clamp(b + deltas[k], 0, 100); relOut[k] = p.nrel[k] - b; }
+    } else {
+      relOut = Progression.applyRel(g, deltas);
+      Object.keys(relOut).forEach(k => { if (deltas[k] > 0) Rel.attend(g, k); });   // boa atuação conta como atenção
+      decayed = Rel.decay(g);
+    }
     const xp = Progression.xpFrom(deltas, m.perf);
     const starBefore = p.star;
     const levels = Progression.addXp(g, xp);
-    const pay = Progression.payment(g, m.perf);
+    let pay = Progression.payment(g, m.perf);
+    if (m.intl) {   // pela seleção não há salário nem bônus, só patrocínio
+      const sub = pay.sponsors, ag = Math.round(sub * Staff.agentPct(g));
+      pay = { wage: 0, goals: 0, assists: 0, sponsors: sub, agent: ag, total: sub + ag, intl: true };
+    }
     p.money += pay.total;
     const passes = Object.values(m.perf.passes).reduce((a, b) => a + b, 0);
     p.stats.apps += m.perf.played ? 1 : 0; p.stats.goals += m.perf.goals; p.stats.assists += m.perf.assists; p.stats.passes += passes;
     p.season.apps += m.perf.played ? 1 : 0; p.season.goals += m.perf.goals; p.season.assists += m.perf.assists; p.season.passes += passes;
+    if (m.intl && m.perf.played) p.stats.intl++;
     if (rating != null) p.season.ratings.push(rating);
+    p.perfectStreak = rating != null && rating >= 9.5 ? (p.perfectStreak || 0) + 1 : 0;
     // craque do jogo: sua nota contra uma nota estimada dos outros
     const best = 6.5 + RNG.range(0, 1.6) + (result < 0 ? -0.5 : 0);
     const motm = rating != null && rating >= 7 && rating >= best;
     if (motm) p.stats.motm++;
-    p.contract.matchesLeft = Math.max(0, p.contract.matchesLeft - 1);
+    if (!m.intl) p.contract.matchesLeft = Math.max(0, p.contract.matchesLeft - 1);
+    if (m.injured) p.injury = Math.max(0, p.injury - 1);
+    const bribe = m.bribe ? Bribe.settle(g, result) : null;
     const skillDecay = Skills.tickDecay(g);
-    const bootBroke = Boots.wear(g);
+    const bootBroke = m.perf.played ? Boots.wear(g) : null;
     const lifeBroke = Life.wear(g);
     const spons = Sponsors.tick(g);
     const staffEnded = Staff.tick(g);
-    const captain = Rel.updateCaptain(g);
+    const horses = Horses.tick(g);
+    const captain = m.intl ? null : Rel.updateCaptain(g);
     const adv = Career.advance(g);
     const requested = Transfers.tick(g);
     Career.checkContract(g);
@@ -1990,10 +2546,11 @@ var Match = {
       score: m.score.slice(), mySide: m.mySide, fixture: m.fixture, result, rating, motm,
       perf: m.perf, passes, deltas: relOut, relDecay: decayed, xp, levels, starBefore, starAfter: p.star, pay, decayed: skillDecay,
       season: adv.season, window: adv.window + requested, skipped: adv.skipped, captain, bootBroke, lifeBroke, spons, staffEnded,
-      competition: m.competition, ko: m.ko, pens: !!fx.pens, advanced,
-      reserve: m.reserve, subbedOff: m.subbedOff,
+      competition: m.competition, ko: m.ko, pens: !!fx.pens, advanced, intl: m.intl, injured: m.injured, injuredNow: m.injuredNow || 0,
+      bribe, horses, margin: my - ot, reserve: m.reserve, subbedOff: m.subbedOff,
     };
     g.lastMatch = summary;
+    summary.achievements = Achievements.check(g, { match: summary });
     return summary;
   },
 };
@@ -2545,9 +3102,11 @@ var Drills = {
   },
 };
 
-// Lances jogáveis da partida: interceptação, passe no meio-campo e jogada de ataque.
+// Lances jogáveis da partida: interceptação, passe, ataque, drible, cabeceio e bola parada.
 // Você controla só o seu jogador; companheiros e adversários são robôs.
 var Moments = {
+  TYPE_ICON: { intercept: '🛡', pass: '🔁', attack: '⚽', dribble: '💨', heading: '🙆', setpiece: '🎯' },
+
   run(host, type, g, ctxInfo, onDone) {
     const pr = Skills.params(g), look = { ...g.player.look, boot: Boots.color(g) };
     if (ctxInfo.boos) pr.shake *= BALANCE.relationships.boosShake;   // vaias da torcida em casa
@@ -2555,42 +3114,46 @@ var Moments = {
     const myColors = ctxInfo.myColors, oppColors = ctxInfo.oppColors;
     host.innerHTML = `
       <canvas id="mm-canvas" width="${MG.W}" height="${MG.H}"></canvas>
-      <div class="mg-hud"><div class="mm-type">${{ intercept: '🛡', pass: '🔁', attack: '⚽' }[type]}</div>
+      <div class="mg-hud"><div class="mm-type">${Moments.TYPE_ICON[type]}</div>
         <div class="mg-speed">${UI.speedPicker()}</div></div>
       <div id="mm-cards" class="mm-cards"></div>`;
     const cv = host.querySelector('#mm-canvas'), ctx = cv.getContext('2d');
     let S, kc = null, loop, done = false, stamp = null, flash = null;
-    const input = { down: false, target: null };
+    const input = { down: false, target: null, lastTap: 0 };
+    const rec = [];   // quadros para o replay
 
     const finish = (res, icon) => {
       if (done) return;
       done = true;
-      flash = { icon: icon || (res.ok || res.result === 'goal' || res.result === 'assist' ? '✔' : '✖'), t: 1.3 };
-      Sound.play(flash.icon === '✔' ? 'good' : 'bad');
-      setTimeout(() => { loop.stop(); onDone(res); }, 1500);
+      const good = res.ok || res.result === 'goal' || res.result === 'assist';
+      flash = { icon: icon || (good ? '✔' : '✖'), t: 1.3 };
+      Sound.play(res.result === 'goal' || res.result === 'assist' ? 'goal' : good ? 'good' : 'bad');
+      const end = () => { loop.stop(); onDone(res); };
+      // depois de um gol: botão de replay por 5 s
+      if ((res.result === 'goal' || res.result === 'assist') && rec.length > 10) setTimeout(() => Moments.offerReplay(host, rec, S, ctxInfo, look, end), 1300);
+      else setTimeout(end, 1500);
     };
 
     // ---------- montar cena ----------
-    if (type === 'intercept') {
-      const L = Util.clamp(q * 60, 5, 55);
-      S = Drills.setup.pace(L, BALANCE.minigame);
-      S.t = 0; S.state = 'play';
-    } else if (type === 'pass') {
-      S = Moments.setupPass(pr, q);
-    } else {
-      S = Moments.setupAttack(pr, q);
-    }
+    if (type === 'intercept') { S = Drills.setup.pace(Util.clamp(q * 60, 5, 55), BALANCE.minigame); S.t = 0; S.state = 'play'; }
+    else if (type === 'pass') S = Moments.setupPass(pr, q);
+    else if (type === 'dribble') S = Moments.setupDribble(pr, q, g);
+    else if (type === 'heading') S = Moments.setupHeading(pr, q);
+    else if (type === 'setpiece') S = Moments.setupSetPiece(pr, q);
+    else S = Moments.setupAttack(pr, q);
+    S.type = type;
+    const goalScene = ['attack', 'heading', 'setpiece'].includes(type);
     MG.debug = { get S() { return S; }, get kc() { return kc; } };
-    if (!S.pace) {
-      kc = MG.KickControl({ pr, onKick: (ang, power, curve) => { MG.kick(S.ball, ang, power, curve, pr); S.kicked = true; S.from = { x: S.ball.x, y: S.ball.y }; S.cardsEl && (S.cardsEl.innerHTML = ''); } });
+    if (!S.pace && !S.dribble && !S.heading) {
+      kc = MG.KickControl({ pr, onKick: (ang, power, curve) => { MG.kick(S.ball, ang, power, curve, pr); S.kicked = true; S.from = { x: S.ball.x, y: S.ball.y }; S.cardsEl && (S.cardsEl.innerHTML = ''); Sound.play('kick'); } });
     }
 
     // atalhos de passe (cartões na base)
-    if (type === 'pass' || type === 'attack') {
+    if ((type === 'pass' || type === 'attack' || S.sub === 'corner') && S.mates.length) {
       const el = host.querySelector('#mm-cards');
       S.cardsEl = el;
       const cards = S.mates.slice().sort((a, b) => Moments.openness(S, b) - Moments.openness(S, a)).slice(0, 3);
-      el.innerHTML = cards.map((m, i) => `<button class="mate-card" data-i="${S.mates.indexOf(m)}" data-tip="${STR.icons.passes}"><span class="mc-shirt" style="background:${myColors[0]};color:${myColors[1]}">${m.num}</span></button>`).join('');
+      el.innerHTML = cards.map(m => `<button class="mate-card" data-i="${S.mates.indexOf(m)}" data-tip="${STR.icons.passes}"><span class="mc-shirt" style="background:${myColors[0]};color:${myColors[1]}">${m.num}</span></button>`).join('');
       el.querySelectorAll('.mate-card').forEach(b => b.onclick = () => {
         if (S.kicked || done) return;
         const m = S.mates[+b.dataset.i];
@@ -2602,89 +3165,103 @@ var Moments = {
     cv.addEventListener('pointerdown', (e) => {
       if (done) return;
       const p = MG.pointer(cv, e); cv.setPointerCapture(e.pointerId);
-      if (S.pace) { input.down = true; input.target = MG.toWorld(S.cam, p.sx, p.sy); return; }
-      if (!S.pace && S.kicked && S.ball.moving && pr.swerve) { S.sw = p.sx; return; }   // chuteira com curva: desliza o dedo com a bola no ar
+      const wpt = MG.toWorld(S.cam, p.sx, p.sy);
+      if (S.pace) { input.down = true; input.target = wpt; return; }
+      if (S.dribble) {
+        const now = performance.now();
+        if (now - input.lastTap < BALANCE.dribble.feintWindow * 1000) Moments.feint(S);   // toque duplo: finta
+        input.lastTap = now; input.down = true; input.target = wpt; return;
+      }
+      if (S.heading) { Moments.header(S, wpt, pr, g); return; }
+      if (S.kicked && S.ball.moving && pr.swerve) { S.sw = p.sx; return; }   // chuteira com curva: desliza o dedo com a bola no ar
+      // capitão: arrasta companheiros antes do chute
+      if (ctxInfo.captain && !S.kicked && kc.phase === 'idle') {
+        const m = S.mates.find(mm => Math.hypot(mm.x - wpt.x, mm.y - wpt.y) < 1.6);
+        if (m) { S.dragMate = m; return; }
+      }
       kc.down(p, MG.toScreen(S.cam, S.ball.x, S.ball.y));
     });
     cv.addEventListener('pointermove', (e) => {
-      const p = MG.pointer(cv, e);
-      if (S.pace) { if (input.down) input.target = MG.toWorld(S.cam, p.sx, p.sy); return; }
+      const p = MG.pointer(cv, e), wpt = MG.toWorld(S.cam, p.sx, p.sy);
+      if (S.pace || S.dribble) { if (input.down) input.target = wpt; return; }
       if (S.sw != null) { const B = BALANCE.boots; S.ball.spin = Util.clamp(S.ball.spin + (p.sx - S.sw) * B.swervePerPx, -B.swerveMax, B.swerveMax); S.sw = p.sx; return; }
-
-      kc.move(p);
+      if (S.dragMate) {
+        const m = S.dragMate, R = BALANCE.captain.dragRadius, dx = wpt.x - m.ox, dy = wpt.y - m.oy, d = Math.hypot(dx, dy);
+        const k = d > R ? R / d : 1;
+        m.x = m.hx = m.ox + dx * k; m.y = m.hy = Math.max(1, m.oy + dy * k);
+        return;
+      }
+      kc && kc.move(p);
     });
-    const up = () => { input.down = false; if (S) S.sw = null; kc && kc.up(); };
+    const up = () => { input.down = false; if (S) { S.sw = null; S.dragMate = null; } kc && kc.up(); };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 
     // ---------- física ----------
+    let frame = 0;
     const step = (dt) => {
-      if (done && !S.ball) return;
       S.t = (S.t || 0) + dt;
       if (S.pace) {
         if (!done) Drills.stepPace(S, pr, input, dt, (ok) => { S.state = 'end'; finish({ type: 'intercept', ok }); });
         return;
       }
+      if (!S.pace && frame++ % 2 === 0 && rec.length < 900) rec.push(Moments.snap(S));
+      if (S.dribble) return Moments.stepDribble(S, dt, q, pr, input, done, finish);
+      if (S.heading) return Moments.stepHeading(S, dt, q, done, finish);
       Moments.stepWorld(S, dt, q, pr);
+      if (S.gk) MG.stepGK(S.gk, S.ball, dt);
       if (done) return;
       const b = S.ball;
+      const failRes = type === 'pass' ? { type, ok: false } : { type, result: 'lost' };
       // marcação chega antes do chute
-      if (!S.kicked && S.presser && Math.hypot(S.presser.x - b.x, S.presser.y - b.y) < 0.9) {
-        return finish(type === 'pass' ? { type, ok: false } : { type, result: 'lost' });
-      }
+      if (!S.kicked && S.presser && Math.hypot(S.presser.x - b.x, S.presser.y - b.y) < 0.9) return finish(failRes);
       if (!S.kicked) return;
-      // adversários interceptam bola baixa
-      for (const o of S.opps) if (MG.hits(b, o, 0.45, 1.9) && Math.hypot(b.x - S.from.x, b.y - S.from.y) > 1.5) {
+      // barreira e adversários interceptam bola baixa
+      for (const o of S.opps) if (MG.hits(b, o, o.wall ? 0.35 : 0.45, o.wall ? 1.85 : 1.9) && Math.hypot(b.x - S.from.x, b.y - S.from.y) > 1.5) {
         b.vx *= -0.2; b.vy *= -0.2;
-        return finish(type === 'pass' ? { type, ok: false } : { type, result: 'lost' });
+        return finish(S.setpiece ? { type, result: 'miss' } : failRes);
       }
       // companheiro recebe
       for (const m of S.mates) {
-        if (Math.hypot(b.x - m.x, b.y - m.y) < 1.0 && b.z < 1.8 && Math.hypot(b.x - S.from.x, b.y - S.from.y) > 2) {
+        if (Math.hypot(b.x - m.x, b.y - m.y) < 1.0 && b.z < (S.sub === 'corner' ? 2.4 : 1.8) && Math.hypot(b.x - S.from.x, b.y - S.from.y) > 2) {
           b.moving = false; b.vx = b.vy = b.vz = 0;
-          if (m.offside) { m.showFlag = true; return finish(type === 'pass' ? { type, ok: false } : { type, result: 'lost' }, '🚩'); }
+          if (m.offside) { m.showFlag = true; return finish(failRes, '🚩'); }
           const dist = Math.hypot(m.x - S.from.x, m.y - S.from.y);
           if (type === 'pass') {
             const backwards = m.y > S.from.y + 1;
-            const cls = Match.passClass(dist, backwards);
-            stamp = { text: STR.passWords[cls], t: 1.6 };
+            stamp = { text: STR.passWords[Match.passClass(dist, backwards)], t: 1.6 };
             return finish({ type, ok: true, dist, backwards });
           }
-          // jogada de ataque: o companheiro finaliza
-          const chance = BALANCE.match.assistGoalChance * (1.1 - q * 0.5) * (m.y < 12 ? 1.1 : 0.8);
+          // ataque/escanteio: o companheiro finaliza
+          const chance = BALANCE.match.assistGoalChance * (1.1 - q * 0.5) * (m.y < 12 ? 1.1 : 0.8) * (S.sub === 'corner' ? 0.8 : 1);
           const scored = RNG.chance(chance);
           return finish({ type, result: scored ? 'assist' : 'saved' }, scored ? '✔' : '🧤');
         }
       }
-      if (type === 'attack') {
-        if (S.gk) MG.stepGK(S.gk, b, dt);
+      if (goalScene) {
         const r = MG.goalCheck(b, S.gk);
         if (r) {
-          const greedy = S.from.y > 25 && S.mates.some(m => m.y < S.from.y - 6 && Moments.openness(S, m) > 3);
+          const greedy = type === 'attack' && S.from.y > 25 && S.mates.some(m => m.y < S.from.y - 6 && Moments.openness(S, m) > 3);
           return finish({ type, result: r === 'goal' ? 'goal' : r === 'saved' ? 'saved' : 'miss', greedy }, r === 'goal' ? '✔' : r === 'saved' ? '🧤' : '✖');
         }
       }
-      if (!b.moving || Math.abs(b.x) > 34 || b.y > S.cam.cy + 40 || b.y < -3) return finish(type === 'pass' ? { type, ok: false } : { type, result: 'miss' });
+      if (!b.moving || Math.abs(b.x) > 36 || b.y > S.cam.cy + 40 || b.y < -3) return finish(type === 'pass' ? { type, ok: false } : { type, result: 'miss' });
     };
 
     // ---------- desenho ----------
     const draw = (dt) => {
       kc && kc.update(dt);
-      MG.drawPitch(ctx, S.cam, { goal: type === 'attack', half: type === 'pass' });
+      if (S.dribble) S.cam.cy = S.me.y - 9;   // câmera acompanha o drible
+      MG.drawPitch(ctx, S.cam, { goal: goalScene || S.dribble, half: type === 'pass' });
       if (S.pace) Drills.drawPace(ctx, S, look);
       else {
-        const items = [];
-        S.opps.forEach(o => items.push({ y: o.y, d: () => MG.drawPlayer(ctx, S.cam, o.x, o.y, { shirt: oppColors[0], trim: oppColors[1], skin: '#c98b5e', hair: '#1b1b1b' }) }));
-        const best = Moments.bestMate(S);
-        S.mates.forEach(m => items.push({ y: m.y, d: () => MG.drawPlayer(ctx, S.cam, m.x, m.y, { shirt: myColors[0], trim: myColors[1], skin: '#e8b48f', hair: '#4b2e1a', balloon: !S.kicked && m === best, flag: (pr.seeOffside && m.offside) || m.showFlag }) }));
-        if (S.gk) items.push({ y: S.gk.y, d: () => MG.drawPlayer(ctx, S.cam, S.gk.x, S.gk.y, { shirt: '#fdd835', skin: '#e8b48f', hair: '#4b2e1a' }) });
-        items.push({ y: S.me.y, d: () => MG.drawPlayer(ctx, S.cam, S.me.x, S.me.y, { shirt: myColors[0], trim: myColors[1], skin: look.skin, hair: look.hair, boot: look.boot, ring: '#ffeb3b' }) });
-        items.push({ y: S.ball.y, d: () => MG.drawBall(ctx, S.cam, S.ball) });
-        items.sort((a, b) => a.y - b.y).forEach(i => i.d());
-        if (type === 'attack') MG.drawGoal(ctx, S.cam, 'front');
-        if (!S.kicked && kc.phase === 'idle') Drills.drawHint(ctx, S.cam, S.ball, S.t || 0);
-        MG.drawAim(ctx, S.cam, S.ball, kc);
-        MG.drawEffectBar(ctx, kc);
-        // relógio da marcação
+        Moments.drawScene(ctx, S, { myColors, oppColors, look, pr, captain: ctxInfo.captain && !S.kicked && !S.dribble && !S.heading });
+        if (goalScene || S.dribble) MG.drawGoal(ctx, S.cam, 'front');
+        if (S.heading) Moments.drawHeading(ctx, S);
+        if (kc) {
+          if (!S.kicked && kc.phase === 'idle') Drills.drawHint(ctx, S.cam, S.ball, S.t || 0);
+          MG.drawAim(ctx, S.cam, S.ball, kc);
+          MG.drawEffectBar(ctx, kc);
+        }
         if (!S.kicked && S.presser) Moments.drawPressure(ctx, S);
       }
       if (stamp) { stamp.t -= dt; MG.drawStamp(ctx, stamp.text, stamp.t); if (stamp.t <= 0) stamp = null; }
@@ -2692,6 +3269,17 @@ var Moments = {
     };
     loop = MG.loop(step, draw);
     host._stop = () => { done = true; loop.stop(); };
+  },
+
+  drawScene(ctx, S, o) {
+    const items = [];
+    S.opps.forEach(op => items.push({ y: op.y, d: () => MG.drawPlayer(ctx, S.cam, op.x, op.y, { shirt: o.oppColors[0], trim: o.oppColors[1], skin: '#c98b5e', hair: '#1b1b1b', ring: op.frozen > 0 ? '#90a4ae' : null }) }));
+    const best = S.mates.length ? Moments.bestMate(S) : null;
+    S.mates.forEach(m => items.push({ y: m.y, d: () => MG.drawPlayer(ctx, S.cam, m.x, m.y, { shirt: o.myColors[0], trim: o.myColors[1], skin: '#e8b48f', hair: '#4b2e1a', balloon: !S.kicked && m === best && !S.heading, flag: (o.pr.seeOffside && m.offside) || m.showFlag, ring: o.captain ? '#ffd54f88' : null }) }));
+    if (S.gk) items.push({ y: S.gk.y, d: () => MG.drawPlayer(ctx, S.cam, S.gk.x, S.gk.y, { shirt: '#fdd835', skin: '#e8b48f', hair: '#4b2e1a' }) });
+    items.push({ y: S.me.y, d: () => MG.drawPlayer(ctx, S.cam, S.me.x, S.me.y, { shirt: o.myColors[0], trim: o.myColors[1], skin: o.look.skin, hair: o.look.hair, boot: o.look.boot, ring: '#ffeb3b' }) });
+    items.push({ y: S.ball.y, d: () => MG.drawBall(ctx, S.cam, S.ball) });
+    items.sort((a, b) => a.y - b.y).forEach(i => i.d());
   },
 
   // ---------- cenas ----------
@@ -2703,9 +3291,8 @@ var Moments = {
     for (let i = 0; i < pr.mates; i++) {
       const fwd = i < 2 ? RNG.range(12, 30) : RNG.range(-4, 22);
       const x = Util.clamp(me.x + RNG.range(-24, 24), -30, 30), y = Util.clamp(me.y - fwd, 8, 52);
-      mates.push({ x, y, hx: x, hy: y, num: [7, 8, 9, 10, 11][i], offside: false });
+      mates.push({ x, y, hx: x, hy: y, ox: x, oy: y, num: [7, 8, 9, 10, 11][i], offside: false });
     }
-    // às vezes um atacante está impedido
     if (RNG.chance(0.45)) { const m = mates[0]; m.y = m.hy = lastLine - RNG.range(1.5, 4); m.offside = true; }
     const opps = mates.map((m, i) => ({ x: (m.x + me.x) / 2 + RNG.range(-4, 4), y: (m.y + me.y) / 2 + RNG.range(-3, 3), mark: i, ph: RNG.range(0, 6) }));
     opps.push({ x: me.x + RNG.range(-6, 6), y: me.y - 9, presser: true, ph: 0 });
@@ -2718,7 +3305,7 @@ var Moments = {
     const ball = MG.ball(me.x, me.y - 0.8);
     const mates = [];
     const nm = Math.max(1, Math.min(2, pr.mates - 2));
-    for (let i = 0; i < nm; i++) { const x = RNG.range(-10, 10), y = RNG.range(7, 13); mates.push({ x, y, hx: x, hy: y, num: [9, 11][i] }); }
+    for (let i = 0; i < nm; i++) { const x = RNG.range(-10, 10), y = RNG.range(7, 13); mates.push({ x, y, hx: x, hy: y, ox: x, oy: y, num: [9, 11][i] }); }
     const opps = [];
     const nd = q > 0.55 ? 3 : 2;
     for (let i = 0; i < nd; i++) opps.push({ x: me.x + RNG.range(-8, 8), y: RNG.range(6, me.y - 4), mark: i % mates.length, ph: RNG.range(0, 6) });
@@ -2727,12 +3314,115 @@ var Moments = {
     S.presser = opps[opps.length - 1];
     return S;
   },
+  // bola parada: falta (barreira), pênalti ou escanteio
+  setupSetPiece(pr, q) {
+    const sub = RNG.weighted(['freekick', 'penalty', 'corner'], [5, 2, 3]);
+    const gk = MG.gk(Util.clamp(q * 0.9 + 0.1, 0.2, 0.9));
+    if (sub === 'penalty') {
+      const ball = MG.ball(0, 11);
+      return { sub, setpiece: true, ball, me: { x: -0.6, y: 12.3 }, mates: [], opps: [], gk, cam: MG.fit(-14, -3, 14, 16), t: 0 };
+    }
+    if (sub === 'freekick') {
+      const d = RNG.range(18, 28), ball = MG.ball(RNG.range(-10, 10), d);
+      const ang = Math.atan2(-ball.y, -ball.x), n = q > 0.6 ? 5 : 4;
+      const wx = ball.x + Math.cos(ang) * 9.15, wy = ball.y + Math.sin(ang) * 9.15, opps = [];
+      for (let i = 0; i < n; i++) { const k = i - (n - 1) / 2; opps.push({ x: wx - Math.sin(ang) * k * 0.6, y: wy + Math.cos(ang) * k * 0.6, wall: true }); }
+      return { sub, setpiece: true, ball, me: { x: ball.x - 0.7, y: ball.y + 1.2 }, mates: [], opps, gk, cam: MG.fit(-22, -5, 22, d + 6), t: 0 };
+    }
+    const sx = RNG.chance(0.5) ? 1 : -1, ball = MG.ball(sx * 33.5, 0.8);
+    const mates = [0, 1, 2].map(i => { const x = RNG.range(-7, 7), y = RNG.range(5, 12); return { x, y, hx: x, hy: y, ox: x, oy: y, num: [5, 9, 4][i] }; });
+    const opps = mates.map((m, i) => ({ x: m.x + RNG.range(-1.5, 1.5), y: m.y - RNG.range(0.5, 1.5), mark: i, ph: RNG.range(0, 6) }));
+    return { sub, setpiece: true, ball, me: { x: ball.x + sx * 0.6, y: 1.6 }, mates, opps, gk, cam: MG.fit(-36, -4, 36, 22), t: 0 };
+  },
+  // drible: corre para o gol desviando dos marcadores
+  setupDribble(pr, q, g) {
+    const me = { x: RNG.range(-6, 6), y: 46 };
+    const n = q > 0.55 ? 4 : 3, opps = [];
+    for (let i = 0; i < n; i++) opps.push({ x: RNG.range(-16, 16), y: 40 - i * 5 - RNG.range(0, 3), frozen: 0 });
+    const D = BALANCE.dribble;
+    return { dribble: true, me, ball: MG.ball(me.x, me.y - 0.9), mates: [], opps, cam: MG.fit(-26, me.y - 30, 26, me.y + 8), t: 0,
+      speed: D.baseSpeed * pr.runSpeed * (Boots.has(g, 'sprint') ? D.sprintBoost : 1) };
+  },
+  // cabeceio: o cruzamento chega; tocar quando o círculo encolher até o anel, no lugar do gol para onde mirar
+  setupHeading(pr, q) {
+    const me = { x: RNG.range(-6, 6), y: RNG.range(7, 11) };
+    const side = RNG.chance(0.5) ? 1 : -1;
+    const start = { x: side * 30, y: RNG.range(4, 12) };
+    const opps = [0, 1].map(() => ({ x: me.x + RNG.range(-2.5, 2.5), y: me.y + RNG.range(-2, 1.5), still: true }));
+    return { heading: { start, land: { x: me.x, y: me.y - 0.5 }, T: BALANCE.heading.shrinkTime, u: 0, done: false }, me, ball: MG.ball(start.x, start.y), mates: [], opps, gk: MG.gk(Util.clamp(q * 0.9 + 0.1, 0.2, 0.9)), cam: MG.fit(-30, -4, 30, 18), t: 0 };
+  },
+
+  // ---------- passos especiais ----------
+  stepDribble(S, dt, q, pr, input, done, finish) {
+    const D = BALANCE.dribble, me = S.me;
+    if (done) return;
+    me.y -= S.speed * dt;
+    if (input.down && input.target) me.x += Util.clamp(input.target.x - me.x, -5 * dt, 5 * dt);
+    me.x = Util.clamp(me.x, -30, 30);
+    S.ball.x = me.x + 0.3; S.ball.y = me.y - 0.9;
+    const sp = 3 + q * 3;
+    for (const o of S.opps) {
+      if (o.frozen > 0) { o.frozen -= dt; continue; }
+      const tx = me.x, ty = me.y - 1;
+      const dx = tx - o.x, dy = ty - o.y, d = Math.hypot(dx, dy);
+      if (d < 12 && d > 0.05) { o.x += dx / d * sp * dt; o.y += dy / d * sp * 0.6 * dt; }
+      if (d < 0.9) return finish({ type: 'dribble', ok: false });
+    }
+    if (me.y <= D.goalY) finish({ type: 'dribble', ok: true });
+  },
+  feint(S) {
+    const near = S.opps.filter(o => o.frozen <= 0).sort((a, b) => Math.hypot(a.x - S.me.x, a.y - S.me.y) - Math.hypot(b.x - S.me.x, b.y - S.me.y))[0];
+    if (near && Math.hypot(near.x - S.me.x, near.y - S.me.y) < 6) { near.frozen = BALANCE.dribble.feintFreeze; Sound.play('kick'); }
+  },
+  stepHeading(S, dt, q, done, finish) {
+    const H = S.heading, b = S.ball;
+    if (!H.done) {
+      H.u += dt / H.T;
+      const u = Math.min(H.u, 1.3);
+      b.x = H.start.x + (H.land.x - H.start.x) * u; b.y = H.start.y + (H.land.y - H.start.y) * u;
+      b.z = 2 + Math.sin(Math.min(u, 1) * Math.PI) * 4;
+      if (H.u > 1.3 && !done) finish({ type: 'heading', result: 'miss' });   // passou da hora
+      return;
+    }
+    MG.stepGK(S.gk, b, dt);
+    MG.stepBall(b, null);
+    if (done) return;
+    const r = MG.goalCheck(b, S.gk);
+    if (r) return finish({ type: 'heading', result: r === 'goal' ? 'goal' : r === 'saved' ? 'saved' : 'miss' }, r === 'goal' ? '✔' : r === 'saved' ? '🧤' : '✖');
+    if (!b.moving || b.y < -3) finish({ type: 'heading', result: 'miss' });
+  },
+  // cabeçada: qualidade pelo tempo do toque; direção pelo ponto tocado
+  header(S, target, pr, g) {
+    const H = S.heading;
+    if (H.done) return;
+    H.done = true;
+    const quality = Util.clamp(1 - Math.abs(H.u - 1) / 0.35, 0, 1);
+    const b = S.ball;
+    b.x = H.land.x; b.y = H.land.y; b.z = 1.9;
+    if (quality < BALANCE.heading.minQuality) { b.vx = RNG.range(-4, 4); b.vy = 3; b.vz = 1; b.moving = true; return; }
+    const sd = (1 - quality) * 0.3 + (Boots.has(g, 'header') ? 0 : 0.06);
+    const ang = Math.atan2(target.y - b.y, target.x - b.x) + RNG.gauss(0, sd);
+    const sp = (11 + quality * 5) * pr.ballSpeed;
+    b.vx = Math.cos(ang) * sp; b.vy = Math.sin(ang) * sp; b.vz = -0.5; b.moving = true;
+    Sound.play('kick');
+  },
+  drawHeading(ctx, S) {
+    const H = S.heading; if (H.done) return;
+    const s = MG.toScreen(S.cam, H.land.x, H.land.y), r0 = 0.9 * S.cam.ppm;
+    const r = r0 * (1 + 3 * Math.max(0, 1 - H.u));
+    ctx.strokeStyle = '#ffeb3b'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(s[0], s[1], r0, r0 * MG.TILT, 0, 0, 7); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(s[0], s[1], r, r * MG.TILT, 0, 0, 7); ctx.stroke();
+    // alvo no gol: mostra onde tocar
+    const a = MG.toScreen(S.cam, -3.66, 0, 1), b = MG.toScreen(S.cam, 3.66, 0, 1);
+    ctx.fillStyle = 'rgba(255,235,59,.18)'; ctx.fillRect(a[0], a[1] - 22, b[0] - a[0], 30);
+  },
 
   // movimento dos robôs
   stepWorld(S, dt, q, pr) {
     const b = S.ball, oppSpeed = 2.2 + q * 3.2;
     const move = (o, tx, ty, sp) => { const dx = tx - o.x, dy = ty - o.y, d = Math.hypot(dx, dy); if (d > 0.05) { const k = Math.min(sp * dt, d) / d; o.x += dx * k; o.y += dy * k; } };
     S.opps.forEach(o => {
+      if (o.wall || o.still) return;
       if (o.presser) {
         // a marcação demora um pouco e depois aperta: esperar demais custa a bola
         const sp = S.t < 1.8 ? 0.4 : oppSpeed * 0.75;
@@ -2740,9 +3430,11 @@ var Moments = {
         return;
       }
       const m = S.mates[o.mark] || S.mates[0];
+      if (!m) return;
       // fecha a linha de passe, mas oscila (esperar pode abrir espaço)
       const k = 0.45 + 0.3 * Math.sin(S.t * 0.9 + o.ph);
       let tx = S.me.x + (m.x - S.me.x) * k, ty = S.me.y + (m.y - S.me.y) * k;
+      if (S.sub === 'corner') { tx = m.x + Math.sin(S.t + o.ph) * 1.2; ty = m.y - 0.8; }
       if (S.kicked && Math.hypot(b.x - o.x, b.y - o.y) < 6) { tx = b.x; ty = b.y; }
       move(o, tx, ty, oppSpeed * (S.kicked ? 1 : 0.6));
     });
@@ -2751,11 +3443,49 @@ var Moments = {
         const v2 = b.vx * b.vx + b.vy * b.vy || 1;
         const t = Util.clamp(((m.x - b.x) * b.vx + (m.y - b.y) * b.vy) / v2, 0, 1.2);
         move(m, b.x + b.vx * t, b.y + b.vy * t, 5);
-      } else if (!S.kicked) {
+      } else if (!S.kicked && !S.dragMate) {
         move(m, m.hx + Math.sin(S.t * 0.7 + m.num) * 1.5, m.hy + Math.cos(S.t * 0.5 + m.num) * 1.0, 1.5);
       }
     });
     if (S.kicked) MG.stepBall(b, null);
+  },
+
+  // ---------- replay ----------
+  snap(S) {
+    const P = (o) => [o.x, o.y];
+    return { b: [S.ball.x, S.ball.y, S.ball.z], me: P(S.me), m: S.mates.map(P), o: S.opps.map(P), gk: S.gk ? P(S.gk) : null };
+  },
+  offerReplay(host, rec, S, ctxInfo, look, end) {
+    const btn = document.createElement('button');
+    btn.className = 'replay-btn'; btn.textContent = '⟲'; btn.dataset.tip = STR.icons.replay;
+    host.appendChild(btn);
+    const timer = setTimeout(() => { btn.remove(); end(); }, 5000);
+    btn.onclick = () => { clearTimeout(timer); btn.remove(); Moments.replay(host, rec, S, ctxInfo, look, end); };
+  },
+  // replay com arraste na linha do tempo
+  replay(host, rec, S, ctxInfo, look, end) {
+    const ov = document.createElement('div'); ov.className = 'replay';
+    ov.innerHTML = `<canvas width="${MG.W}" height="${MG.H}"></canvas><div class="replay-bar"><input type="range" min="0" max="${rec.length - 1}" value="0" id="rp-range"><button class="btn-round main" id="rp-ok">✔</button></div>`;
+    host.appendChild(ov);
+    const cv = ov.querySelector('canvas'), ctx = cv.getContext('2d'), range = ov.querySelector('#rp-range');
+    let i = 0, playing = true, raf;
+    const drawAt = (k) => {
+      const f = rec[k];
+      MG.drawPitch(ctx, S.cam, { goal: true });
+      const items = [];
+      f.o.forEach(([x, y]) => items.push({ y, d: () => MG.drawPlayer(ctx, S.cam, x, y, { shirt: ctxInfo.oppColors[0], trim: ctxInfo.oppColors[1], skin: '#c98b5e', hair: '#1b1b1b' }) }));
+      f.m.forEach(([x, y]) => items.push({ y, d: () => MG.drawPlayer(ctx, S.cam, x, y, { shirt: ctxInfo.myColors[0], trim: ctxInfo.myColors[1], skin: '#e8b48f', hair: '#4b2e1a' }) }));
+      if (f.gk) items.push({ y: f.gk[1], d: () => MG.drawPlayer(ctx, S.cam, f.gk[0], f.gk[1], { shirt: '#fdd835', skin: '#e8b48f', hair: '#4b2e1a' }) });
+      items.push({ y: f.me[1], d: () => MG.drawPlayer(ctx, S.cam, f.me[0], f.me[1], { shirt: ctxInfo.myColors[0], trim: ctxInfo.myColors[1], skin: look.skin, hair: look.hair, boot: look.boot, ring: '#ffeb3b' }) });
+      items.push({ y: f.b[1], d: () => MG.drawBall(ctx, S.cam, { x: f.b[0], y: f.b[1], z: f.b[2] }) });
+      items.sort((a, b) => a.y - b.y).forEach(x => x.d());
+      MG.drawGoal(ctx, S.cam, 'front');
+      ctx.fillStyle = '#ff5252'; ctx.beginPath(); ctx.arc(30, 30, 9, 0, 7); ctx.fill();
+    };
+    const tick = () => { if (playing) { i = Math.min(rec.length - 1, i + 1); range.value = i; } drawAt(+range.value); raf = requestAnimationFrame(tick); };
+    range.addEventListener('input', () => { playing = false; i = +range.value; });
+    ov.querySelector('#rp-ok').onclick = () => { cancelAnimationFrame(raf); ov.remove(); end(); };
+    raf = requestAnimationFrame(tick);
   },
 
   openness(S, m) { return Math.min(...S.opps.map(o => Moments.segDist(o, S.me, m)), 20); },
@@ -2825,6 +3555,7 @@ var UI = {
     if (f.classList.contains('vbar-fill')) f.style.height = pct; else f.style.width = pct;
   },
   crest(c, size = 56) {
+    if (c.isNation) { const f = COUNTRIES[c.country] ? COUNTRIES[c.country].flag : NATION_NAMES[c.country][1]; return `<span class="nation-crest" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.62)}px" data-tip="${Util.esc(c.name)}">${f}</span>`; }
     const s = size, sh = c.shape;
     const path = sh === 'round' ? `<circle cx="50" cy="50" r="46"/>`
       : sh === 'diamond' ? `<path d="M50 4 L96 50 L50 96 L4 50 Z"/>`
@@ -3040,12 +3771,12 @@ var Screens = {
         <div class="menu-foot">
           <button class="icon-btn" data-tip="Som" onclick="Sound.toggle();Screens.menu()">${Sound.muted() ? '🔇' : '🔊'}</button>
           <button class="icon-btn" data-tip="${STR.icons.fullscreen}" onclick="UI.goFullscreen()">⛶</button>
-          <button class="icon-btn locked" data-tip="Recordes">🏆</button>
+          <button class="icon-btn" data-tip="${STR.icons.records}" onclick="Screens.records()">🏆</button>
         </div>
       </div>`, 'menu');
   },
   delSlot(i) { UI.confirm('🗑', () => { Save.remove(i); Screens.menu(); }); },
-  open(i) { G = Save.load(i); if (G) { G.slot = i; Screens.hub(); } },
+  open(i) { G = Save.load(i); if (G) { G.slot = i; if (G.player.retired) Screens.finalScreen(); else Screens.hub(); } },
 
   // ================= CRIAÇÃO =================
   create(slot) {
@@ -3111,10 +3842,11 @@ var Screens = {
     if (!State.nextFixture(G)) { Career.advance(G); Save.write(G); }   // o clube não joga nesta data
     const p = G.player, club = State.club(G), fx = State.nextFixture(G);
     const div = State.division(G), date = League.date(G.world), comp = date.kind;
-    const compLabel = comp === 'league' ? `${TIER_ICON[club.tier]} ${Util.esc(div.name)}` : comp === 'ncup' ? '🏺' : '🌐';
-    const home = fx && fx.h === p.clubId, opp = fx && G.world.clubs[home ? fx.a : fx.h];
+    const tid = State.teamId(G), team = G.world.clubs[tid];
+    const compLabel = comp === 'league' ? `${TIER_ICON[club.tier]} ${Util.esc(div.name)}` : comp === 'ncup' ? '🏺' : comp === 'intl' ? (date.t === 'world' ? '🌍🏆' : date.t === 'cont' ? '🌐🏆' : '🤝') : '🌐';
+    const home = fx && fx.h === tid, opp = fx && G.world.clubs[home ? fx.a : fx.h];
     const reserve = Energy.isReserve(G);
-    const nav = [['train', '🏃', true], ['social', '🤝', true], ['shop', '🛒', true], ['life', '🏠', true], ['career', '📋', true], ['extras', '🎰', false]];
+    const nav = [['train', '🏃', true], ['social', '🤝', true], ['shop', '🛒', true], ['life', '🏠', true], ['career', '📋', true], ['extras', '🎰', true]];
     const cans = Object.values(p.cans).reduce((a, b) => a + b, 0);
     const bang = { career: Career.pending(G) };
     UI.show(`
@@ -3124,16 +3856,16 @@ var Screens = {
         <div class="hub-center">
           <div class="match-card">
             <div class="mc-teams">
-              <div class="mc-team">${UI.crest(home ? club : opp, 92)}</div>
+              <div class="mc-team">${UI.crest(home ? team : opp, 92)}</div>
               <div class="mc-vs">VS</div>
-              <div class="mc-team">${UI.crest(home ? opp : club, 92)}</div>
+              <div class="mc-team">${UI.crest(home ? opp : team, 92)}</div>
             </div>
             <div class="mc-info"><span data-tip="${STR.icons[comp]}">${COMP_ICON[comp]} ${compLabel}</span><span data-tip="${home ? STR.icons.home : STR.icons.away}">${home ? '🏠' : '✈'}</span>
               <span data-tip="${STR.icons.calendar}">📅 ${G.world.dateIdx + 1}/${G.world.schedule.length}</span>${Rel.boos(G, home) ? `<span data-tip="${STR.icons.boos}">👎</span>` : ''}</div>
             <button id="hub-play" class="btn-main play" onclick="Screens.prematch()">▶</button>
             <button id="hub-can" class="can-btn" data-tip="${STR.icons.cans}" onclick="Screens.drinkMenu()">${Screens.canSvg('classic', 30)}<b>${cans}</b></button>
           </div>
-          ${reserve ? `<div class="reserve-band">RESERVA</div>` : ''}
+          ${p.injury > 0 ? `<div class="reserve-band injury" data-tip="${STR.icons.injury}">✚ ${p.injury}</div>` : reserve ? `<div class="reserve-band">RESERVA</div>` : ''}
         </div>
       </div>
       <div class="nav">${nav.map(([k, i, on]) => `<button id="nav-${k}" class="nav-btn ${on ? '' : 'nav-locked'}" data-tip="${STR.icons[k]}" onclick="${on ? `Screens.${k}()` : `UI.toast('🔒','${STR.icons.locked}')`}">${i}${on ? '' : '<span class="lock">🔒</span>'}${bang[k] ? '<span class="bang">!</span>' : ''}</button>`).join('')}</div>`, 'hub');
@@ -3202,7 +3934,7 @@ var Screens = {
 
   // ================= PRÉ-JOGO =================
   prematch() {
-    const p = G.player, fx = State.nextFixture(G);
+    const p = G.player, fx = State.nextFixture(G), tid = State.teamId(G);
     if (!fx) return;
     const H = G.world.clubs[fx.h], A = G.world.clubs[fx.a];
     const weather = Screens._weather = RNG.pick(['☀', '☀', '⛅', '🌧']);
@@ -3211,9 +3943,9 @@ var Screens = {
       ${Screens.topBar()}
       <div class="prematch">
         <div class="pm-teams">
-          <div class="pm-team">${UI.crest(H, 110)}${UI.bar(H.strength, 100, H.id === p.clubId ? '#66bb6a' : '#ef5350')}<b>${H.strength}</b></div>
-          <div class="pm-mid"><span data-tip="${STR.icons[League.date(G.world).kind]}">${COMP_ICON[League.date(G.world).kind]}${fx.ko ? '⚔' : ''}</span><span>${fx.h === p.clubId ? '🏠' : '✈'}</span><span>${weather}</span>${reserve ? '<span class="pm-res" data-tip="RESERVA">🪑</span>' : ''}${p.captain ? '<span class="captain">©</span>' : ''}${Rel.boos(G, fx.h === p.clubId) ? `<span data-tip="${STR.icons.boos}">👎</span>` : ''}</div>
-          <div class="pm-team">${UI.crest(A, 110)}${UI.bar(A.strength, 100, A.id === p.clubId ? '#66bb6a' : '#ef5350')}<b>${A.strength}</b></div>
+          <div class="pm-team">${UI.crest(H, 110)}${UI.bar(H.strength, 100, H.id === tid ? '#66bb6a' : '#ef5350')}<b>${H.strength}</b></div>
+          <div class="pm-mid"><span data-tip="${STR.icons[League.date(G.world).kind]}">${COMP_ICON[League.date(G.world).kind]}${fx.ko ? '⚔' : ''}</span><span>${fx.h === tid ? '🏠' : '✈'}</span><span>${weather}</span>${p.injury > 0 ? `<span class="noc" data-tip="${STR.icons.injury}">✚${p.injury}</span>` : reserve ? '<span class="pm-res" data-tip="RESERVA">🪑</span>' : ''}${p.captain ? '<span class="captain">©</span>' : ''}${Rel.boos(G, fx.h === p.clubId) ? `<span data-tip="${STR.icons.boos}">👎</span>` : ''}</div>
+          <div class="pm-team">${UI.crest(A, 110)}${UI.bar(A.strength, 100, A.id === tid ? '#66bb6a' : '#ef5350')}<b>${A.strength}</b></div>
         </div>
         <div class="pm-controls">
           <div id="pm-scheme" class="seg">${[['att', '⚔', 'attack'], ['bal', '⚖', 'balance'], ['def', '🛡', 'defend']].map(([v, i, t]) => `<button class="${p.scheme === v ? 'on' : ''}" data-tip="${STR.icons[t]}" onclick="G.player.scheme='${v}';Screens._pmRender()">${i}</button>`).join('')}</div>
@@ -3349,8 +4081,8 @@ var Screens = {
     MS.inMoment = true;
     const host = document.getElementById('mt-moment');
     host.hidden = false;
-    const my = G.world.clubs[G.player.clubId], opp = G.world.clubs[m.mySide === 0 ? m.fixture.a : m.fixture.h];
-    const ctxInfo = { oppStrength: opp.strength, myColors: [my.c1, my.c2], oppColors: [opp.c1, opp.c2], boos: m.boos };
+    const my = G.world.clubs[m.teamId], opp = G.world.clubs[m.mySide === 0 ? m.fixture.a : m.fixture.h];
+    const ctxInfo = { oppStrength: opp.strength, myColors: [my.c1, my.c2], oppColors: [opp.c1, opp.c2], boos: m.boos, captain: m.captain };
     const runOne = (mo) => {
       const n0 = m.events.length;
       const done = (res) => {
@@ -3415,6 +4147,8 @@ var Screens = {
     setTimeout(() => UI.float('#ps-total', '+' + s.pay.total, true), 1100);
     Object.keys(s.decayed).forEach((k, i) => setTimeout(() => UI.toast(Drills.icons[k] + '↓', STR.icons[k] + ' −1'), 1600 + i * 400));
     if (s.levels) setTimeout(() => Screens.levelUp(s.starAfter), 1500);
+    if (s.injuredNow) setTimeout(() => UI.toast('✚', STR.icons.injury + ' ' + s.injuredNow), 1900);
+    Screens.toastAchievements(s.achievements);
     if (s.captain === 'new') setTimeout(() => UI.toast('©', STR.icons.captain), 2200);
     if (s.window && !s.season) setTimeout(() => UI.toast('✈', '+' + s.window), 2600);
     void moneyBefore;
@@ -3442,9 +4176,11 @@ var Screens = {
         const S = s.season;
         UI.popup(`<div class="pop-icon">🏁</div>
           <div class="season-pos">${TIER_ICON[S.tier]} ${S.pos}º ${S.moved === 'up' ? '<span class="okc">⬆</span>' : S.moved === 'down' ? '<span class="noc">⬇</span>' : ''}</div>
-          ${S.trophies.length ? `<div class="row-center big">${S.trophies.map(t => t.kind === 'league' ? '🏆' : t.kind === 'ncup' ? '🏺' : '🌐').join(' ')}</div>` : ''}
+          ${S.trophies.length ? `<div class="row-center big">${S.trophies.map(t => t.kind === 'league' ? '🏆' : t.kind === 'ncup' ? '🏺' : t.kind === 'world' ? '🌍🏆' : t.kind === 'cont' ? '🌐🏆' : '🌐').join(' ')}</div>` : ''}
+          ${S.awards && S.awards.length ? `<div class="row-center big">${S.awards.map(a => a === 'world' ? '👑' : '🎖').join(' ')}</div>` : ''}
           <div class="row-center">🎂 ${S.age} ${S.offers ? `· ✈ ${S.offers}` : ''}</div>
-          <div class="row-center"><button class="btn-main" onclick="UI.closePopup()">✔</button>${S.offers ? `<button class="btn-main" onclick="UI.closePopup();Screens.career('transfers')">✈</button>` : ''}</div>`, { locked: true });
+          ${S.forcedRetire ? `<div class="row-center big">🚪 ${S.age}</div><button class="btn-main" onclick="UI.closePopup();Screens.retire()">✔</button>` :
+          `<div class="row-center"><button class="btn-main" onclick="UI.closePopup()">✔</button>${S.offers ? `<button class="btn-main" onclick="UI.closePopup();Screens.career('transfers')">✈</button>` : ''}</div>`}`, { locked: true });
       }
     }
   },
@@ -3583,7 +4319,7 @@ Object.assign(Screens, {
   career(tab) {
     if (tab) Screens.careerTab = tab;
     const t = Screens.careerTab, p = G.player;
-    const tabs = [['contract', '📄'], ['table', '📊'], ['calendar', '📅'], ['transfers', '✈'], ['national', '🌍', true], ['achievements', '🏆', true], ['retire', '🚪', true]];
+    const tabs = [['contract', '📄'], ['table', '📊'], ['calendar', '📅'], ['transfers', '✈'], ['national', '🌍'], ['achievements', '🏆'], ['retire', '🚪']];
     const badge = { contract: Contract.canRenegotiate(G).ok, transfers: (p.offers || []).length > 0 };
     UI.show(`
       ${Screens.topBar()}
@@ -3938,6 +4674,11 @@ Object.assign(Screens, {
     if (s && s.spons && s.spons.lost) queue.push(() => Screens.evPopup(Sponsors.def(s.spons.lost).icon + '💔', done2));
     if (s && s.staffEnded && s.staffEnded.length) queue.push(() => Screens.evPopup(s.staffEnded.map(t => t === 'agent' ? '🕴' : '🏋').join('') + '👋', done2));
     if (s && s.lifeBroke && s.lifeBroke.length) queue.push(() => Screens.evPopup(s.lifeBroke.map(id => Life.def(id).icon).join('') + '🔧', done2));
+    if (s && s.bribe) queue.push(() => Screens.evPopup(s.bribe.discovered ? (s.bribe.fired ? '💼🚨🚪' : '💼🚨') : s.bribe.paid ? '💼🪙+' + s.bribe.paid : '💼✖', done2));
+    if (s && s.horses) queue.push(() => { UI.toast('🐎🏁', STR.icons.race); Screens._evNext(); });
+    if (State.nextFixture(G) && League.date(G.world).kind === 'intl' && State.teamId(G) !== G.player.clubId) queue.push(() => Screens.evPopup('🌍✉ ' + COUNTRIES[G.player.country].flag, done2));
+    const ev = Events.next(G);
+    if (ev) queue.push(() => Screens.eventPopup(ev, Screens._evNext));
     const offer = Sponsors.maybeOffer(G);
     if (offer) queue.push(() => {
       UI.popup(`<div class="pop-icon">${offer.icon}</div><div class="spons-name">${Util.esc(offer.name)}</div>
@@ -3956,6 +4697,237 @@ Object.assign(Screens, {
     Screens._evNext();
   },
   evPopup(icon, next) { UI.popup(`<div class="pop-icon">${icon}</div><button class="btn-main" onclick="UI.closePopup();Screens._evNext()">✔</button>`, { locked: true }); void next; },
+});
+
+// Telas da Fase 4: acontecimentos, seleção, conquistas, aposentadoria, extras (cavalos e cassino) e recordes.
+var REL_ICON = { boss: '🧑‍🏫', team: '🎽', fans: '📣', love: '💗', spons: '💲', energy: '⚡', money: '🪙' };
+
+Object.assign(Screens, {
+  // ícones de efeito de uma opção (↑/↓ e valor)
+  fxIcons(fx) {
+    return Object.entries(fx).map(([k, v]) => {
+      if (k === 'love' && !G.player.partner) return '';
+      const val = v === 'wage2' ? '+' : v === 'lose' ? '−' : (v > 0 ? '↑' : '↓') + Math.abs(v);
+      const good = v === 'wage2' || (typeof v === 'number' && v > 0);
+      return `<span class="${good ? 'okc' : 'noc'}">${REL_ICON[k] || k}${val}</span>`;
+    }).join(' ');
+  },
+  showFx(out) {
+    const parts = [];
+    for (const [k, v] of Object.entries(out.rel || {})) if (Math.round(v)) parts.push(`${REL_ICON[k]}${v > 0 ? '+' : ''}${Math.round(v)}`);
+    if (out.energy) parts.push('⚡' + Math.round(out.energy));
+    if (out.money) parts.push('🪙' + (out.money > 0 ? '+' : '') + out.money);
+    if (out.injury) parts.push('✚' + out.injury);
+    if (out.skill) parts.push(Drills.icons[out.skill.k] + out.skill.d);
+    if (parts.length) UI.toast(parts.join(' '));
+  },
+
+  // ----- acontecimento depois da partida -----
+  eventPopup(e, next) {
+    const close = () => { UI.closePopup(); Save.write(G); next(); };
+    Screens._evClose = close;
+    if (e.kind === 'mandatory') {
+      UI.popup(`<div class="pop-icon">${e.ev.icon}</div><div class="ev-text">${Util.esc(e.ev.text)}</div>
+        <div class="row-center">⚡−${BALANCE.energy.eventCost} ${Screens.fxIcons(e.ev.fx)}</div>
+        <button class="btn-main" onclick="Screens.showFx(Events.mandatory(G, Screens._ev.ev));Screens._evClose()">✔</button>`, { locked: true });
+    } else if (e.kind === 'bribe') {
+      UI.popup(`<div class="pop-icon">💼🕶</div><div class="ev-text">${STR.events.bribe}</div><div class="row-center big">🪙${e.amount}</div>
+        <div class="row-center"><button class="btn-round main" onclick="Screens._evClose()">✖</button>
+        <button class="btn-round danger-btn" onclick="Bribe.accept(G, ${e.amount});Screens._evClose()">✔</button></div>`, { locked: true });
+    } else {
+      UI.popup(`<div class="pop-icon">${e.ev.icon}</div><div class="ev-text">${Util.esc(e.ev.text)}</div>
+        <div class="ev-opts">${e.ev.o.map((o, i) => `<button class="ev-opt" onclick="Screens.showFx(Events.apply(G, Screens._ev.ev.o[${i}].fx, Screens._ev.ev.o[${i}].risk));Screens._evClose()"><span class="ev-oi">${o.icon}</span><span>${Screens.fxIcons(o.fx)}</span>${o.risk ? '<span class="risk">❔</span>' : ''}</button>`).join('')}</div>`, { locked: true });
+    }
+    Screens._ev = e;
+  },
+
+  // ----- conquistas -----
+  toastAchievements(list) {
+    (list || []).forEach((id, i) => setTimeout(() => { UI.toast('🏅' + ACHIEVEMENTS.find(a => a[0] === id)[1], STR.ach[id]); Sound.play('star'); }, 600 + i * 1400));
+  },
+  car_achievements() {
+    const got = G.player.achievements || {};
+    return `<div class="ach-grid" id="tscroll">${ACHIEVEMENTS.map(([id, icon]) => `<div class="ach ${got[id] ? 'got' : ''}" data-tip="${STR.ach[id]}"><span>${icon}</span></div>`).join('')}</div>
+      <div class="ach-count">🏅 ${Object.keys(got).length}/${ACHIEVEMENTS.length}</div>`;
+  },
+
+  // ----- seleção -----
+  car_national() {
+    const p = G.player, w = G.world, nid = w.nations[p.country], nat = w.clubs[nid];
+    const el = National.eligible(G), N = BALANCE.national, club = w.clubs[p.clubId];
+    const next = w.schedule.slice(w.dateIdx).find(d => d.kind === 'intl');
+    const tr = w.tourn && w.tourn.season === w.season ? w.tourn : null;
+    return `<div class="car-national">
+      <div class="nat-left">${UI.crest(nat, 110)}<div class="nat-status ${el ? 'okc' : 'noc'}">${el ? '✔' : '✖'}</div>
+        <div class="need-row small"><span class="${p.star >= N.minStar ? 'okc' : 'noc'}">⭐${N.minStar}</span><span class="${club.strength >= N.clubStrength || club.tier === 0 ? 'okc' : 'noc'}">🏟${N.clubStrength} / ①</span></div>
+        <div class="row-center">👕 ${p.stats.intl}</div></div>
+      <div class="nat-rels">${['boss', 'team', 'fans'].map(k => `<div class="ps-rel" data-tip="${STR.icons[k]}"><span>${REL[k].icon}${COUNTRIES[p.country].flag}</span>${UI.bar(p.nrel[k], 100, REL[k].color)}<b>${Math.round(p.nrel[k])}</b></div>`).join('')}
+        <div class="row-center">${next ? `📅 ${w.schedule.indexOf(next) + 1} ${next.t === 'world' ? '🌍🏆' : next.t === 'cont' ? '🌐🏆' : '🤝'}` : ''}</div>
+        ${tr ? `<div class="groups four">${tr.groups.map(gr => `<div class="group">${League.tableOf(gr.teams, gr.fixtures).map((r, i) => `<div class="grow ${r.id === nid ? 'me' : ''}"><span>${i + 1}</span>${UI.crest(w.clubs[r.id], 22)}<b>${r.pts}</b></div>`).join('')}</div>`).join('')}</div>${tr.winner ? `<div class="row-center">🏆 ${UI.crest(w.clubs[tr.winner], 40)}</div>` : ''}` : ''}
+      </div></div>`;
+  },
+
+  // ----- aposentadoria -----
+  car_retire() {
+    const can = Retire.canRetire(G), p = G.player;
+    return `<div class="car-retire"><div class="pop-icon">🚪</div>
+      <div class="row-center">🎂 ${p.age} · 📅 ${p.seasonsPlayed || 0}</div>
+      <div class="row-center big">🏆 ${Util.fmt(Retire.score(G))}</div>
+      <button id="ret-btn" class="btn-main ${can ? '' : 'off'}" onclick="${can ? `UI.confirm('🚪', () => Screens.retire())` : `UI.toast('🔒', STR.icons.retireLocked)`}">🚪✔</button></div>`;
+  },
+  retire() {
+    Retire.retire(G); Save.write(G);
+    Screens.finalScreen();
+  },
+  finalScreen() {
+    const p = G.player, s = p.stats;
+    UI.show(`<div class="final"><div class="final-trophy">🏆</div>
+      <div class="final-name">${UI.avatar(p.look, 70, p.gender)}<b>${Util.esc(p.name)}</b></div>
+      <div class="final-score">${Util.fmt(p.finalScore || Retire.score(G))}</div>
+      <div class="final-stats">${[['⚽', s.goals], ['🅰', s.assists], ['🏆', s.titles], ['🌍', s.intl], ['🎖', (p.awards || []).length], ['⭐', p.starMax], ['💰', Util.fmt(Retire.wealth(G))]].map(([i, v]) => `<span>${i}<b>${v}</b></span>`).join('')}</div>
+      <div class="row-center"><button class="btn-main" onclick="Screens.records()">🏆📋</button><button class="btn-main" onclick="Screens.menu()">✔</button></div></div>`, 'final');
+    Sound.play('star');
+  },
+  records() {
+    const list = Retire.records();
+    UI.show(`<div class="records"><div class="pop-icon">🏆</div>
+      <div class="rec-list">${list.map((r, i) => `<div class="rec"><span class="rec-pos">${i + 1}</span><span>${COUNTRIES[r.country] ? COUNTRIES[r.country].flag : ''}</span><b>${Util.esc(r.name)}</b><span>⚽${r.goals}</span><span>🏆${r.titles}</span><span class="gold">⭐${r.star}</span><b class="rec-score">${Util.fmt(r.score)}</b></div>`).join('') || '<div class="empty-ico">📋</div>'}</div>
+      <button class="icon-btn back" onclick="Screens.menu()">◄</button></div>`, 'records');
+  },
+
+  // ================= EXTRAS =================
+  extras() {
+    const has = Life.unlocked(G, 'horses');
+    UI.show(`${Screens.topBar()}
+      <div class="extras">
+        <button id="ex-horses" class="ex-card ${has ? '' : 'off'}" data-tip="${STR.icons.horses}" onclick="${has ? 'Screens.horses()' : `UI.toast('🐎🔒','${STR.icons.needStable}')`}">🐎${has ? '' : '<span class="lock">🔒</span>'}${has && Horses.raceReady(G) ? '<span class="bang">!</span>' : ''}</button>
+        <button id="ex-casino" class="ex-card" data-tip="${STR.icons.casino}" onclick="Screens.casino()">🎰</button>
+      </div>
+      <button class="icon-btn back" onclick="Screens.hub()">◄</button>`, 'extras');
+  },
+
+  // ----- cavalos -----
+  horses() {
+    const p = G.player, ready = Horses.raceReady(G);
+    UI.show(`${Screens.topBar()}
+      <div class="horses">
+        <div class="horse-list">${p.horses.map((h, i) => `<div class="horse" id="hz-${i}">
+          <span class="h-ic">🐎</span><span class="gold">${'★'.repeat(h.stars)}${'☆'.repeat(5 - h.stars)}</span>
+          <div class="h-en" data-tip="${STR.icons.energy}">⚡${UI.bar(h.energy, 100, h.energy >= 30 && h.energy <= 70 ? '#69f0ae' : '#ffca28')}</div>
+          <div class="row-center small">🏆${h.wins}</div>
+          <div class="row-center">${h.stars < 5 ? `<button class="btn-sm" data-tip="${STR.icons.trainHorse}" onclick="Screens.horseAct('train',${i})">⬆🪙${Horses.trainCost(h)}</button>` : ''}
+          <button class="btn-sm" data-tip="${STR.icons.sell}" onclick="UI.confirm('🐎🪙', () => Screens.horseAct('sell',${i}))">🪙${Math.round(Horses.price(h.stars) * BALANCE.horses.sellPct)}</button>
+          ${ready ? `<button class="btn-sm buy" data-tip="${STR.icons.race}" onclick="Screens.race(${i})">🏁</button>` : ''}</div></div>`).join('')}
+        </div>
+        <div class="horse-shop">${[1, 2, 3, 4, 5].map(s => `<button class="btn-sm buy ${p.money >= Horses.price(s) ? '' : 'off'}" onclick="Screens.horseAct('buy',${s})"><span class="gold">${'★'.repeat(s)}</span> 🪙${Util.fmt(Horses.price(s))}</button>`).join('')}</div>
+        <div class="race-in">🏁 ${ready ? '✔' : '⏳' + p.raceIn}</div>
+      </div>
+      <button class="icon-btn back" onclick="Screens.extras()">◄</button>`, 'horses');
+  },
+  horseAct(a, x) {
+    const ok = a === 'buy' ? Horses.buy(G, x) : a === 'train' ? Horses.train(G, x) : Horses.sell(G, x);
+    Save.write(G); Sound.play(ok ? 'coin' : 'bad'); Screens.horses();
+  },
+  // corrida animada (vista lateral)
+  race(i) {
+    const res = Horses.race(G, i);
+    if (!res) return;
+    Save.write(G);
+    const order = res.order;   // posição final de cada pista (me / r)
+    const lanes = RNG.shuffle([0, 1, 2, 3, 4, 5]);
+    UI.show(`<div class="race"><canvas id="race-cv" width="${MG.W}" height="${MG.H}"></canvas></div>`, 'race');
+    const cv = document.getElementById('race-cv'), ctx = cv.getContext('2d');
+    // velocidade de cada cavalo para chegar na ordem do resultado
+    const runners = order.map((who, place) => ({ who, lane: lanes[place], speed: 1 - place * 0.035 + RNG.range(-0.01, 0.01), x: 60 }));
+    let t = 0, last = 0, ended = false;
+    const frame = (now) => {
+      const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now; t += dt;
+      ctx.fillStyle = '#5d8a3a'; ctx.fillRect(0, 0, MG.W, MG.H);
+      for (let l = 0; l < 6; l++) { ctx.fillStyle = l % 2 ? '#c8a165' : '#b98f55'; ctx.fillRect(0, 80 + l * 70, MG.W, 70); }
+      ctx.fillStyle = '#fff'; ctx.fillRect(MG.W - 80, 80, 8, 420);
+      runners.forEach(r => {
+        r.x = Math.min(MG.W - 110, 60 + t * 190 * r.speed + Math.sin(t * 6 + r.lane) * 4);
+        ctx.font = '50px sans-serif'; ctx.textAlign = 'center'; ctx.save(); ctx.translate(r.x, 135 + r.lane * 70); ctx.scale(-1, 1); ctx.fillText('🐎', 0, 0); ctx.restore();
+        if (r.who === 'me') { ctx.strokeStyle = '#ffeb3b'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(r.x, 118 + r.lane * 70, 32, 0, 7); ctx.stroke(); }
+      });
+      if (runners.every(r => r.x >= MG.W - 110) || t > 6) {
+        if (!ended) { ended = true; setTimeout(() => { Screens.horses(); UI.popup(`<div class="pop-icon">${res.place <= 3 ? ['🥇', '🥈', '🥉'][res.place - 1] : '🐎'}</div><div class="row-center big">${res.place}º</div>${res.prize ? `<div class="row-center money">🪙+${res.prize}</div>` : ''}<button class="btn-main" onclick="UI.closePopup()">✔</button>`); Sound.play(res.place === 1 ? 'star' : 'coin'); }, 600); }
+        return;
+      }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  },
+
+  // ----- cassino -----
+  casino() {
+    const pen = Casino.enter(G);
+    Save.write(G);
+    Screens.casinoHome();
+    if (pen) {
+      Sound.play('bad');
+      UI.popup(`<div class="pop-icon">🔞📰</div><div class="ev-text">${STR.events.underage}</div><div class="row-center"><span class="noc">🧑‍🏫${Math.round(pen.boss)}</span><span class="noc">📣${Math.round(pen.fans)}</span></div><button class="btn-main" onclick="UI.closePopup()">✔</button>`);
+    }
+  },
+  casinoHome() {
+    UI.show(`${Screens.topBar()}
+      <div class="extras">
+        <button id="cs-bj" class="ex-card" data-tip="Blackjack" onclick="Screens.blackjack()">🃏</button>
+        <button id="cs-rl" class="ex-card" data-tip="Roleta" onclick="Screens.roulette()">🎡</button>
+        <button id="cs-sl" class="ex-card" data-tip="Caça-níqueis" onclick="Screens.slots()">🎰</button>
+      </div>
+      <button class="icon-btn back" onclick="Screens.leaveCasino()">◄</button>`, 'casino');
+  },
+  leaveCasino() {
+    const out = Casino.leave(G); Save.write(G);
+    Screens.extras();
+    if (out) UI.toast('😞', Object.entries(out).map(([k, v]) => REL_ICON[k] + Math.round(v)).join(' '));
+  },
+  chipBar() {
+    const v = Screens._chip = Screens._chip || 1;
+    return `<div class="chips" id="chips">${BALANCE.casino.chips.map(c => `<button class="chip ${v === c ? 'on' : ''} ${G.player.money >= c ? '' : 'off'}" onclick="Screens._chip=${c};this.parentNode.querySelectorAll('.chip').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${c}</button>`).join('')}</div>`;
+  },
+  cardFace(c) { return ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'][c]; },
+  blackjack(s) {
+    const st = s || null;
+    const hand = (h, hide) => h.map((c, i) => `<span class="pcard ${hide && i === 1 ? 'back' : ''}">${hide && i === 1 ? '' : Screens.cardFace(c)}</span>`).join('');
+    UI.show(`${Screens.topBar()}
+      <div class="bj">
+        ${st ? `<div class="bj-row">🏦 ${hand(st.dealer, !st.over)} <b>${st.over ? Casino.bjValue(st.dealer) : ''}</b></div>
+        <div class="bj-row">🧑 ${hand(st.me)} <b>${Casino.bjValue(st.me)}</b></div>
+        ${st.over ? `<div class="row-center big">${st.res === 'win' ? '✔ 🪙+' + st.pay : st.res === 'push' ? '=' : '✖'}</div>` : `<div class="row-center"><button class="btn-main" onclick="Screens.blackjack(Casino.bjHit(Screens._bj))">➕</button><button class="btn-main" onclick="Screens.blackjack(Casino.bjStand(G, Screens._bj))">✋</button></div>`}` : ''}
+        ${!st || st.over ? `${Screens.chipBar()}<button class="btn-main" onclick="Screens.bjDeal()">🃏▶</button>` : ''}
+      </div>
+      <button class="icon-btn back" onclick="Screens.casinoHome()">◄</button>`, 'casino');
+    Screens._bj = st;
+    if (st && st.over) Save.write(G);
+  },
+  bjDeal() { const s = Casino.bjStart(G, Screens._chip || 1); if (!s) return UI.toast('🪙✖'); Sound.play('kick'); Screens.blackjack(s); },
+  roulette(res) {
+    const sel = Screens._rbet ?? 'red';
+    const opt = (b, label, cls) => `<button class="rbet ${cls || ''} ${sel === b ? 'on' : ''}" onclick="Screens._rbet=${typeof b === 'number' ? b : `'${b}'`};Screens.roulette()">${label}</button>`;
+    UI.show(`${Screens.topBar()}
+      <div class="rl">
+        <div class="rl-wheel ${res ? 'spin' : ''}">${res ? `<b class="${res.n === 0 ? 'g' : Casino.REDS.includes(res.n) ? 'r' : 'k'}">${res.n}</b>` : '🎡'}</div>
+        ${res ? `<div class="row-center big">${res.win ? '✔ 🪙+' + res.pay : '✖'}</div>` : ''}
+        <div class="rl-bets">${opt('red', '🔴', 'red')}${opt('black', '⚫', 'black')}${opt('even', '2️⃣')}${opt('odd', '1️⃣')}${opt('low', '⬇')}${opt('high', '⬆')}</div>
+        <div class="rl-nums">${Array.from({ length: 37 }, (_, n) => opt(n, n, n === 0 ? 'g' : Casino.REDS.includes(n) ? 'r' : 'k')).join('')}</div>
+        ${Screens.chipBar()}<button class="btn-main" onclick="Screens.spin()">🎡▶</button>
+      </div>
+      <button class="icon-btn back" onclick="Screens.casinoHome()">◄</button>`, 'casino');
+  },
+  spin() { const r = Casino.roulette(G, Screens._rbet ?? 'red', Screens._chip || 1); if (!r) return UI.toast('🪙✖'); Save.write(G); Sound.play(r.win ? 'coin' : 'bad'); Screens.roulette(r); Screens.toastAchievements(Achievements.check(G)); },
+  slots(res) {
+    UI.show(`${Screens.topBar()}
+      <div class="sl">
+        <div class="reels">${(res ? res.r : ['❔', '❔', '❔']).map((s, i) => `<span class="reel ${res ? 'roll' : ''}" style="animation-delay:${i * 0.15}s">${s}</span>`).join('')}</div>
+        ${res ? `<div class="row-center big">${res.pay ? '🪙+' + res.pay : '✖'}</div>` : ''}
+        <div class="pay-table">${Casino.SLOTS.map(s => `<span>${s}${s}${s} ×${Casino.SLOT_PAY[s]}</span>`).join('')}</div>
+        ${Screens.chipBar()}<button class="btn-main" onclick="Screens.pull()">🎰▶</button>
+      </div>
+      <button class="icon-btn back" onclick="Screens.casinoHome()">◄</button>`, 'casino');
+  },
+  pull() { const r = Casino.slots(G, Screens._chip || 1); if (!r) return UI.toast('🪙✖'); Save.write(G); Sound.play(r.pay ? 'coin' : 'kick'); Screens.slots(r); },
 });
 
 // Inicialização: palco, tela cheia no primeiro toque, menu.

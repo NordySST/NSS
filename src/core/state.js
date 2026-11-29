@@ -24,7 +24,8 @@ var State = {
         rel: { ...B.rel },
         contract: { wage: B.wage, goalBonus: B.goalBonus, assistBonus: B.assistBonus, matchesLeft: B.contractMatches, star: B.starRating },
         attention: {}, captain: false, captainStreak: 0, offers: [], transferRequest: null, trophies: [],
-        clubHistory: [],
+        clubHistory: [], injury: 0, bribe: null, nrel: { boss: 50, team: 50, fans: 50 }, horses: [], raceIn: BALANCE.horses.raceEvery,
+        achievements: {}, awards: [], retired: false, seasonsPlayed: 0, perfectStreak: 0,
         ...State.economyFields(opts.look),
         stats: { apps: 0, goals: 0, assists: 0, passes: 0, motm: 0, titles: 0, intl: 0 },
         season: { apps: 0, goals: 0, assists: 0, passes: 0, ratings: [] },
@@ -53,5 +54,11 @@ var State = {
   },
   club(g, id) { return g.world.clubs[id ?? g.player.clubId]; },
   division(g) { return League.division(g.world, g.player.clubId); },
-  nextFixture(g) { return League.fixtureFor(g.world, g.player.clubId); },
+  // o jogador joga pela seleção nas datas internacionais em que está convocado
+  teamId(g) {
+    const d = League.date(g.world);
+    if (d && d.kind === 'intl' && National.called(g)) return g.world.nations[g.player.country];
+    return g.player.clubId;
+  },
+  nextFixture(g) { return League.fixtureFor(g.world, State.teamId(g)); },
 };

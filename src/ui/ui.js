@@ -45,6 +45,7 @@ var UI = {
     if (f.classList.contains('vbar-fill')) f.style.height = pct; else f.style.width = pct;
   },
   crest(c, size = 56) {
+    if (c.isNation) { const f = COUNTRIES[c.country] ? COUNTRIES[c.country].flag : NATION_NAMES[c.country][1]; return `<span class="nation-crest" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.62)}px" data-tip="${Util.esc(c.name)}">${f}</span>`; }
     const s = size, sh = c.shape;
     const path = sh === 'round' ? `<circle cx="50" cy="50" r="46"/>`
       : sh === 'diamond' ? `<path d="M50 4 L96 50 L50 96 L4 50 Z"/>`

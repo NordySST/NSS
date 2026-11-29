@@ -30,12 +30,12 @@ var Screens = {
         <div class="menu-foot">
           <button class="icon-btn" data-tip="Som" onclick="Sound.toggle();Screens.menu()">${Sound.muted() ? '🔇' : '🔊'}</button>
           <button class="icon-btn" data-tip="${STR.icons.fullscreen}" onclick="UI.goFullscreen()">⛶</button>
-          <button class="icon-btn locked" data-tip="Recordes">🏆</button>
+          <button class="icon-btn" data-tip="${STR.icons.records}" onclick="Screens.records()">🏆</button>
         </div>
       </div>`, 'menu');
   },
   delSlot(i) { UI.confirm('🗑', () => { Save.remove(i); Screens.menu(); }); },
-  open(i) { G = Save.load(i); if (G) { G.slot = i; Screens.hub(); } },
+  open(i) { G = Save.load(i); if (G) { G.slot = i; if (G.player.retired) Screens.finalScreen(); else Screens.hub(); } },
 
   // ================= CRIAÇÃO =================
   create(slot) {
@@ -101,10 +101,11 @@ var Screens = {
     if (!State.nextFixture(G)) { Career.advance(G); Save.write(G); }   // o clube não joga nesta data
     const p = G.player, club = State.club(G), fx = State.nextFixture(G);
     const div = State.division(G), date = League.date(G.world), comp = date.kind;
-    const compLabel = comp === 'league' ? `${TIER_ICON[club.tier]} ${Util.esc(div.name)}` : comp === 'ncup' ? '🏺' : '🌐';
-    const home = fx && fx.h === p.clubId, opp = fx && G.world.clubs[home ? fx.a : fx.h];
+    const tid = State.teamId(G), team = G.world.clubs[tid];
+    const compLabel = comp === 'league' ? `${TIER_ICON[club.tier]} ${Util.esc(div.name)}` : comp === 'ncup' ? '🏺' : comp === 'intl' ? (date.t === 'world' ? '🌍🏆' : date.t === 'cont' ? '🌐🏆' : '🤝') : '🌐';
+    const home = fx && fx.h === tid, opp = fx && G.world.clubs[home ? fx.a : fx.h];
     const reserve = Energy.isReserve(G);
-    const nav = [['train', '🏃', true], ['social', '🤝', true], ['shop', '🛒', true], ['life', '🏠', true], ['career', '📋', true], ['extras', '🎰', false]];
+    const nav = [['train', '🏃', true], ['social', '🤝', true], ['shop', '🛒', true], ['life', '🏠', true], ['career', '📋', true], ['extras', '🎰', true]];
     const cans = Object.values(p.cans).reduce((a, b) => a + b, 0);
     const bang = { career: Career.pending(G) };
     UI.show(`
@@ -114,16 +115,16 @@ var Screens = {
         <div class="hub-center">
           <div class="match-card">
             <div class="mc-teams">
-              <div class="mc-team">${UI.crest(home ? club : opp, 92)}</div>
+              <div class="mc-team">${UI.crest(home ? team : opp, 92)}</div>
               <div class="mc-vs">VS</div>
-              <div class="mc-team">${UI.crest(home ? opp : club, 92)}</div>
+              <div class="mc-team">${UI.crest(home ? opp : team, 92)}</div>
             </div>
             <div class="mc-info"><span data-tip="${STR.icons[comp]}">${COMP_ICON[comp]} ${compLabel}</span><span data-tip="${home ? STR.icons.home : STR.icons.away}">${home ? '🏠' : '✈'}</span>
               <span data-tip="${STR.icons.calendar}">📅 ${G.world.dateIdx + 1}/${G.world.schedule.length}</span>${Rel.boos(G, home) ? `<span data-tip="${STR.icons.boos}">👎</span>` : ''}</div>
             <button id="hub-play" class="btn-main play" onclick="Screens.prematch()">▶</button>
             <button id="hub-can" class="can-btn" data-tip="${STR.icons.cans}" onclick="Screens.drinkMenu()">${Screens.canSvg('classic', 30)}<b>${cans}</b></button>
           </div>
-          ${reserve ? `<div class="reserve-band">RESERVA</div>` : ''}
+          ${p.injury > 0 ? `<div class="reserve-band injury" data-tip="${STR.icons.injury}">✚ ${p.injury}</div>` : reserve ? `<div class="reserve-band">RESERVA</div>` : ''}
         </div>
       </div>
       <div class="nav">${nav.map(([k, i, on]) => `<button id="nav-${k}" class="nav-btn ${on ? '' : 'nav-locked'}" data-tip="${STR.icons[k]}" onclick="${on ? `Screens.${k}()` : `UI.toast('🔒','${STR.icons.locked}')`}">${i}${on ? '' : '<span class="lock">🔒</span>'}${bang[k] ? '<span class="bang">!</span>' : ''}</button>`).join('')}</div>`, 'hub');
@@ -192,7 +193,7 @@ var Screens = {
 
   // ================= PRÉ-JOGO =================
   prematch() {
-    const p = G.player, fx = State.nextFixture(G);
+    const p = G.player, fx = State.nextFixture(G), tid = State.teamId(G);
     if (!fx) return;
     const H = G.world.clubs[fx.h], A = G.world.clubs[fx.a];
     const weather = Screens._weather = RNG.pick(['☀', '☀', '⛅', '🌧']);
@@ -201,9 +202,9 @@ var Screens = {
       ${Screens.topBar()}
       <div class="prematch">
         <div class="pm-teams">
-          <div class="pm-team">${UI.crest(H, 110)}${UI.bar(H.strength, 100, H.id === p.clubId ? '#66bb6a' : '#ef5350')}<b>${H.strength}</b></div>
-          <div class="pm-mid"><span data-tip="${STR.icons[League.date(G.world).kind]}">${COMP_ICON[League.date(G.world).kind]}${fx.ko ? '⚔' : ''}</span><span>${fx.h === p.clubId ? '🏠' : '✈'}</span><span>${weather}</span>${reserve ? '<span class="pm-res" data-tip="RESERVA">🪑</span>' : ''}${p.captain ? '<span class="captain">©</span>' : ''}${Rel.boos(G, fx.h === p.clubId) ? `<span data-tip="${STR.icons.boos}">👎</span>` : ''}</div>
-          <div class="pm-team">${UI.crest(A, 110)}${UI.bar(A.strength, 100, A.id === p.clubId ? '#66bb6a' : '#ef5350')}<b>${A.strength}</b></div>
+          <div class="pm-team">${UI.crest(H, 110)}${UI.bar(H.strength, 100, H.id === tid ? '#66bb6a' : '#ef5350')}<b>${H.strength}</b></div>
+          <div class="pm-mid"><span data-tip="${STR.icons[League.date(G.world).kind]}">${COMP_ICON[League.date(G.world).kind]}${fx.ko ? '⚔' : ''}</span><span>${fx.h === tid ? '🏠' : '✈'}</span><span>${weather}</span>${p.injury > 0 ? `<span class="noc" data-tip="${STR.icons.injury}">✚${p.injury}</span>` : reserve ? '<span class="pm-res" data-tip="RESERVA">🪑</span>' : ''}${p.captain ? '<span class="captain">©</span>' : ''}${Rel.boos(G, fx.h === p.clubId) ? `<span data-tip="${STR.icons.boos}">👎</span>` : ''}</div>
+          <div class="pm-team">${UI.crest(A, 110)}${UI.bar(A.strength, 100, A.id === tid ? '#66bb6a' : '#ef5350')}<b>${A.strength}</b></div>
         </div>
         <div class="pm-controls">
           <div id="pm-scheme" class="seg">${[['att', '⚔', 'attack'], ['bal', '⚖', 'balance'], ['def', '🛡', 'defend']].map(([v, i, t]) => `<button class="${p.scheme === v ? 'on' : ''}" data-tip="${STR.icons[t]}" onclick="G.player.scheme='${v}';Screens._pmRender()">${i}</button>`).join('')}</div>
@@ -339,8 +340,8 @@ var Screens = {
     MS.inMoment = true;
     const host = document.getElementById('mt-moment');
     host.hidden = false;
-    const my = G.world.clubs[G.player.clubId], opp = G.world.clubs[m.mySide === 0 ? m.fixture.a : m.fixture.h];
-    const ctxInfo = { oppStrength: opp.strength, myColors: [my.c1, my.c2], oppColors: [opp.c1, opp.c2], boos: m.boos };
+    const my = G.world.clubs[m.teamId], opp = G.world.clubs[m.mySide === 0 ? m.fixture.a : m.fixture.h];
+    const ctxInfo = { oppStrength: opp.strength, myColors: [my.c1, my.c2], oppColors: [opp.c1, opp.c2], boos: m.boos, captain: m.captain };
     const runOne = (mo) => {
       const n0 = m.events.length;
       const done = (res) => {
@@ -405,6 +406,8 @@ var Screens = {
     setTimeout(() => UI.float('#ps-total', '+' + s.pay.total, true), 1100);
     Object.keys(s.decayed).forEach((k, i) => setTimeout(() => UI.toast(Drills.icons[k] + '↓', STR.icons[k] + ' −1'), 1600 + i * 400));
     if (s.levels) setTimeout(() => Screens.levelUp(s.starAfter), 1500);
+    if (s.injuredNow) setTimeout(() => UI.toast('✚', STR.icons.injury + ' ' + s.injuredNow), 1900);
+    Screens.toastAchievements(s.achievements);
     if (s.captain === 'new') setTimeout(() => UI.toast('©', STR.icons.captain), 2200);
     if (s.window && !s.season) setTimeout(() => UI.toast('✈', '+' + s.window), 2600);
     void moneyBefore;
@@ -432,9 +435,11 @@ var Screens = {
         const S = s.season;
         UI.popup(`<div class="pop-icon">🏁</div>
           <div class="season-pos">${TIER_ICON[S.tier]} ${S.pos}º ${S.moved === 'up' ? '<span class="okc">⬆</span>' : S.moved === 'down' ? '<span class="noc">⬇</span>' : ''}</div>
-          ${S.trophies.length ? `<div class="row-center big">${S.trophies.map(t => t.kind === 'league' ? '🏆' : t.kind === 'ncup' ? '🏺' : '🌐').join(' ')}</div>` : ''}
+          ${S.trophies.length ? `<div class="row-center big">${S.trophies.map(t => t.kind === 'league' ? '🏆' : t.kind === 'ncup' ? '🏺' : t.kind === 'world' ? '🌍🏆' : t.kind === 'cont' ? '🌐🏆' : '🌐').join(' ')}</div>` : ''}
+          ${S.awards && S.awards.length ? `<div class="row-center big">${S.awards.map(a => a === 'world' ? '👑' : '🎖').join(' ')}</div>` : ''}
           <div class="row-center">🎂 ${S.age} ${S.offers ? `· ✈ ${S.offers}` : ''}</div>
-          <div class="row-center"><button class="btn-main" onclick="UI.closePopup()">✔</button>${S.offers ? `<button class="btn-main" onclick="UI.closePopup();Screens.career('transfers')">✈</button>` : ''}</div>`, { locked: true });
+          ${S.forcedRetire ? `<div class="row-center big">🚪 ${S.age}</div><button class="btn-main" onclick="UI.closePopup();Screens.retire()">✔</button>` :
+          `<div class="row-center"><button class="btn-main" onclick="UI.closePopup()">✔</button>${S.offers ? `<button class="btn-main" onclick="UI.closePopup();Screens.career('transfers')">✈</button>` : ''}</div>`}`, { locked: true });
       }
     }
   },

@@ -170,6 +170,11 @@ Object.assign(Screens, {
     if (s && s.spons && s.spons.lost) queue.push(() => Screens.evPopup(Sponsors.def(s.spons.lost).icon + '💔', done2));
     if (s && s.staffEnded && s.staffEnded.length) queue.push(() => Screens.evPopup(s.staffEnded.map(t => t === 'agent' ? '🕴' : '🏋').join('') + '👋', done2));
     if (s && s.lifeBroke && s.lifeBroke.length) queue.push(() => Screens.evPopup(s.lifeBroke.map(id => Life.def(id).icon).join('') + '🔧', done2));
+    if (s && s.bribe) queue.push(() => Screens.evPopup(s.bribe.discovered ? (s.bribe.fired ? '💼🚨🚪' : '💼🚨') : s.bribe.paid ? '💼🪙+' + s.bribe.paid : '💼✖', done2));
+    if (s && s.horses) queue.push(() => { UI.toast('🐎🏁', STR.icons.race); Screens._evNext(); });
+    if (State.nextFixture(G) && League.date(G.world).kind === 'intl' && State.teamId(G) !== G.player.clubId) queue.push(() => Screens.evPopup('🌍✉ ' + COUNTRIES[G.player.country].flag, done2));
+    const ev = Events.next(G);
+    if (ev) queue.push(() => Screens.eventPopup(ev, Screens._evNext));
     const offer = Sponsors.maybeOffer(G);
     if (offer) queue.push(() => {
       UI.popup(`<div class="pop-icon">${offer.icon}</div><div class="spons-name">${Util.esc(offer.name)}</div>
