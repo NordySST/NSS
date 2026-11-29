@@ -50,6 +50,7 @@ var Career = {
   // selo "!" no botão Carreira
   pending(g) {
     const p = g.player;
-    return (p.offers || []).length > 0 || Contract.canRenegotiate(g).ok;
+    // o "!" de renegociação só aparece com agente
+    return (p.offers || []).length > 0 || (!!p.staff.agent && Contract.canRenegotiate(g).ok);
   },
 };

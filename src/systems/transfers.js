@@ -29,6 +29,10 @@ var Transfers = {
     if (o.renew) { Contract.sign(g, o.contract); p.offers = p.offers.filter(x => x !== o); return true; }
     p.clubId = o.clubId;
     Contract.sign(g, o.contract);
+    // luvas: com agente, recebe um múltiplo do salário ao assinar
+    o.signingFee = o.contract.wage * Staff.signingMult(g);
+    p.money += o.signingFee;
+    g.lastSigning = o.signingFee;
     const N = BALANCE.relationships.newClub;
     p.rel.boss = N.boss; p.rel.team = N.team; p.rel.fans = N.fans;
     p.captain = false; p.captainStreak = 0;

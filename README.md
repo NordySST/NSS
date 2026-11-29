@@ -39,7 +39,25 @@ semiprofissional da divisão mais baixa e tenta virar uma estrela. Tela cheia, p
 - Carreira: abas Contrato, Tabela (por país/divisão e copas), Calendário e Transferências
 - Save versão 2 com migração automática dos saves da Fase 1
 
-As fases seguintes (economia e vida, profundidade, polimento) seguem a especificação.
+### Fase 3 (economia e vida)
+
+- Latas de energia **Raio** (nome original): Clássica (energia cheia), Foco (+1 numa habilidade e zera o
+  declínio), Social (+3 em todas as relações) e Turbo (+3 em 3 relações e +1 em 3 habilidades). O preço
+  sobe com o Star Rating; estoque até 99. Bebe no hub, durante a partida ou no intervalo.
+- 20 chuteiras em 4 categorias: bônus nos atributos (valor efetivo = base + chuteira, até 60),
+  durabilidade com reparo, botão ▶ testar, 🎯 controle (mira treme menos), ↪ curva no ar (deslizar o dedo
+  com a bola voando), cor no boneco
+- Estilo de vida: itens, imóveis e veículos com desgaste e 🔧 reparo; imóveis aumentam a recuperação de
+  energia depois do jogo; o estábulo libera os cavalos (Fase 4)
+- 10 patrocinadores fictícios com requisitos de ⭐ nível, ✨ estilo de vida e 📣 torcida; pagam por jogo;
+  relação com patrocinadores abaixo de 25% faz perder um
+- Staff: agente (+10/20/30% no pagamento, luvas ao trocar de clube, aviso de renegociação) e preparador
+  (treino −10/20/30% de energia, recuperação +5/10/15)
+- Namorada(o) surge como acontecimento com estilo de vida e torcida altos; dá para terminar no perfil
+- Social: variante "compras com o time" (comprar ou reparar algo conta como sucesso com o time)
+- Moeda premium opcional desligada; save versão 3 com migração
+
+As fases seguintes (profundidade, polimento) seguem a especificação.
 
 ## Como jogar
 

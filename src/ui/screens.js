@@ -104,12 +104,13 @@ var Screens = {
     const compLabel = comp === 'league' ? `${TIER_ICON[club.tier]} ${Util.esc(div.name)}` : comp === 'ncup' ? '🏺' : '🌐';
     const home = fx && fx.h === p.clubId, opp = fx && G.world.clubs[home ? fx.a : fx.h];
     const reserve = Energy.isReserve(G);
-    const nav = [['train', '🏃', true], ['social', '🤝', true], ['shop', '🛒', false], ['life', '🏠', false], ['career', '📋', true], ['extras', '🎰', false]];
+    const nav = [['train', '🏃', true], ['social', '🤝', true], ['shop', '🛒', true], ['life', '🏠', true], ['career', '📋', true], ['extras', '🎰', false]];
+    const cans = Object.values(p.cans).reduce((a, b) => a + b, 0);
     const bang = { career: Career.pending(G) };
     UI.show(`
       ${Screens.topBar()}
       <div class="hub-body">
-        <div id="hub-rels" class="rels">${Object.entries(REL).map(([k, r]) => `<button class="rel-btn" onclick="Screens.social('${k}')">${UI.vbar(p.rel[k], r.color, 'rel-' + k, r.icon, STR.icons[k])}</button>`).join('')}</div>
+        <div id="hub-rels" class="rels">${Object.entries(REL).map(([k, r]) => { const locked = k === 'love' && !p.partner; return `<button class="rel-btn ${locked ? 'locked-rel' : ''}" onclick="Screens.social('${k}')">${UI.vbar(locked ? 0 : p.rel[k], r.color, 'rel-' + k, locked ? '🔒' : r.icon, STR.icons[k])}</button>`; }).join('')}</div>
         <div class="hub-center">
           <div class="match-card">
             <div class="mc-teams">
@@ -120,6 +121,7 @@ var Screens = {
             <div class="mc-info"><span data-tip="${STR.icons[comp]}">${COMP_ICON[comp]} ${compLabel}</span><span data-tip="${home ? STR.icons.home : STR.icons.away}">${home ? '🏠' : '✈'}</span>
               <span data-tip="${STR.icons.calendar}">📅 ${G.world.dateIdx + 1}/${G.world.schedule.length}</span>${Rel.boos(G, home) ? `<span data-tip="${STR.icons.boos}">👎</span>` : ''}</div>
             <button id="hub-play" class="btn-main play" onclick="Screens.prematch()">▶</button>
+            <button id="hub-can" class="can-btn" data-tip="${STR.icons.cans}" onclick="Screens.drinkMenu()">${Screens.canSvg('classic', 30)}<b>${cans}</b></button>
           </div>
           ${reserve ? `<div class="reserve-band">RESERVA</div>` : ''}
         </div>
@@ -134,9 +136,11 @@ var Screens = {
     UI.show(`
       ${Screens.topBar()}
       <div class="profile">
-        <div class="pf-left">${UI.avatar(p.look, 170, p.gender)}<div class="pf-boot" style="background:${p.look.boot}">👟</div>
+        <div class="pf-left">${UI.avatar(p.look, 170, p.gender)}<div class="pf-boot" style="background:${Boots.color(G)}">👟</div>
           <div class="pf-tags"><span>${C.flag}</span><span>🎂 ${p.age}</span>${UI.crest(club, 40)}<span>${p.pos === 'ATA' ? '⚽' : '🔁'}</span>${p.captain ? '<span class="captain">©</span>' : ''}</div>
           <div class="pf-happy" data-tip="${STR.icons.happiness}">😊 ${UI.bar(Rel.happiness(G), 100, '#f48fb1')}</div>
+          <div class="pf-happy" data-tip="${STR.icons.lifestyle}">✨ ${UI.bar(Life.lifestyle(G), 100, '#ce93d8')}</div>
+          ${p.partner ? `<div class="pf-partner" data-tip="${STR.icons.partner}">💑 <button class="btn-sm" data-tip="${STR.icons.endPartner}" onclick="UI.confirm('💔',()=>{Partner.end(G);Save.write(G);Screens.profile()})">💔</button></div>` : ''}
           <div class="trophies" data-tip="${STR.icons.titles}">${(p.trophies || []).map(t => `<span>${t.kind === 'league' ? '🏆' : t.kind === 'ncup' ? '🏺' : '🌐'}</span>`).join('') || '<span class="dim">🏆</span>'}</div></div>
         <div id="pf-skills" class="pf-skills">${SKILLS.map(k => `<div class="sk-row" data-tip="${STR.icons[k]}"><span class="sk-icon">${Drills.icons[k]}</span>${UI.bar(p.skills[k], 60, SK_COLOR[k])}<b>${p.skills[k]}</b></div>`).join('')}</div>
         <div id="pf-stats" class="pf-stats">
@@ -231,6 +235,7 @@ var Screens = {
           <div id="mt-scheme" class="seg small">${[['att', '⚔'], ['bal', '⚖'], ['def', '🛡']].map(([v, i]) => `<button data-v="${v}" class="${m.scheme === v ? 'on' : ''}" onclick="Screens.mScheme('${v}')">${i}</button>`).join('')}</div>
           <div id="mt-effort" class="hearts small">${[1, 2, 3].map(n => `<button data-n="${n}" onclick="Screens.mEffort(${n})">${n <= m.effort ? '❤' : '♡'}</button>`).join('')}</div>
           <div class="mt-status" id="mt-status">${m.onPitch ? '🏃' : '🪑'}</div>
+          <button id="mt-can" class="can-btn small" data-tip="${STR.icons.cans}" onclick="Screens.mDrink()">${Screens.canSvg('classic', 26)}<b id="mt-cans">${Object.values(p.cans).reduce((a, b) => a + b, 0)}</b></button>
         </div>
         <div id="mt-moment" class="mt-moment" hidden></div>
       </div>`, 'match');
@@ -254,6 +259,7 @@ var Screens = {
   mEffort(n) { Screens.M.m.effort = n; Screens.M.m.perf.effort = n; G.player.effort = n; document.querySelectorAll('#mt-effort button').forEach(b => b.textContent = +b.dataset.n <= n ? '❤' : '♡'); },
   mTick() {
     const MS = Screens.M, m = MS.m;
+    if (MS.paused && !document.getElementById('popup')) MS.paused = false;   // pop-up fechado no ✖
     if (MS.paused || MS.inMoment || MG.paused) return;
     const r = Match.step(G, m);
     r.events.forEach(Screens.mEvent);
@@ -325,7 +331,8 @@ var Screens = {
     UI.popup(`<div class="pop-icon">⏱</div><div class="half-score">${m.score[0]} × ${m.score[1]}</div>
       <div class="half-energy">⚡${UI.bar(G.player.energy, 100, '#ffee58')}<b>${Math.round(G.player.energy)}%</b></div>
       <div class="seg">${[['att', '⚔'], ['bal', '⚖'], ['def', '🛡']].map(([v, i]) => `<button class="${m.scheme === v ? 'on' : ''}" onclick="Screens.mScheme('${v}');this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${i}</button>`).join('')}</div>
-      <button class="btn-main" onclick="UI.closePopup();Screens.M.paused=false">▶</button>`, { locked: true });
+      <div class="row-center"><button class="can-btn" onclick="Screens.mDrink(true)">${Screens.canSvg('classic', 40)}<b>${Object.values(G.player.cans).reduce((a, b) => a + b, 0)}</b></button>
+      <button class="btn-main" onclick="UI.closePopup();Screens.M.paused=false">▶</button></div>`, { locked: true });
   },
   mMoment(moment) {
     const MS = Screens.M, m = MS.m;
@@ -372,20 +379,22 @@ var Screens = {
             ${s.motm ? `<div class="motm" data-tip="${STR.icons.motm}">🏅</div>` : ''}
             <div class="ps-icons">${[['⚽', s.perf.goals, 'goals'], ['🅰', s.perf.assists, 'assists'], ['🔁', s.passes, 'passes'], ['🎯', s.perf.chances, 'chances']].map(([i, v, k]) => `<span data-tip="${STR.icons[k]}">${i}<b>${v}</b></span>`).join('')}</div>
           </div>
-          <div id="ps-rels" class="ps-box rels-h">${Object.entries(REL).map(([k, r]) => `<div class="ps-rel" data-tip="${STR.icons[k]}"><span>${r.icon}</span>${UI.bar(relBefore[k], 100, r.color, 'psr-' + k)}<b>${Math.round(p.rel[k])}</b></div>`).join('')}
+          <div id="ps-rels" class="ps-box rels-h">${Object.entries(REL).filter(([k]) => ['boss', 'team', 'fans'].includes(k)).map(([k, r]) => `<div class="ps-rel" data-tip="${STR.icons[k]}"><span>${r.icon}</span>${UI.bar(relBefore[k], 100, r.color, 'psr-' + k)}<b>${Math.round(p.rel[k])}</b></div>`).join('')}
             <div class="ps-rel" data-tip="${STR.icons.star}"><span class="gold">⭐${starBefore}</span>${UI.bar(xpBefore, Progression.xpToNext(starBefore), '#ffd54f', 'psr-xp')}<b class="gold">+${s.xp}</b></div>
           </div>
           <div id="ps-pay" class="ps-box pay">
             <div data-tip="${STR.icons.wage}">💵 <b>${s.pay.wage}</b></div>
             <div data-tip="${STR.icons.goalBonus}">⚽×${p.contract.goalBonus} <b>${s.pay.goals}</b></div>
             <div data-tip="${STR.icons.assistBonus}">🅰×${p.contract.assistBonus} <b>${s.pay.assists}</b></div>
+            ${s.pay.sponsors ? `<div data-tip="${STR.icons.sponsors}">💼 <b>${s.pay.sponsors}</b></div>` : ''}
+            ${s.pay.agent ? `<div data-tip="${STR.icons.agent}">🕴 <b>${s.pay.agent}</b></div>` : ''}
             <div class="pay-total" data-tip="${STR.icons.total}">🪙 <b id="ps-total">0</b></div>
           </div>
         </div>
         <button class="btn-main ps-ok" onclick="Screens.backFromMatch()">✔</button>
       </div>`, 'post');
     // animações de causa -> efeito
-    setTimeout(() => Object.keys(REL).forEach(k => UI.animateBar('#psr-' + k, relBefore[k], p.rel[k], 100)), 300);
+    setTimeout(() => ['boss', 'team', 'fans'].forEach(k => UI.animateBar('#psr-' + k, relBefore[k], p.rel[k], 100)), 300);
     setTimeout(() => {
       if (s.levels) UI.setBar(document.getElementById('psr-xp'), Progression.xpToNext(starBefore), Progression.xpToNext(starBefore));
       else UI.setBar(document.getElementById('psr-xp'), p.xp, Progression.xpToNext(p.star));
@@ -414,6 +423,11 @@ var Screens = {
     Save.write(G);
     Screens.hub(() => {
       UI.animateBar('#energy-bar', e0, G.player.energy, 100);
+      Screens.postEvents(() => { Screens.hub(); Screens.seasonPopup(s); });
+    });
+  },
+  seasonPopup(s) {
+    {
       if (s && s.season) {
         const S = s.season;
         UI.popup(`<div class="pop-icon">🏁</div>
@@ -422,7 +436,20 @@ var Screens = {
           <div class="row-center">🎂 ${S.age} ${S.offers ? `· ✈ ${S.offers}` : ''}</div>
           <div class="row-center"><button class="btn-main" onclick="UI.closePopup()">✔</button>${S.offers ? `<button class="btn-main" onclick="UI.closePopup();Screens.career('transfers')">✈</button>` : ''}</div>`, { locked: true });
       }
+    }
+  },
+  // lata durante a partida (pausa a simulação)
+  mDrink(fromHalf) {
+    const MS = Screens.M; MS.paused = true;
+    Screens.drinkMenu((e0) => {
+      UI.closePopup();
+      Screens.mUpdate();
+      const c = document.getElementById('mt-cans'); if (c) c.textContent = Object.values(G.player.cans).reduce((a, b) => a + b, 0);
+      UI.animateBar('#mt-ebar', e0, G.player.energy, 100);
+      if (fromHalf) Screens.mHalf(); else MS.paused = false;
     });
+    const p = document.getElementById('popup');
+    if (p) p.addEventListener('click', (e) => { if (e.target === p && !fromHalf) MS.paused = false; });
   },
 
 };

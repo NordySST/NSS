@@ -1,6 +1,7 @@
 // Habilidades: ganho por estrelas, declínio sem treino e parâmetros derivados.
 var Skills = {
-  effective(g, k) { return Util.clamp(g.player.skills[k] + (g.player.bootBonus?.[k] || 0), 0, BALANCE.skills.max); },
+  // valor efetivo = base + bônus da chuteira, limitado a 60
+  effective(g, k) { return Util.clamp(g.player.skills[k] + ((typeof Boots !== 'undefined' && Boots.bonus(g)[k]) || 0), 0, BALANCE.skills.max); },
   // estrelas pela tentativa em que acertou (0, 1, 2) ou falhou (null)
   starsFor(successAttempt) { return successAttempt == null ? 0 : 3 - successAttempt; },
   gainFor(level, stars) {
@@ -41,7 +42,8 @@ var Skills = {
       passRange: Util.skillMap(e('power'), M.passRange),
       ballSpeed: Util.skillMap(e('power'), M.ballSpeed),
       curveMax: Util.skillMap(e('technique'), M.curveMax),
-      shake: Util.skillMap(e('technique'), M.aimShake) * shakeLow,
+      shake: Util.skillMap(e('technique'), M.aimShake) * shakeLow * (typeof Boots !== 'undefined' && Boots.has(g, 'control') ? BALANCE.boots.controlShake : 1),
+      swerve: typeof Boots !== 'undefined' && Boots.has(g, 'swerve'),
       mates: Math.min(V.max, V.base + Math.floor(e('vision') / V.per)),
       seeOffside: e('vision') >= BALANCE.skills.visionOffside,
       fk: e('freekick'),

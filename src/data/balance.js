@@ -38,6 +38,13 @@ var BALANCE = {
     happiness: { boss: 0.2, team: 0.2, fans: 0.2, love: 0.3, spons: 0.1, lifestyleWeight: 0.3, lifestyleStart: 50 },
   },
   passRating: { good: 15, great: 20, stunning: 30 },
+  nrg: { classicBase: 2, priceGrowthPerStar: 0.06, capAtStar: 100, maxStock: 99, socialRel: 3, boltRel: 3, boltSkills: 3 },
+  boots: { repairPct: 0.3, controlShake: 0.7, swervePerPx: 0.005, swerveMax: 1.3 },
+  life: { repairPct: 0.25, homeExtraRec: 2, recCap: 25, maxLifestyle: 100, brokenAt: 0 },
+  sponsors: { offerChance: 0.3, maxActive: 3, lifeWeight: 1 },
+  partner: { lifestyle: 30, fans: 55, chance: 0.2, startLove: 65 },
+  premium: { enabled: false },   // moeda premium opcional: desligada
+  socialShopping: { gain: 8 },
   match: {
     momentsMin: 4, momentsMax: 8,
     effortMoments: [0.8, 1.0, 1.25],

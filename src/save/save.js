@@ -19,6 +19,7 @@ var Save = {
   migrate(g) {
     if (!g || !g.saveVersion) return null;
     if (g.saveVersion < 2) Save.v1to2(g);
+    if (g.saveVersion < 3) { const e = State.economyFields(g.player.look); for (const k in e) if (g.player[k] === undefined) g.player[k] = e[k]; delete g.player.lifestyle; }
     g.saveVersion = SAVE_VERSION;
     return g;
   },

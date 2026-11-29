@@ -47,7 +47,7 @@ var Drills = {
   // abre o minigame em tela cheia. onDone(stars, successAttempt)
   run(host, kind, g, opts, onDone) {
     const B = BALANCE.minigame, L = Skills.effective(g, kind), pr = Skills.params(g);
-    const look = g.player.look;
+    const look = { ...g.player.look, boot: Boots.color(g) };
     host.innerHTML = `
       <canvas id="mg-canvas" width="${MG.W}" height="${MG.H}"></canvas>
       <div class="mg-hud">
@@ -106,15 +106,18 @@ var Drills = {
       const p = MG.pointer(cv, e);
       cv.setPointerCapture(e.pointerId);
       if (S.pace) { pace.down = true; pace.target = MG.toWorld(S.cam, p.sx, p.sy); return; }
+      if (!S.pace && S.kicked && S.ball.moving && pr.swerve) { S.sw = p.sx; return; }   // chuteira com curva: desliza o dedo com a bola no ar
       kc.down(p, MG.toScreen(S.cam, S.ball.x, S.ball.y));
     });
     cv.addEventListener('pointermove', (e) => {
       if (!S) return;
       const p = MG.pointer(cv, e);
       if (S.pace) { if (pace.down) pace.target = MG.toWorld(S.cam, p.sx, p.sy); return; }
+      if (S.sw != null) { const B = BALANCE.boots; S.ball.spin = Util.clamp(S.ball.spin + (p.sx - S.sw) * B.swervePerPx, -B.swerveMax, B.swerveMax); S.sw = p.sx; return; }
+
       kc && kc.move(p);
     });
-    const up = () => { pace.down = false; kc && kc.up(); };
+    const up = () => { pace.down = false; if (S) S.sw = null; kc && kc.up(); };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
     host.querySelector('.mg-exit').onclick = () => { if (finished) return; finished = true; loop && loop.stop(); onDone(null, null); };
 

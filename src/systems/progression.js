@@ -51,10 +51,13 @@ var Progression = {
     return levels;
   },
 
+  // salário + bônus + patrocínio + agente (% sobre tudo)
   payment(g, perf) {
     const c = g.player.contract;
-    const pay = { wage: c.wage, goals: perf.goals * c.goalBonus, assists: perf.assists * c.assistBonus };
-    pay.total = pay.wage + pay.goals + pay.assists;
+    const pay = { wage: c.wage, goals: perf.goals * c.goalBonus, assists: perf.assists * c.assistBonus, sponsors: typeof Sponsors !== 'undefined' ? Sponsors.pay(g) : 0 };
+    const sub = pay.wage + pay.goals + pay.assists + pay.sponsors;
+    pay.agent = typeof Staff !== 'undefined' ? Math.round(sub * Staff.agentPct(g)) : 0;
+    pay.total = sub + pay.agent;
     return pay;
   },
 

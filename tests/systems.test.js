@@ -63,7 +63,7 @@ test('pagamento: salário + bônus', () => {
   const G = load(); const g = newGame(G);
   g.player.contract = { wage: 3, goalBonus: 2, assistBonus: 1, matchesLeft: 10 };
   const pay = G.Progression.payment(g, { goals: 2, assists: 1 });
-  assert.deepStrictEqual({ ...pay }, { wage: 3, goals: 4, assists: 1, total: 8 });
+  assert.deepStrictEqual({ ...pay }, { wage: 3, goals: 4, assists: 1, sponsors: 0, agent: 0, total: 8 });
 });
 
 test('Star Rating: sobe de nível ao completar XP', () => {

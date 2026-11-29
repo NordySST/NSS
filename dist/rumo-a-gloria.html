@@ -385,6 +385,58 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .offer-card { width: 330px; }
 .offer-card .contract-card { gap: 6px; padding: 8px 10px; }
 
+/* ===== Fase 3 ===== */
+.ctabs.short { right: 70px; }
+.ctabs.short .ctab { flex: none; width: 96px; }
+.trip { font-size: 28px; margin-left: 10px; align-self: center; }
+.life-bar { flex: 1; display: flex; align-items: center; gap: 8px; font-size: 22px; margin-left: 12px; }
+.can-btn { position: absolute; right: 18px; bottom: 18px; display: flex; align-items: center; gap: 4px; border: 2px solid var(--line); background: var(--card); border-radius: 16px; padding: 4px 10px; font-size: 18px; }
+.can-btn.small { position: static; padding: 2px 8px; }
+.popup .can-btn { position: static; }
+.match-card { position: relative; }
+.cans { display: flex; gap: 14px; height: 100%; }
+.can-card { flex: 1; background: linear-gradient(170deg, var(--card2), var(--card)); border: 2px solid var(--line); border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: space-around; padding: 10px; }
+.can-eff { font-size: 16px; text-align: center; min-height: 40px; }
+.can-stock { font-size: 24px; font-weight: 900; }
+.can-price { font-size: 20px; color: var(--money); font-weight: 800; }
+.btn-sm { min-width: 54px; height: 44px; border-radius: 12px; border: 2px solid var(--line); background: var(--card2); font-size: 17px; padding: 0 8px; }
+.btn-sm.buy { border-color: var(--main); }
+.btn-sm.off { opacity: .45; }
+.eq-mark { font-size: 26px; color: var(--main); }
+.boots-grid { height: 100%; overflow-y: auto; touch-action: pan-y; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; align-content: start; }
+.boot-card { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 8px; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.boot-card.eq { border-color: var(--main); }
+.boot-card.tier2 { background: linear-gradient(170deg, #2a1f3d, var(--card)); }
+.boot-card.tier3 { background: linear-gradient(170deg, #3d3410, var(--card)); }
+.boot-top { display: flex; align-items: center; gap: 8px; }
+.boot-sw { width: 50px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; border: 2px solid #fff5; }
+.boot-bonus { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; font-size: 14px; min-height: 22px; }
+.boot-feat { min-height: 22px; font-size: 18px; display: flex; gap: 4px; }
+.boot-dur { width: 100%; display: flex; align-items: center; gap: 4px; font-size: 14px; justify-content: center; }
+.boot-btns { display: flex; gap: 4px; align-items: center; }
+.boot-btns .btn-sm { min-width: 44px; height: 38px; font-size: 15px; }
+.goods { height: 100%; overflow-y: auto; touch-action: pan-y; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; align-content: start; }
+.good { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.good.own { border-color: var(--main); }
+.good.broken { border-color: var(--danger); }
+.good-ic { font-size: 44px; }
+.good-fx { display: flex; gap: 6px; font-size: 15px; flex-wrap: wrap; justify-content: center; }
+.good-cond { width: 100%; }
+.need { display: flex; gap: 6px; font-size: 14px; }
+.spons-rel { position: absolute; left: 90px; right: 90px; bottom: -62px; display: flex; align-items: center; gap: 8px; font-size: 22px; }
+.staff-rows { display: flex; flex-direction: column; gap: 14px; height: 100%; }
+.staff-row { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.good.staff { justify-content: space-around; }
+.drink-row { display: flex; gap: 12px; }
+.drink { width: 130px; border: 2px solid var(--line); background: var(--card2); border-radius: 16px; display: flex; flex-direction: column; align-items: center; padding: 8px; gap: 4px; }
+.drink.off { opacity: .4; }
+.drink small { font-size: 12px; text-align: center; }
+.spons-name { font-size: 26px; font-weight: 800; }
+.person { cursor: pointer; }
+.trip-btn { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border-radius: 12px; border: 2px solid var(--gold); background: #3a3210; font-size: 22px; }
+.pf-partner { display: flex; align-items: center; gap: 10px; font-size: 26px; }
+.locked-rel { opacity: .45; }
+
 </style>
 <div id="stage"></div>
 <div id="rotate" hidden><span>📱</span><span class="rot">↻</span></div>
@@ -430,6 +482,13 @@ var BALANCE = {
     happiness: { boss: 0.2, team: 0.2, fans: 0.2, love: 0.3, spons: 0.1, lifestyleWeight: 0.3, lifestyleStart: 50 },
   },
   passRating: { good: 15, great: 20, stunning: 30 },
+  nrg: { classicBase: 2, priceGrowthPerStar: 0.06, capAtStar: 100, maxStock: 99, socialRel: 3, boltRel: 3, boltSkills: 3 },
+  boots: { repairPct: 0.3, controlShake: 0.7, swervePerPx: 0.005, swerveMax: 1.3 },
+  life: { repairPct: 0.25, homeExtraRec: 2, recCap: 25, maxLifestyle: 100, brokenAt: 0 },
+  sponsors: { offerChance: 0.3, maxActive: 3, lifeWeight: 1 },
+  partner: { lifestyle: 30, fans: 55, chance: 0.2, startLove: 65 },
+  premium: { enabled: false },   // moeda premium opcional: desligada
+  socialShopping: { gain: 8 },
   match: {
     momentsMin: 4, momentsMax: 8,
     effortMoments: [0.8, 1.0, 1.25],
@@ -543,6 +602,120 @@ var LOOKS = {
   boot: ['#111111', '#e53935', '#1e88e5', '#fdd835', '#43a047', '#ffffff', '#ff6d00', '#8e24aa'],
 };
 
+// Catálogos da Fase 3 (todos fictícios). Preços fixos; os números de regra ficam em balance.js.
+
+// latas de energia "Raio"
+var CANS = {
+  classic: { icon: '🥫', color: '#ffd54f', mult: 1 },     // energia cheia
+  skill: { icon: '🥫', color: '#4fc3f7', mult: 1.5 },     // + 1 numa habilidade escolhida (zera o declínio dela)
+  social: { icon: '🥫', color: '#f48fb1', mult: 1.5 },    // + 3 em todas as relações
+  bolt: { icon: '🥫', color: '#ab47bc', mult: 3 },        // + 3 em 3 relações e + 1 em 3 habilidades
+};
+
+// chuteiras: tier 0 Básica, 1 Pro, 2 Elite, 3 Super. bonus = habilidade -> pontos. dur = partidas.
+// features: control (mira treme menos), swerve (curva no ar), header (cabeceio), sprint (arrancada)
+var BOOTS = [
+  { id: 'b0', tier: 0, price: 0, dur: 20, color: null, bonus: {}, f: [] },   // a do começo (cor escolhida)
+  { id: 'b1', tier: 0, price: 12, dur: 18, color: '#e53935', bonus: { power: 1 }, f: [] },
+  { id: 'b2', tier: 0, price: 15, dur: 18, color: '#1e88e5', bonus: { pace: 1 }, f: [] },
+  { id: 'b3', tier: 0, price: 18, dur: 18, color: '#43a047', bonus: { technique: 1 }, f: [] },
+  { id: 'b4', tier: 0, price: 22, dur: 20, color: '#fdd835', bonus: { vision: 1, freekick: 1 }, f: [] },
+  { id: 'b5', tier: 0, price: 35, dur: 22, color: '#ffffff', bonus: { power: 1, pace: 1 }, f: ['control'] },
+  { id: 'p1', tier: 1, price: 90, dur: 28, color: '#ff6d00', bonus: { power: 3, pace: 1 }, f: [] },
+  { id: 'p2', tier: 1, price: 110, dur: 28, color: '#00acc1', bonus: { pace: 3, technique: 1 }, f: ['sprint'] },
+  { id: 'p3', tier: 1, price: 130, dur: 28, color: '#8e24aa', bonus: { technique: 3, freekick: 1 }, f: ['control'] },
+  { id: 'p4', tier: 1, price: 150, dur: 30, color: '#3949ab', bonus: { vision: 3, power: 1 }, f: [] },
+  { id: 'p5', tier: 1, price: 200, dur: 30, color: '#c0ca33', bonus: { freekick: 3, technique: 2 }, f: ['header'] },
+  { id: 'e1', tier: 2, price: 450, dur: 36, color: '#d81b60', bonus: { power: 5, pace: 3 }, f: ['swerve'] },
+  { id: 'e2', tier: 2, price: 550, dur: 36, color: '#00897b', bonus: { pace: 5, technique: 3 }, f: ['sprint', 'control'] },
+  { id: 'e3', tier: 2, price: 650, dur: 36, color: '#5e35b1', bonus: { technique: 5, freekick: 4 }, f: ['swerve', 'control'] },
+  { id: 'e4', tier: 2, price: 800, dur: 38, color: '#f4511e', bonus: { vision: 5, power: 3, technique: 2 }, f: ['header'] },
+  { id: 'e5', tier: 2, price: 1100, dur: 40, color: '#212121', bonus: { power: 4, pace: 4, technique: 4 }, f: ['swerve'] },
+  { id: 's1', tier: 3, price: 2600, dur: 50, color: '#ffd700', bonus: { power: 8, pace: 6, technique: 5 }, f: ['swerve', 'control'] },
+  { id: 's2', tier: 3, price: 3200, dur: 50, color: '#b0bec5', bonus: { pace: 8, technique: 7, vision: 5 }, f: ['sprint', 'control', 'swerve'] },
+  { id: 's3', tier: 3, price: 4200, dur: 55, color: '#ff1744', bonus: { technique: 9, freekick: 9, power: 5 }, f: ['swerve', 'control', 'header'] },
+  { id: 's4', tier: 3, price: 6000, dur: 60, color: '#00e5ff', bonus: { power: 10, pace: 10, technique: 10, vision: 10, freekick: 10 }, f: ['swerve', 'control', 'header', 'sprint'] },
+];
+
+// estilo de vida: lp = pontos de estilo de vida; rec = bônus de recuperação de energia (imóveis);
+// wear = desgaste por partida (0 = não desgasta)
+var LIFE = {
+  items: [
+    { id: 'tattoo', icon: '🐉', price: 15, lp: 2, wear: 0 },
+    { id: 'phone', icon: '📱', price: 20, lp: 2, wear: 2 },
+    { id: 'console', icon: '🎮', price: 35, lp: 3, wear: 2 },
+    { id: 'music', icon: '🎧', price: 40, lp: 2, wear: 2 },
+    { id: 'tv', icon: '📺', price: 70, lp: 3, wear: 1.5 },
+    { id: 'tablet', icon: '📲', price: 90, lp: 3, wear: 2 },
+    { id: 'pool', icon: '🎱', price: 150, lp: 4, wear: 1 },
+    { id: 'arcade', icon: '🕹', price: 220, lp: 4, wear: 1.5 },
+    { id: 'pinball', icon: '🎰', price: 300, lp: 4, wear: 1.5 },
+    { id: 'suit', icon: '🤵', price: 350, lp: 5, wear: 2 },
+    { id: 'laptop', icon: '💻', price: 400, lp: 4, wear: 2 },
+    { id: 'jukebox', icon: '📻', price: 600, lp: 5, wear: 1 },
+    { id: 'chain', icon: '⛓', price: 800, lp: 5, wear: 1 },
+    { id: 'ring', icon: '💍', price: 1200, lp: 6, wear: 0.8 },
+    { id: 'watch', icon: '⌚', price: 2000, lp: 7, wear: 1 },
+    { id: 'theater', icon: '🎬', price: 3000, lp: 7, wear: 1.2 },
+    { id: 'sculpture', icon: '🗿', price: 5000, lp: 8, wear: 0.5 },
+    { id: 'antique', icon: '🪑', price: 7000, lp: 8, wear: 0.6 },
+    { id: 'painting', icon: '🖼', price: 12000, lp: 10, wear: 0.4 },
+  ],
+  homes: [
+    { id: 'flat', icon: '🏢', price: 300, lp: 6, rec: 3, wear: 1 },
+    { id: 'bungalow', icon: '🛖', price: 700, lp: 8, rec: 4, wear: 1 },
+    { id: 'house', icon: '🏠', price: 1500, lp: 10, rec: 5, wear: 1 },
+    { id: 'chalet', icon: '🏔', price: 3000, lp: 12, rec: 6, wear: 1 },
+    { id: 'townhouse', icon: '🏘', price: 5500, lp: 14, rec: 7, wear: 1 },
+    { id: 'cottage', icon: '🌳', price: 9000, lp: 16, rec: 8, wear: 0.9 },
+    { id: 'beach', icon: '🏖', price: 15000, lp: 18, rec: 9, wear: 0.9 },
+    { id: 'villa', icon: '🏝', price: 25000, lp: 20, rec: 10, wear: 0.8 },
+    { id: 'cafe', icon: '☕', price: 35000, lp: 18, rec: 6, wear: 1 },
+    { id: 'mansion', icon: '🏰', price: 60000, lp: 28, rec: 12, wear: 0.7 },
+    { id: 'stable', icon: '🐎', price: 20000, lp: 10, rec: 2, wear: 1, unlock: 'horses' },
+  ],
+  vehicles: [
+    { id: 'scooter', icon: '🛵', price: 80, lp: 3, wear: 2 },
+    { id: 'moto', icon: '🏍', price: 400, lp: 5, wear: 2 },
+    { id: 'car', icon: '🚗', price: 900, lp: 6, wear: 1.5 },
+    { id: 'sports', icon: '🏎', price: 6000, lp: 12, wear: 1.5 },
+    { id: 'supercar', icon: '🚘', price: 18000, lp: 16, wear: 1.5 },
+    { id: 'jetski', icon: '🌊', price: 3000, lp: 7, wear: 2 },
+    { id: 'boat', icon: '🚤', price: 12000, lp: 12, wear: 1.2 },
+    { id: 'yacht', icon: '🛥', price: 45000, lp: 22, wear: 1 },
+    { id: 'heli', icon: '🚁', price: 70000, lp: 25, wear: 1 },
+    { id: 'jet', icon: '🛩', price: 120000, lp: 30, wear: 0.8 },
+  ],
+};
+
+// patrocinadores fictícios: pay = por partida; need = requisitos
+var SPONSORS = [
+  { id: 'fizz', icon: '🥤', name: 'Fizz Lima', pay: 2, dur: 20, need: { star: 2, life: 0, fans: 35 } },
+  { id: 'cafe', icon: '☕', name: 'Café Serrano', pay: 4, dur: 25, need: { star: 4, life: 5, fans: 40 } },
+  { id: 'pneu', icon: '🛞', name: 'Pneus Pista', pay: 8, dur: 25, need: { star: 8, life: 10, fans: 45 } },
+  { id: 'otica', icon: '🕶', name: 'Óticas Lince', pay: 15, dur: 30, need: { star: 12, life: 18, fans: 50 } },
+  { id: 'veste', icon: '👕', name: 'Veste Bem', pay: 30, dur: 30, need: { star: 18, life: 25, fans: 55 } },
+  { id: 'polar', icon: '🍦', name: 'Sorvetes Polar', pay: 50, dur: 35, need: { star: 24, life: 30, fans: 55 } },
+  { id: 'nimbus', icon: '💻', name: 'Tech Nimbus', pay: 90, dur: 40, need: { star: 32, life: 40, fans: 60 } },
+  { id: 'trovao', icon: '🚙', name: 'Motores Trovão', pay: 150, dur: 40, need: { star: 42, life: 50, fans: 65 } },
+  { id: 'pontual', icon: '⌚', name: 'Relojoaria Pontual', pay: 240, dur: 45, need: { star: 55, life: 60, fans: 70 } },
+  { id: 'aurora', icon: '🏦', name: 'Banco Aurora', pay: 400, dur: 50, need: { star: 70, life: 75, fans: 75 } },
+];
+
+// staff: 3 níveis de agente e de preparador físico
+var STAFF = {
+  agent: [
+    { lvl: 1, price: 60, dur: 50, pct: 0.10, signing: 1 },
+    { lvl: 2, price: 500, dur: 100, pct: 0.20, signing: 2 },
+    { lvl: 3, price: 2500, dur: 150, pct: 0.30, signing: 3 },
+  ],
+  trainer: [
+    { lvl: 1, price: 50, dur: 50, trainCut: 0.10, rec: 5 },
+    { lvl: 2, price: 450, dur: 100, trainCut: 0.20, rec: 10 },
+    { lvl: 3, price: 2200, dur: 150, trainCut: 0.30, rec: 15 },
+  ],
+};
+
 // Textos pt-BR. Fora da ajuda "?" e dos pop-ups, o jogo usa só ícones, barras e números.
 var STR = {
   game: 'Rumo à Glória',
@@ -560,7 +733,13 @@ var STR = {
     contract: 'Contrato', table: 'Tabela', calendar: 'Calendário', transfers: 'Transferências', national: 'Seleção',
     achievements: 'Conquistas', retire: 'Aposentar', renegotiate: 'Renegociar', requestTransfer: 'Pedir transferência',
     matchesLeft: 'Partidas restantes', stop: 'Parar e aceitar', titles: 'Títulos', ncup: 'Copa nacional', ccup: 'Copa continental',
+    cans: 'Latas Raio', boots: 'Chuteiras', durability: 'Durabilidade', test: 'Testar', equip: 'Usar', repair: 'Reparar', buy: 'Comprar',
+    lifestyle: 'Estilo de vida', recovery: 'Recuperação de energia', items: 'Itens', homes: 'Imóveis', vehicles: 'Veículos',
+    sponsors: 'Patrocínios', staff: 'Staff', agent: 'Agente', trainer: 'Preparador físico', hire: 'Contratar',
+    partner: 'Namorada(o)', endPartner: 'Terminar', partnerLocked: 'Surge com estilo de vida e torcida altos', shopping: 'Compras com o time',
   },
+  cans: { classic: 'Raio Clássica', skill: 'Raio Foco', social: 'Raio Social', bolt: 'Raio Turbo' },
+  feat: { control: 'Controle: mira treme menos', swerve: 'Curva: deslize o dedo com a bola no ar', header: 'Cabeceio', sprint: 'Arrancada' },
   passWords: { simple: 'SIMPLES', good: 'BOM', great: 'ÓTIMO', stunning: 'ESPETACULAR' },
   headlines: {
     goalsWin: ['{n} decide e a torcida vai à loucura', '{n} brilha na vitória', 'Show de {n} no fim de semana'],
@@ -652,6 +831,21 @@ var STR = {
       ['#hl-boss', 'Cada erro irrita o técnico (−4%). Abaixo de 40% a negociação acaba.'],
       ['#hl-stop', 'Parar e aceitar o que já conquistou.'],
     ],
+    shop_cans: [
+      ['#can-classic', 'Raio Clássica: energia cheia. O preço sobe com o seu Star Rating: vale estocar antes de subir de nível.'],
+      ['#can-skill', 'Raio Foco: energia cheia e +1 numa habilidade (zera o declínio dela).'],
+      ['#can-social', 'Raio Social: energia cheia e +3 em todas as relações.'],
+      ['#can-bolt', 'Raio Turbo: energia cheia, +3 em 3 relações e +1 em 3 habilidades.'],
+    ],
+    shop_boots: [
+      ['.boot-card', 'Chuteira: bônus nas habilidades, recursos especiais e durabilidade (partidas). Ao zerar, ela some; dá para reparar.'],
+      ['.boot-feat', '🎯 controle (mira treme menos), ↪ curva no ar (deslize o dedo com a bola voando), 🙆 cabeceio, 💨 arrancada.'],
+    ],
+    life_items: [['#lf-style', 'Estilo de vida: soma dos seus bens. Atrai patrocinadores e namorada(o). Bens gastos valem menos; quebrados não valem.'], ['.goods', 'Toque para comprar. 🔧 repara o desgaste.']],
+    life_homes: [['.goods', 'Imóveis dão estilo de vida e ⚡ recuperação de energia depois de cada jogo.']],
+    life_vehicles: [['.goods', 'Veículos dão estilo de vida e se desgastam.']],
+    life_sponsors: [['.goods', 'Patrocinadores pagam por jogo, independente do desempenho. Requisitos: ⭐ nível, ✨ estilo de vida, 📣 torcida.'], ['.spons-rel', 'Relação com patrocinadores abaixo de 25% faz perder um contrato.']],
+    life_staff: [['.staff-row', 'Agente: +% no salário/bônus/patrocínio, luvas ao assinar com outro clube e ❗ quando o clube aceita renegociar. Preparador: treino gasta menos energia e a recuperação aumenta.']],
     profile: [
       ['#pf-skills', 'Suas habilidades (0 a 60).'],
       ['#pf-stats', 'Estatísticas da carreira.'],
@@ -712,7 +906,7 @@ var Util = {
 };
 
 // Estado único e serializável do jogo (GameState). Nada de estado escondido na interface.
-var SAVE_VERSION = 2;
+var SAVE_VERSION = 3;
 var SKILLS = ['pace', 'power', 'technique', 'vision', 'freekick'];
 
 var State = {
@@ -737,7 +931,8 @@ var State = {
         rel: { ...B.rel },
         contract: { wage: B.wage, goalBonus: B.goalBonus, assistBonus: B.assistBonus, matchesLeft: B.contractMatches, star: B.starRating },
         attention: {}, captain: false, captainStreak: 0, offers: [], transferRequest: null, trophies: [],
-        clubHistory: [], lifestyle: BALANCE.relationships.happiness.lifestyleStart,
+        clubHistory: [],
+        ...State.economyFields(opts.look),
         stats: { apps: 0, goals: 0, assists: 0, passes: 0, motm: 0, titles: 0, intl: 0 },
         season: { apps: 0, goals: 0, assists: 0, passes: 0, ratings: [] },
         scheme: 'bal', effort: 2, playedInARow: 0,
@@ -754,6 +949,14 @@ var State = {
   startClub(world, country) {
     const divs = world.countries[country].divisions, lowest = divs[divs.length - 1];
     return RNG.pick(lowest.teams.slice().sort((a, b) => world.clubs[a].strength - world.clubs[b].strength).slice(0, 8));
+  },
+  // campos da Fase 3 (também usados na migração do save)
+  economyFields(look) {
+    return {
+      cans: { classic: 0, skill: 0, social: 0, bolt: 0 },
+      boots: [{ id: 'b0', dur: BOOTS[0].dur }], bootEq: 'b0',
+      owned: {}, sponsors: [], staff: { agent: null, trainer: null }, partner: null,
+    };
   },
   club(g, id) { return g.world.clubs[id ?? g.player.clubId]; },
   division(g) { return League.division(g.world, g.player.clubId); },
@@ -781,6 +984,7 @@ var Save = {
   migrate(g) {
     if (!g || !g.saveVersion) return null;
     if (g.saveVersion < 2) Save.v1to2(g);
+    if (g.saveVersion < 3) { const e = State.economyFields(g.player.look); for (const k in e) if (g.player[k] === undefined) g.player[k] = e[k]; delete g.player.lifestyle; }
     g.saveVersion = SAVE_VERSION;
     return g;
   },
@@ -1064,7 +1268,7 @@ var League = {
 
 // Energia: custos, dreno na partida e recuperação.
 var Energy = {
-  trainCost(g) { return BALANCE.energy.trainCost; },
+  trainCost(g) { return Math.round(BALANCE.energy.trainCost * (1 - Staff.trainCut(g))); },
   canTrain(g) { return g.player.energy >= Energy.trainCost(g); },
   spend(g, amount) {
     const before = g.player.energy;
@@ -1080,7 +1284,8 @@ var Energy = {
   momentCost(g) {
     return BALANCE.energy.momentCost * Util.skillMap(Skills.effective(g, 'pace'), BALANCE.skills.map.paceDrain);
   },
-  recoveryAmount(g) { return BALANCE.energy.baseRecovery; },
+  // recuperação pós-jogo: base + imóveis + preparador
+  recoveryAmount(g) { return BALANCE.energy.baseRecovery + Life.recoveryBonus(g) + Staff.recBonus(g); },
   recover(g) {
     const before = g.player.energy;
     g.player.energy = Util.clamp(before + Energy.recoveryAmount(g), 0, 100);
@@ -1094,7 +1299,8 @@ var Energy = {
 
 // Habilidades: ganho por estrelas, declínio sem treino e parâmetros derivados.
 var Skills = {
-  effective(g, k) { return Util.clamp(g.player.skills[k] + (g.player.bootBonus?.[k] || 0), 0, BALANCE.skills.max); },
+  // valor efetivo = base + bônus da chuteira, limitado a 60
+  effective(g, k) { return Util.clamp(g.player.skills[k] + ((typeof Boots !== 'undefined' && Boots.bonus(g)[k]) || 0), 0, BALANCE.skills.max); },
   // estrelas pela tentativa em que acertou (0, 1, 2) ou falhou (null)
   starsFor(successAttempt) { return successAttempt == null ? 0 : 3 - successAttempt; },
   gainFor(level, stars) {
@@ -1135,7 +1341,8 @@ var Skills = {
       passRange: Util.skillMap(e('power'), M.passRange),
       ballSpeed: Util.skillMap(e('power'), M.ballSpeed),
       curveMax: Util.skillMap(e('technique'), M.curveMax),
-      shake: Util.skillMap(e('technique'), M.aimShake) * shakeLow,
+      shake: Util.skillMap(e('technique'), M.aimShake) * shakeLow * (typeof Boots !== 'undefined' && Boots.has(g, 'control') ? BALANCE.boots.controlShake : 1),
+      swerve: typeof Boots !== 'undefined' && Boots.has(g, 'swerve'),
       mates: Math.min(V.max, V.base + Math.floor(e('vision') / V.per)),
       seeOffside: e('vision') >= BALANCE.skills.visionOffside,
       fk: e('freekick'),
@@ -1196,10 +1403,13 @@ var Progression = {
     return levels;
   },
 
+  // salário + bônus + patrocínio + agente (% sobre tudo)
   payment(g, perf) {
     const c = g.player.contract;
-    const pay = { wage: c.wage, goals: perf.goals * c.goalBonus, assists: perf.assists * c.assistBonus };
-    pay.total = pay.wage + pay.goals + pay.assists;
+    const pay = { wage: c.wage, goals: perf.goals * c.goalBonus, assists: perf.assists * c.assistBonus, sponsors: typeof Sponsors !== 'undefined' ? Sponsors.pay(g) : 0 };
+    const sub = pay.wage + pay.goals + pay.assists + pay.sponsors;
+    pay.agent = typeof Staff !== 'undefined' ? Math.round(sub * Staff.agentPct(g)) : 0;
+    pay.total = sub + pay.agent;
     return pay;
   },
 
@@ -1217,8 +1427,8 @@ var Rel = {
   // felicidade = média ponderada das relações + estilo de vida
   happiness(g) {
     const H = BALANCE.relationships.happiness, r = g.player.rel;
-    const rel = Rel.KEYS.reduce((s, k) => s + r[k] * H[k], 0);
-    const life = g.player.lifestyle ?? H.lifestyleStart;
+    const rel = Rel.KEYS.reduce((s, k) => s + (k === 'love' && !g.player.partner ? 50 : r[k]) * H[k], 0);
+    const life = typeof Life !== 'undefined' ? Life.lifestyle(g) : H.lifestyleStart;
     return Math.round(rel * (1 - H.lifestyleWeight) + life * H.lifestyleWeight);
   },
   set(g, k, v) { const b = g.player.rel[k]; g.player.rel[k] = Util.clamp(v, 0, 100); return g.player.rel[k] - b; },
@@ -1229,7 +1439,7 @@ var Rel = {
     const R = BALANCE.relationships, out = {};
     if (!R.decayEnabled) return out;
     const att = g.player.attention || {};
-    Rel.KEYS.forEach(k => { if (!att[k]) out[k] = Rel.add(g, k, -R.decayPerMatch); });
+    Rel.KEYS.forEach(k => { if (!att[k] && (k !== 'love' || g.player.partner)) out[k] = Rel.add(g, k, -R.decayPerMatch); });
     g.player.attention = {};
     return out;
   },
@@ -1342,6 +1552,10 @@ var Transfers = {
     if (o.renew) { Contract.sign(g, o.contract); p.offers = p.offers.filter(x => x !== o); return true; }
     p.clubId = o.clubId;
     Contract.sign(g, o.contract);
+    // luvas: com agente, recebe um múltiplo do salário ao assinar
+    o.signingFee = o.contract.wage * Staff.signingMult(g);
+    p.money += o.signingFee;
+    g.lastSigning = o.signingFee;
     const N = BALANCE.relationships.newClub;
     p.rel.boss = N.boss; p.rel.team = N.team; p.rel.fans = N.fans;
     p.captain = false; p.captainStreak = 0;
@@ -1419,9 +1633,183 @@ var Career = {
   // selo "!" no botão Carreira
   pending(g) {
     const p = g.player;
-    return (p.offers || []).length > 0 || Contract.canRenegotiate(g).ok;
+    // o "!" de renegociação só aparece com agente
+    return (p.offers || []).length > 0 || (!!p.staff.agent && Contract.canRenegotiate(g).ok);
   },
 };
+
+// Economia e vida: latas de energia, chuteiras, estilo de vida, patrocínios, staff e parceira(o).
+var Economy = {
+  // ----- latas "Raio" -----
+  canPrice(g, type) {
+    const N = BALANCE.nrg, star = Math.min(g.player.star, N.capAtStar);
+    return Math.max(1, Math.round(N.classicBase * (1 + N.priceGrowthPerStar * (star - 1)) * CANS[type].mult));
+  },
+  buyCan(g, type, n = 1) {
+    const p = g.player, cost = Economy.canPrice(g, type) * n;
+    if (p.money < cost || p.cans[type] + n > BALANCE.nrg.maxStock) return false;
+    p.money -= cost; p.cans[type] += n;
+    return true;
+  },
+  // bebe uma lata: energia cheia + efeito extra. skill = habilidade escolhida (lata Foco)
+  drink(g, type, skill) {
+    const p = g.player, N = BALANCE.nrg;
+    if (!p.cans[type]) return null;
+    p.cans[type]--;
+    const out = { energy: 100 - p.energy, rel: {}, skills: {} };
+    p.energy = 100;
+    const addSkill = (k) => { if (p.skills[k] < BALANCE.skills.max) { p.skills[k]++; out.skills[k] = 1; } p.sinceTrain[k] = 0; };
+    if (type === 'skill') addSkill(skill || Util.lowestKey(p.skills, SKILLS));
+    if (type === 'social') Rel.KEYS.forEach(k => { if (k !== 'love' || p.partner) { out.rel[k] = Rel.add(g, k, N.socialRel); Rel.attend(g, k); } });
+    if (type === 'bolt') {
+      Rel.KEYS.filter(k => k !== 'love' || p.partner).sort((a, b) => p.rel[a] - p.rel[b]).slice(0, 3).forEach(k => { out.rel[k] = Rel.add(g, k, N.boltRel); Rel.attend(g, k); });
+      SKILLS.slice().sort((a, b) => p.skills[a] - p.skills[b]).slice(0, N.boltSkills).forEach(addSkill);
+    }
+    return out;
+  },
+};
+
+var Boots = {
+  def(id) { return BOOTS.find(b => b.id === id); },
+  equipped(g) { const p = g.player; const id = p.trialBoot || p.bootEq; if (!id) return null; const own = p.boots.find(b => b.id === id); return own || p.trialBoot ? { ...Boots.def(id), dur: own ? own.dur : 99 } : null; },
+  bonus(g) { const e = Boots.equipped(g); return e && e.dur > 0 ? e.bonus : {}; },
+  has(g, feature) { const e = Boots.equipped(g); return !!(e && e.dur > 0 && e.f.includes(feature)); },
+  color(g) { const e = Boots.equipped(g); return e && e.color ? e.color : g.player.look.boot; },
+  owns(g, id) { return g.player.boots.some(b => b.id === id); },
+  buy(g, id) {
+    const p = g.player, d = Boots.def(id);
+    if (!d || p.money < d.price || Boots.owns(g, id)) return false;
+    p.money -= d.price; p.boots.push({ id, dur: d.dur }); p.bootEq = id;
+    return true;
+  },
+  equip(g, id) { if (Boots.owns(g, id)) { g.player.bootEq = id; return true; } return false; },
+  // desgaste por partida; ao zerar a chuteira some
+  wear(g) {
+    const p = g.player, own = p.boots.find(b => b.id === p.bootEq);
+    if (!own) return null;
+    own.dur--;
+    if (own.dur <= 0) { p.boots = p.boots.filter(b => b !== own); p.bootEq = p.boots[0] ? p.boots[0].id : null; return own.id; }
+    return null;
+  },
+  repairCost(g, id) {
+    const own = g.player.boots.find(b => b.id === id), d = Boots.def(id);
+    if (!own) return 0;
+    const base = d.price || 10;
+    return Math.max(1, Math.round(base * BALANCE.boots.repairPct * (1 - own.dur / d.dur)));
+  },
+  repair(g, id) {
+    const own = g.player.boots.find(b => b.id === id), c = Boots.repairCost(g, id);
+    if (!own || own.dur >= Boots.def(id).dur || g.player.money < c) return false;
+    g.player.money -= c; own.dur = Boots.def(id).dur;
+    return true;
+  },
+};
+
+var Life = {
+  all() { return ['items', 'homes', 'vehicles'].flatMap(cat => LIFE[cat].map(x => ({ ...x, cat }))); },
+  def(id) { return Life.all().find(x => x.id === id); },
+  owns(g, id) { return !!g.player.owned[id]; },
+  // estilo de vida = soma dos pontos dos bens (itens gastos valem menos; quebrados não valem)
+  lifestyle(g) {
+    let s = 0;
+    for (const [id, o] of Object.entries(g.player.owned)) {
+      const d = Life.def(id); if (!d) continue;
+      if (o.cond > BALANCE.life.brokenAt) s += d.lp * (0.5 + 0.5 * o.cond / 100);
+    }
+    return Math.round(Math.min(BALANCE.life.maxLifestyle, s));
+  },
+  buy(g, id) {
+    const p = g.player, d = Life.def(id);
+    if (!d || p.money < d.price || p.owned[id]) return false;
+    p.money -= d.price; p.owned[id] = { cond: 100 };
+    return true;
+  },
+  wear(g) {
+    const broke = [];
+    for (const [id, o] of Object.entries(g.player.owned)) {
+      const d = Life.def(id); if (!d || !d.wear) continue;
+      const was = o.cond;
+      o.cond = Math.max(0, o.cond - d.wear);
+      if (was > 0 && o.cond === 0) broke.push(id);
+    }
+    return broke;
+  },
+  repairCost(g, id) { const o = g.player.owned[id], d = Life.def(id); return o ? Math.max(1, Math.round(d.price * BALANCE.life.repairPct * (1 - o.cond / 100))) : 0; },
+  repair(g, id) {
+    const o = g.player.owned[id], c = Life.repairCost(g, id);
+    if (!o || o.cond >= 100 || g.player.money < c) return false;
+    g.player.money -= c; o.cond = 100;
+    return true;
+  },
+  // imóveis aumentam a recuperação de energia depois do jogo (o melhor conta inteiro, os outros um pouco)
+  recoveryBonus(g) {
+    const L = BALANCE.life;
+    const recs = Object.entries(g.player.owned).map(([id, o]) => ({ d: Life.def(id), o })).filter(x => x.d && x.d.rec && x.o.cond > 0).map(x => x.d.rec).sort((a, b) => b - a);
+    if (!recs.length) return 0;
+    return Math.min(L.recCap, recs[0] + (recs.length - 1) * L.homeExtraRec);
+  },
+  unlocked(g, what) { return Object.keys(g.player.owned).some(id => { const d = Life.def(id); return d && d.unlock === what; }); },
+};
+
+var Sponsors = {
+  def(id) { return SPONSORS.find(s => s.id === id); },
+  meets(g, s) { const p = g.player; return p.star >= s.need.star && Life.lifestyle(g) >= s.need.life && p.rel.fans >= s.need.fans; },
+  eligible(g) { const act = new Set(g.player.sponsors.map(s => s.id)); return SPONSORS.filter(s => !act.has(s.id) && Sponsors.meets(g, s)); },
+  // depois de cada partida pode chegar uma proposta (mais provável com estilo de vida alto)
+  maybeOffer(g) {
+    const S = BALANCE.sponsors;
+    if (g.player.sponsors.length >= S.maxActive) return null;
+    const el = Sponsors.eligible(g);
+    if (!el.length) return null;
+    const chance = S.offerChance * (0.6 + Life.lifestyle(g) / 100 * S.lifeWeight);
+    if (!RNG.chance(chance)) return null;
+    return el.sort((a, b) => b.pay - a.pay)[0];
+  },
+  accept(g, id) { const s = Sponsors.def(id); g.player.sponsors.push({ id, left: s.dur }); },
+  pay(g) { return g.player.sponsors.reduce((t, s) => t + Sponsors.def(s.id).pay, 0); },
+  // fim de contratos; relação com patrocinadores abaixo de 25% faz perder um
+  tick(g) {
+    const p = g.player, out = { ended: [], lost: null };
+    p.sponsors.forEach(s => s.left--);
+    out.ended = p.sponsors.filter(s => s.left <= 0).map(s => s.id);
+    p.sponsors = p.sponsors.filter(s => s.left > 0);
+    if (p.sponsors.length && p.rel.spons < BALANCE.relationships.sponsLoseBelow) {
+      const lost = RNG.pick(p.sponsors); p.sponsors = p.sponsors.filter(s => s !== lost); out.lost = lost.id;
+    }
+    return out;
+  },
+};
+
+var Staff = {
+  get(g, type) { const s = g.player.staff[type]; return s ? { ...STAFF[type][s.lvl - 1], left: s.left } : null; },
+  hire(g, type, lvl) {
+    const d = STAFF[type][lvl - 1], p = g.player;
+    if (!d || p.money < d.price) return false;
+    p.money -= d.price; p.staff[type] = { lvl, left: d.dur };
+    return true;
+  },
+  tick(g) {
+    const out = [];
+    for (const t of ['agent', 'trainer']) {
+      const s = g.player.staff[t];
+      if (s && --s.left <= 0) { g.player.staff[t] = null; out.push(t); }
+    }
+    return out;
+  },
+  agentPct(g) { const a = Staff.get(g, 'agent'); return a ? a.pct : 0; },
+  signingMult(g) { const a = Staff.get(g, 'agent'); return a ? a.signing : 0; },
+  trainCut(g) { const t = Staff.get(g, 'trainer'); return t ? t.trainCut : 0; },
+  recBonus(g) { const t = Staff.get(g, 'trainer'); return t ? t.rec : 0; },
+};
+
+var Partner = {
+  eligible(g) { const P = BALANCE.partner, p = g.player; return !p.partner && Life.lifestyle(g) >= P.lifestyle && p.rel.fans >= P.fans; },
+  maybeEvent(g) { return Partner.eligible(g) && RNG.chance(BALANCE.partner.chance); },
+  accept(g) { const p = g.player; p.partner = { since: g.world.season, gender: p.gender === 'm' ? 'f' : 'm' }; p.rel.love = BALANCE.partner.startLove; },
+  end(g) { const p = g.player; p.partner = null; p.rel.love = 50; },
+};
+
+Util.lowestKey = (obj, keys) => keys.slice().sort((a, b) => obj[a] - obj[b])[0];
 
 // Simulador da partida (sem interface). Gera eventos minuto a minuto e pausa nos lances do jogador.
 var Match = {
@@ -1590,6 +1978,10 @@ var Match = {
     if (motm) p.stats.motm++;
     p.contract.matchesLeft = Math.max(0, p.contract.matchesLeft - 1);
     const skillDecay = Skills.tickDecay(g);
+    const bootBroke = Boots.wear(g);
+    const lifeBroke = Life.wear(g);
+    const spons = Sponsors.tick(g);
+    const staffEnded = Staff.tick(g);
     const captain = Rel.updateCaptain(g);
     const adv = Career.advance(g);
     const requested = Transfers.tick(g);
@@ -1597,7 +1989,7 @@ var Match = {
     const summary = {
       score: m.score.slice(), mySide: m.mySide, fixture: m.fixture, result, rating, motm,
       perf: m.perf, passes, deltas: relOut, relDecay: decayed, xp, levels, starBefore, starAfter: p.star, pay, decayed: skillDecay,
-      season: adv.season, window: adv.window + requested, skipped: adv.skipped, captain,
+      season: adv.season, window: adv.window + requested, skipped: adv.skipped, captain, bootBroke, lifeBroke, spons, staffEnded,
       competition: m.competition, ko: m.ko, pens: !!fx.pens, advanced,
       reserve: m.reserve, subbedOff: m.subbedOff,
     };
@@ -1951,7 +2343,7 @@ var Drills = {
   // abre o minigame em tela cheia. onDone(stars, successAttempt)
   run(host, kind, g, opts, onDone) {
     const B = BALANCE.minigame, L = Skills.effective(g, kind), pr = Skills.params(g);
-    const look = g.player.look;
+    const look = { ...g.player.look, boot: Boots.color(g) };
     host.innerHTML = `
       <canvas id="mg-canvas" width="${MG.W}" height="${MG.H}"></canvas>
       <div class="mg-hud">
@@ -2010,15 +2402,18 @@ var Drills = {
       const p = MG.pointer(cv, e);
       cv.setPointerCapture(e.pointerId);
       if (S.pace) { pace.down = true; pace.target = MG.toWorld(S.cam, p.sx, p.sy); return; }
+      if (!S.pace && S.kicked && S.ball.moving && pr.swerve) { S.sw = p.sx; return; }   // chuteira com curva: desliza o dedo com a bola no ar
       kc.down(p, MG.toScreen(S.cam, S.ball.x, S.ball.y));
     });
     cv.addEventListener('pointermove', (e) => {
       if (!S) return;
       const p = MG.pointer(cv, e);
       if (S.pace) { if (pace.down) pace.target = MG.toWorld(S.cam, p.sx, p.sy); return; }
+      if (S.sw != null) { const B = BALANCE.boots; S.ball.spin = Util.clamp(S.ball.spin + (p.sx - S.sw) * B.swervePerPx, -B.swerveMax, B.swerveMax); S.sw = p.sx; return; }
+
       kc && kc.move(p);
     });
-    const up = () => { pace.down = false; kc && kc.up(); };
+    const up = () => { pace.down = false; if (S) S.sw = null; kc && kc.up(); };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
     host.querySelector('.mg-exit').onclick = () => { if (finished) return; finished = true; loop && loop.stop(); onDone(null, null); };
 
@@ -2154,7 +2549,7 @@ var Drills = {
 // Você controla só o seu jogador; companheiros e adversários são robôs.
 var Moments = {
   run(host, type, g, ctxInfo, onDone) {
-    const pr = Skills.params(g), look = g.player.look;
+    const pr = Skills.params(g), look = { ...g.player.look, boot: Boots.color(g) };
     if (ctxInfo.boos) pr.shake *= BALANCE.relationships.boosShake;   // vaias da torcida em casa
     const q = Util.clamp(ctxInfo.oppStrength / 100, 0.15, 0.95);   // dificuldade vem da força do adversário
     const myColors = ctxInfo.myColors, oppColors = ctxInfo.oppColors;
@@ -2208,14 +2603,17 @@ var Moments = {
       if (done) return;
       const p = MG.pointer(cv, e); cv.setPointerCapture(e.pointerId);
       if (S.pace) { input.down = true; input.target = MG.toWorld(S.cam, p.sx, p.sy); return; }
+      if (!S.pace && S.kicked && S.ball.moving && pr.swerve) { S.sw = p.sx; return; }   // chuteira com curva: desliza o dedo com a bola no ar
       kc.down(p, MG.toScreen(S.cam, S.ball.x, S.ball.y));
     });
     cv.addEventListener('pointermove', (e) => {
       const p = MG.pointer(cv, e);
       if (S.pace) { if (input.down) input.target = MG.toWorld(S.cam, p.sx, p.sy); return; }
+      if (S.sw != null) { const B = BALANCE.boots; S.ball.spin = Util.clamp(S.ball.spin + (p.sx - S.sw) * B.swervePerPx, -B.swerveMax, B.swerveMax); S.sw = p.sx; return; }
+
       kc.move(p);
     });
-    const up = () => { input.down = false; kc && kc.up(); };
+    const up = () => { input.down = false; if (S) S.sw = null; kc && kc.up(); };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 
     // ---------- física ----------
@@ -2716,12 +3114,13 @@ var Screens = {
     const compLabel = comp === 'league' ? `${TIER_ICON[club.tier]} ${Util.esc(div.name)}` : comp === 'ncup' ? '🏺' : '🌐';
     const home = fx && fx.h === p.clubId, opp = fx && G.world.clubs[home ? fx.a : fx.h];
     const reserve = Energy.isReserve(G);
-    const nav = [['train', '🏃', true], ['social', '🤝', true], ['shop', '🛒', false], ['life', '🏠', false], ['career', '📋', true], ['extras', '🎰', false]];
+    const nav = [['train', '🏃', true], ['social', '🤝', true], ['shop', '🛒', true], ['life', '🏠', true], ['career', '📋', true], ['extras', '🎰', false]];
+    const cans = Object.values(p.cans).reduce((a, b) => a + b, 0);
     const bang = { career: Career.pending(G) };
     UI.show(`
       ${Screens.topBar()}
       <div class="hub-body">
-        <div id="hub-rels" class="rels">${Object.entries(REL).map(([k, r]) => `<button class="rel-btn" onclick="Screens.social('${k}')">${UI.vbar(p.rel[k], r.color, 'rel-' + k, r.icon, STR.icons[k])}</button>`).join('')}</div>
+        <div id="hub-rels" class="rels">${Object.entries(REL).map(([k, r]) => { const locked = k === 'love' && !p.partner; return `<button class="rel-btn ${locked ? 'locked-rel' : ''}" onclick="Screens.social('${k}')">${UI.vbar(locked ? 0 : p.rel[k], r.color, 'rel-' + k, locked ? '🔒' : r.icon, STR.icons[k])}</button>`; }).join('')}</div>
         <div class="hub-center">
           <div class="match-card">
             <div class="mc-teams">
@@ -2732,6 +3131,7 @@ var Screens = {
             <div class="mc-info"><span data-tip="${STR.icons[comp]}">${COMP_ICON[comp]} ${compLabel}</span><span data-tip="${home ? STR.icons.home : STR.icons.away}">${home ? '🏠' : '✈'}</span>
               <span data-tip="${STR.icons.calendar}">📅 ${G.world.dateIdx + 1}/${G.world.schedule.length}</span>${Rel.boos(G, home) ? `<span data-tip="${STR.icons.boos}">👎</span>` : ''}</div>
             <button id="hub-play" class="btn-main play" onclick="Screens.prematch()">▶</button>
+            <button id="hub-can" class="can-btn" data-tip="${STR.icons.cans}" onclick="Screens.drinkMenu()">${Screens.canSvg('classic', 30)}<b>${cans}</b></button>
           </div>
           ${reserve ? `<div class="reserve-band">RESERVA</div>` : ''}
         </div>
@@ -2746,9 +3146,11 @@ var Screens = {
     UI.show(`
       ${Screens.topBar()}
       <div class="profile">
-        <div class="pf-left">${UI.avatar(p.look, 170, p.gender)}<div class="pf-boot" style="background:${p.look.boot}">👟</div>
+        <div class="pf-left">${UI.avatar(p.look, 170, p.gender)}<div class="pf-boot" style="background:${Boots.color(G)}">👟</div>
           <div class="pf-tags"><span>${C.flag}</span><span>🎂 ${p.age}</span>${UI.crest(club, 40)}<span>${p.pos === 'ATA' ? '⚽' : '🔁'}</span>${p.captain ? '<span class="captain">©</span>' : ''}</div>
           <div class="pf-happy" data-tip="${STR.icons.happiness}">😊 ${UI.bar(Rel.happiness(G), 100, '#f48fb1')}</div>
+          <div class="pf-happy" data-tip="${STR.icons.lifestyle}">✨ ${UI.bar(Life.lifestyle(G), 100, '#ce93d8')}</div>
+          ${p.partner ? `<div class="pf-partner" data-tip="${STR.icons.partner}">💑 <button class="btn-sm" data-tip="${STR.icons.endPartner}" onclick="UI.confirm('💔',()=>{Partner.end(G);Save.write(G);Screens.profile()})">💔</button></div>` : ''}
           <div class="trophies" data-tip="${STR.icons.titles}">${(p.trophies || []).map(t => `<span>${t.kind === 'league' ? '🏆' : t.kind === 'ncup' ? '🏺' : '🌐'}</span>`).join('') || '<span class="dim">🏆</span>'}</div></div>
         <div id="pf-skills" class="pf-skills">${SKILLS.map(k => `<div class="sk-row" data-tip="${STR.icons[k]}"><span class="sk-icon">${Drills.icons[k]}</span>${UI.bar(p.skills[k], 60, SK_COLOR[k])}<b>${p.skills[k]}</b></div>`).join('')}</div>
         <div id="pf-stats" class="pf-stats">
@@ -2843,6 +3245,7 @@ var Screens = {
           <div id="mt-scheme" class="seg small">${[['att', '⚔'], ['bal', '⚖'], ['def', '🛡']].map(([v, i]) => `<button data-v="${v}" class="${m.scheme === v ? 'on' : ''}" onclick="Screens.mScheme('${v}')">${i}</button>`).join('')}</div>
           <div id="mt-effort" class="hearts small">${[1, 2, 3].map(n => `<button data-n="${n}" onclick="Screens.mEffort(${n})">${n <= m.effort ? '❤' : '♡'}</button>`).join('')}</div>
           <div class="mt-status" id="mt-status">${m.onPitch ? '🏃' : '🪑'}</div>
+          <button id="mt-can" class="can-btn small" data-tip="${STR.icons.cans}" onclick="Screens.mDrink()">${Screens.canSvg('classic', 26)}<b id="mt-cans">${Object.values(p.cans).reduce((a, b) => a + b, 0)}</b></button>
         </div>
         <div id="mt-moment" class="mt-moment" hidden></div>
       </div>`, 'match');
@@ -2866,6 +3269,7 @@ var Screens = {
   mEffort(n) { Screens.M.m.effort = n; Screens.M.m.perf.effort = n; G.player.effort = n; document.querySelectorAll('#mt-effort button').forEach(b => b.textContent = +b.dataset.n <= n ? '❤' : '♡'); },
   mTick() {
     const MS = Screens.M, m = MS.m;
+    if (MS.paused && !document.getElementById('popup')) MS.paused = false;   // pop-up fechado no ✖
     if (MS.paused || MS.inMoment || MG.paused) return;
     const r = Match.step(G, m);
     r.events.forEach(Screens.mEvent);
@@ -2937,7 +3341,8 @@ var Screens = {
     UI.popup(`<div class="pop-icon">⏱</div><div class="half-score">${m.score[0]} × ${m.score[1]}</div>
       <div class="half-energy">⚡${UI.bar(G.player.energy, 100, '#ffee58')}<b>${Math.round(G.player.energy)}%</b></div>
       <div class="seg">${[['att', '⚔'], ['bal', '⚖'], ['def', '🛡']].map(([v, i]) => `<button class="${m.scheme === v ? 'on' : ''}" onclick="Screens.mScheme('${v}');this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${i}</button>`).join('')}</div>
-      <button class="btn-main" onclick="UI.closePopup();Screens.M.paused=false">▶</button>`, { locked: true });
+      <div class="row-center"><button class="can-btn" onclick="Screens.mDrink(true)">${Screens.canSvg('classic', 40)}<b>${Object.values(G.player.cans).reduce((a, b) => a + b, 0)}</b></button>
+      <button class="btn-main" onclick="UI.closePopup();Screens.M.paused=false">▶</button></div>`, { locked: true });
   },
   mMoment(moment) {
     const MS = Screens.M, m = MS.m;
@@ -2984,20 +3389,22 @@ var Screens = {
             ${s.motm ? `<div class="motm" data-tip="${STR.icons.motm}">🏅</div>` : ''}
             <div class="ps-icons">${[['⚽', s.perf.goals, 'goals'], ['🅰', s.perf.assists, 'assists'], ['🔁', s.passes, 'passes'], ['🎯', s.perf.chances, 'chances']].map(([i, v, k]) => `<span data-tip="${STR.icons[k]}">${i}<b>${v}</b></span>`).join('')}</div>
           </div>
-          <div id="ps-rels" class="ps-box rels-h">${Object.entries(REL).map(([k, r]) => `<div class="ps-rel" data-tip="${STR.icons[k]}"><span>${r.icon}</span>${UI.bar(relBefore[k], 100, r.color, 'psr-' + k)}<b>${Math.round(p.rel[k])}</b></div>`).join('')}
+          <div id="ps-rels" class="ps-box rels-h">${Object.entries(REL).filter(([k]) => ['boss', 'team', 'fans'].includes(k)).map(([k, r]) => `<div class="ps-rel" data-tip="${STR.icons[k]}"><span>${r.icon}</span>${UI.bar(relBefore[k], 100, r.color, 'psr-' + k)}<b>${Math.round(p.rel[k])}</b></div>`).join('')}
             <div class="ps-rel" data-tip="${STR.icons.star}"><span class="gold">⭐${starBefore}</span>${UI.bar(xpBefore, Progression.xpToNext(starBefore), '#ffd54f', 'psr-xp')}<b class="gold">+${s.xp}</b></div>
           </div>
           <div id="ps-pay" class="ps-box pay">
             <div data-tip="${STR.icons.wage}">💵 <b>${s.pay.wage}</b></div>
             <div data-tip="${STR.icons.goalBonus}">⚽×${p.contract.goalBonus} <b>${s.pay.goals}</b></div>
             <div data-tip="${STR.icons.assistBonus}">🅰×${p.contract.assistBonus} <b>${s.pay.assists}</b></div>
+            ${s.pay.sponsors ? `<div data-tip="${STR.icons.sponsors}">💼 <b>${s.pay.sponsors}</b></div>` : ''}
+            ${s.pay.agent ? `<div data-tip="${STR.icons.agent}">🕴 <b>${s.pay.agent}</b></div>` : ''}
             <div class="pay-total" data-tip="${STR.icons.total}">🪙 <b id="ps-total">0</b></div>
           </div>
         </div>
         <button class="btn-main ps-ok" onclick="Screens.backFromMatch()">✔</button>
       </div>`, 'post');
     // animações de causa -> efeito
-    setTimeout(() => Object.keys(REL).forEach(k => UI.animateBar('#psr-' + k, relBefore[k], p.rel[k], 100)), 300);
+    setTimeout(() => ['boss', 'team', 'fans'].forEach(k => UI.animateBar('#psr-' + k, relBefore[k], p.rel[k], 100)), 300);
     setTimeout(() => {
       if (s.levels) UI.setBar(document.getElementById('psr-xp'), Progression.xpToNext(starBefore), Progression.xpToNext(starBefore));
       else UI.setBar(document.getElementById('psr-xp'), p.xp, Progression.xpToNext(p.star));
@@ -3026,6 +3433,11 @@ var Screens = {
     Save.write(G);
     Screens.hub(() => {
       UI.animateBar('#energy-bar', e0, G.player.energy, 100);
+      Screens.postEvents(() => { Screens.hub(); Screens.seasonPopup(s); });
+    });
+  },
+  seasonPopup(s) {
+    {
       if (s && s.season) {
         const S = s.season;
         UI.popup(`<div class="pop-icon">🏁</div>
@@ -3034,7 +3446,20 @@ var Screens = {
           <div class="row-center">🎂 ${S.age} ${S.offers ? `· ✈ ${S.offers}` : ''}</div>
           <div class="row-center"><button class="btn-main" onclick="UI.closePopup()">✔</button>${S.offers ? `<button class="btn-main" onclick="UI.closePopup();Screens.career('transfers')">✈</button>` : ''}</div>`, { locked: true });
       }
+    }
+  },
+  // lata durante a partida (pausa a simulação)
+  mDrink(fromHalf) {
+    const MS = Screens.M; MS.paused = true;
+    Screens.drinkMenu((e0) => {
+      UI.closePopup();
+      Screens.mUpdate();
+      const c = document.getElementById('mt-cans'); if (c) c.textContent = Object.values(G.player.cans).reduce((a, b) => a + b, 0);
+      UI.animateBar('#mt-ebar', e0, G.player.energy, 100);
+      if (fromHalf) Screens.mHalf(); else MS.paused = false;
     });
+    const p = document.getElementById('popup');
+    if (p) p.addEventListener('click', (e) => { if (e.target === p && !fromHalf) MS.paused = false; });
   },
 
 };
@@ -3050,14 +3475,26 @@ Object.assign(Screens, {
     UI.show(`
       ${Screens.topBar()}
       <div class="social">
-        ${Rel.KEYS.map(k => `<button class="person ${focus === k ? 'focus' : ''} ${can ? '' : 'off'}" id="so-${k}" data-tip="${STR.icons[k]}" onclick="Screens.memory('${k}')">
-          <span class="person-face" style="border-color:${REL[k].color}">${REL[k].face}</span>
-          ${UI.vbar(p.rel[k], REL[k].color, 'sob-' + k, REL[k].icon, STR.icons[k])}
+        ${Rel.KEYS.map(k => {
+          const locked = k === 'love' && !p.partner;   // namorada(o) surge como acontecimento
+          return `<div class="person ${focus === k ? 'focus' : ''} ${can && !locked ? '' : 'off'}" id="so-${k}" data-tip="${STR.icons[k]}" onclick="${locked ? `UI.toast('💑🔒','${STR.icons.partnerLocked}')` : `Screens.memory('${k}')`}">
+          <span class="person-face" style="border-color:${REL[k].color}">${locked ? '🔒' : REL[k].face}</span>
+          ${UI.vbar(locked ? 0 : p.rel[k], REL[k].color, 'sob-' + k, REL[k].icon, STR.icons[k])}
           <span class="tc-cost ${can ? '' : 'low'}">⚡${cost}</span>
-        </button>`).join('')}
+          ${k === 'team' ? `<button class="trip-btn" id="so-trip" data-tip="${STR.icons.shopping}" onclick="event.stopPropagation();Screens.shopTrip()">🛍</button>` : ''}
+        </div>`;
+        }).join('')}
       </div>
       <div class="social-foot"><span class="happy" data-tip="${STR.icons.happiness}">😊 ${UI.bar(Rel.happiness(G), 100, '#f48fb1')}<b>${Rel.happiness(G)}%</b></span></div>
       <button class="icon-btn back" onclick="Screens.hub()">◄</button>`, 'social');
+  },
+
+  // variante "compras com o time": abre a loja; comprar ou reparar algo conta como sucesso com o time
+  shopTrip() {
+    const p = G.player, S = BALANCE.social;
+    if (p.energy < S.cost) { UI.toast('⚡', STR.icons.energy); return; }
+    Energy.spend(G, S.cost); p.shopTrip = true; Save.write(G);
+    Screens.shop('boots');
   },
 
   // minigame da memória: 4×4, ícones aparecem ~2 s, viram, são embaralhados; ache 2 pares em 2 tentativas
@@ -3327,6 +3764,198 @@ Object.assign(Screens, {
       <button class="btn-main" onclick="UI.closePopup();Screens.career('contract')">✔</button>`, { locked: true });
     Sound.play('coin');
   },
+});
+
+// Telas da Fase 3: Loja (latas e chuteiras), Vida (bens, patrocínios, staff), latas, patrocínio e parceira(o).
+var FEAT_ICON = { control: '🎯', swerve: '↪', header: '🙆', sprint: '💨' };
+var TIER_STARS = (t) => '★'.repeat(t + 1);
+
+Object.assign(Screens, {
+  canSvg(type, size = 64) {
+    const c = CANS[type].color;
+    return `<svg width="${size}" height="${size * 1.3}" viewBox="0 0 50 65"><rect x="8" y="6" width="34" height="54" rx="8" fill="${c}" stroke="#0006" stroke-width="2"/>
+      <rect x="12" y="2" width="26" height="8" rx="3" fill="#cfd8dc"/><path d="M27 16 L18 36 H26 L22 52 L34 28 H26 L30 16 Z" fill="#fff" opacity=".9"/></svg>`;
+  },
+  canEffect(type) {
+    return { classic: '⚡100', skill: '⚡100 🧠+1', social: '⚡100 ❤+3', bolt: '⚡100 ❤+3×3 🧠+1×3' }[type];
+  },
+  // compra durante o "passeio de compras com o time" conta como sucesso social
+  shopTripCredit() {
+    const p = G.player;
+    if (!p.shopTrip) return;
+    p.shopTrip = false;
+    const d = Rel.add(G, 'team', BALANCE.socialShopping.gain); Rel.attend(G, 'team');
+    setTimeout(() => UI.toast('🎽', '+' + Math.round(d)), 400);
+  },
+  buyFx(ok, sel, cost) {
+    if (!ok) { UI.toast('🪙', '✖'); Sound.play('bad'); return; }
+    Sound.play('coin'); Screens.shopTripCredit(); Save.write(G);
+    UI.float('#hub-money', '−' + cost, false);
+    if (sel) UI.float(sel, '✔', true);
+  },
+
+  // ================= LOJA =================
+  shopTab: 'cans',
+  shop(tab) {
+    if (tab) Screens.shopTab = tab;
+    const t = Screens.shopTab;
+    UI.show(`
+      ${Screens.topBar()}
+      <div class="ctabs short">
+        <button id="sh-cans" class="ctab ${t === 'cans' ? 'on' : ''}" data-tip="${STR.icons.cans}" onclick="Screens.shop('cans')">🥫</button>
+        <button id="sh-boots" class="ctab ${t === 'boots' ? 'on' : ''}" data-tip="${STR.icons.boots}" onclick="Screens.shop('boots')">👟</button>
+        ${G.player.shopTrip ? `<span class="trip" data-tip="${STR.icons.shopping}">🎽🛍</span>` : ''}
+      </div>
+      <div class="cbody">${t === 'cans' ? Screens.shopCans() : Screens.shopBoots()}</div>
+      <button class="icon-btn back" onclick="Screens.hub()">◄</button>`, 'shop_' + t);
+  },
+  shopCans() {
+    const p = G.player;
+    return `<div class="cans">${Object.keys(CANS).map(k => `
+      <div class="can-card" id="can-${k}" data-tip="${STR.cans[k]}">
+        ${Screens.canSvg(k)}
+        <div class="can-eff">${Screens.canEffect(k)}</div>
+        <div class="can-stock">×${p.cans[k]}</div>
+        <div class="can-price">🪙 ${Economy.canPrice(G, k)}</div>
+        <div class="row-center"><button class="btn-sm" onclick="Screens.buyCan('${k}',1)">+1</button><button class="btn-sm" onclick="Screens.buyCan('${k}',5)">+5</button></div>
+      </div>`).join('')}</div>`;
+  },
+  buyCan(k, n) {
+    const cost = Economy.canPrice(G, k) * n, ok = Economy.buyCan(G, k, n);
+    Screens.shop('cans'); Screens.buyFx(ok, '#can-' + k, cost);
+  },
+  bootCard(b) {
+    const p = G.player, own = p.boots.find(x => x.id === b.id), eq = p.bootEq === b.id;
+    const color = b.color || p.look.boot;
+    const bonus = Object.entries(b.bonus).map(([k, v]) => `<span>${Drills.icons[k]}+${v}</span>`).join('') || '<span class="dim">·</span>';
+    return `<div class="boot-card ${eq ? 'eq' : ''} tier${b.tier}" id="boot-${b.id}">
+      <div class="boot-top"><span class="boot-sw" style="background:${color}">👟</span><span class="gold">${TIER_STARS(b.tier)}</span></div>
+      <div class="boot-bonus">${bonus}</div>
+      <div class="boot-feat">${b.f.map(f => `<span data-tip="${STR.feat[f]}">${FEAT_ICON[f]}</span>`).join('')}</div>
+      ${own ? `<div class="boot-dur" data-tip="${STR.icons.durability}">⏳${UI.bar(own.dur, b.dur, '#80cbc4')}</div>` : `<div class="boot-dur" data-tip="${STR.icons.durability}">⏳ ${b.dur}</div>`}
+      <div class="boot-btns">
+        ${b.price ? `<button class="btn-sm" data-tip="${STR.icons.test}" onclick="Screens.testBoot('${b.id}')">▶</button>` : ''}
+        ${own ? (eq ? '<span class="eq-mark">✔</span>' : `<button class="btn-sm" data-tip="${STR.icons.equip}" onclick="Boots.equip(G,'${b.id}');Save.write(G);Screens.shop('boots')">👟✔</button>`)
+          + (own.dur < b.dur ? `<button class="btn-sm" data-tip="${STR.icons.repair}" onclick="Screens.repairBoot('${b.id}')">🔧${Boots.repairCost(G, b.id)}</button>` : '')
+          : `<button class="btn-sm buy ${p.money >= b.price ? '' : 'off'}" data-tip="${STR.icons.buy}" onclick="Screens.buyBoot('${b.id}')">🪙${b.price}</button>`}
+      </div></div>`;
+  },
+  shopBoots() {
+    const list = BOOTS.filter(b => b.price > 0 || Boots.owns(G, b.id));
+    return `<div class="boots-grid" id="tscroll">${list.map(Screens.bootCard).join('')}</div>`;
+  },
+  buyBoot(id) { const d = Boots.def(id), ok = Boots.buy(G, id); Screens.shop('boots'); Screens.buyFx(ok, '#boot-' + id, d.price); },
+  repairBoot(id) { const c = Boots.repairCost(G, id), ok = Boots.repair(G, id); Screens.shop('boots'); Screens.buyFx(ok, '#boot-' + id, c); },
+  // testar: um chute de prática com a chuteira, sem custo
+  testBoot(id) {
+    G.player.trialBoot = id;
+    const host = UI.show('<div class="mg-host" id="mg-host"></div>', 'minigame').querySelector('#mg-host');
+    UI.stage()._screen._stop = () => { host._stop && host._stop(); G.player.trialBoot = null; };
+    Drills.run(host, Boots.has(G, 'swerve') ? 'freekick' : 'power', G, { practice: true }, () => { G.player.trialBoot = null; Screens.shop('boots'); });
+  },
+
+  // ================= VIDA =================
+  lifeTab: 'items',
+  life(tab) {
+    if (tab) Screens.lifeTab = tab;
+    const t = Screens.lifeTab, ls = Life.lifestyle(G);
+    const tabs = [['items', '💍'], ['homes', '🏠'], ['vehicles', '🚗'], ['sponsors', '💼'], ['staff', '👔']];
+    UI.show(`
+      ${Screens.topBar()}
+      <div class="ctabs short">${tabs.map(([k, i]) => `<button id="lf-${k}" class="ctab ${t === k ? 'on' : ''}" data-tip="${STR.icons[k]}" onclick="Screens.life('${k}')">${i}</button>`).join('')}
+        <div id="lf-style" class="life-bar" data-tip="${STR.icons.lifestyle}">✨ ${UI.bar(ls, 100, '#ce93d8', 'life-bar')}<b>${ls}%</b></div></div>
+      <div class="cbody">${t === 'sponsors' ? Screens.lifeSponsors() : t === 'staff' ? Screens.lifeStaff() : Screens.lifeGoods(t)}</div>
+      <button class="icon-btn back" onclick="Screens.hub()">◄</button>`, 'life_' + t);
+  },
+  lifeGoods(cat) {
+    const p = G.player;
+    return `<div class="goods" id="tscroll">${LIFE[cat].map(d => {
+      const o = p.owned[d.id];
+      return `<div class="good ${o ? 'own' : ''} ${o && o.cond === 0 ? 'broken' : ''}" id="gd-${d.id}">
+        <span class="good-ic">${d.icon}</span>
+        <div class="good-fx"><span data-tip="${STR.icons.lifestyle}">✨+${d.lp}</span>${d.rec ? `<span data-tip="${STR.icons.recovery}">⚡+${d.rec}</span>` : ''}${d.unlock ? '<span>🔓🐎</span>' : ''}</div>
+        ${o ? (d.wear ? `<div class="good-cond" data-tip="${STR.icons.durability}">${UI.bar(o.cond, 100, o.cond < 30 ? '#ff5252' : '#80cbc4')}</div>` : '<div class="good-cond">♾</div>') : ''}
+        ${o ? (o.cond < 100 && d.wear ? `<button class="btn-sm" data-tip="${STR.icons.repair}" onclick="Screens.repairGood('${d.id}')">🔧${Life.repairCost(G, d.id)}</button>` : '<span class="eq-mark">✔</span>')
+          : `<button class="btn-sm buy ${p.money >= d.price ? '' : 'off'}" data-tip="${STR.icons.buy}" onclick="Screens.buyGood('${d.id}')">🪙${Util.fmt(d.price)}</button>`}
+      </div>`;
+    }).join('')}</div>`;
+  },
+  buyGood(id) { const d = Life.def(id), l0 = Life.lifestyle(G), ok = Life.buy(G, id); Screens.life(); Screens.buyFx(ok, '#gd-' + id, d.price); if (ok) UI.animateBar('#life-bar', l0, Life.lifestyle(G), 100); },
+  repairGood(id) { const c = Life.repairCost(G, id), l0 = Life.lifestyle(G), ok = Life.repair(G, id); Screens.life(); Screens.buyFx(ok, '#gd-' + id, c); if (ok) UI.animateBar('#life-bar', l0, Life.lifestyle(G), 100); },
+  lifeSponsors() {
+    const p = G.player, active = new Set(p.sponsors.map(s => s.id));
+    const need = (s) => [['⭐', p.star, s.need.star], ['✨', Life.lifestyle(G), s.need.life], ['📣', Math.round(p.rel.fans), s.need.fans]]
+      .map(([i, v, n]) => `<span class="${v >= n ? 'okc' : 'noc'}">${i}${n}</span>`).join('');
+    return `<div class="goods" id="tscroll">${SPONSORS.map(s => {
+      const a = p.sponsors.find(x => x.id === s.id);
+      return `<div class="good spons ${a ? 'own' : ''}"><span class="good-ic">${s.icon}</span>
+        <div class="good-fx"><span>🪙${s.pay}/👕</span><span>⏳${a ? a.left : s.dur}</span></div>
+        <div class="need">${a ? `<span class="eq-mark">✔</span>` : need(s)}</div></div>`;
+    }).join('')}</div>
+    <div class="spons-rel" data-tip="${STR.icons.spons}">💲 ${UI.bar(p.rel.spons, 100, REL.spons.color)}<b>${Math.round(p.rel.spons)}%</b></div>`;
+  },
+  lifeStaff() {
+    const p = G.player;
+    const card = (type, d) => {
+      const cur = p.staff[type], hired = cur && cur.lvl === d.lvl;
+      const fx = type === 'agent' ? `<span>💵+${Math.round(d.pct * 100)}%</span><span>✍×${d.signing}</span><span>❗</span>` : `<span>🏃⚡−${Math.round(d.trainCut * 100)}%</span><span>⚡+${d.rec}</span>`;
+      return `<div class="good staff ${hired ? 'own' : ''}" id="st-${type}-${d.lvl}"><span class="good-ic">${type === 'agent' ? '🕴' : '🏋'}</span><span class="gold">${'★'.repeat(d.lvl)}</span>
+        <div class="good-fx">${fx}</div><div class="good-fx"><span>⏳${hired ? cur.left : d.dur}</span></div>
+        ${hired ? '<span class="eq-mark">✔</span>' : `<button class="btn-sm buy ${p.money >= d.price ? '' : 'off'}" data-tip="${STR.icons.hire}" onclick="Screens.hire('${type}',${d.lvl})">🪙${Util.fmt(d.price)}</button>`}</div>`;
+    };
+    return `<div class="staff-rows"><div class="staff-row" data-tip="${STR.icons.agent}">${STAFF.agent.map(d => card('agent', d)).join('')}</div>
+      <div class="staff-row" data-tip="${STR.icons.trainer}">${STAFF.trainer.map(d => card('trainer', d)).join('')}</div></div>`;
+  },
+  hire(type, lvl) {
+    const d = STAFF[type][lvl - 1], go = () => { const ok = Staff.hire(G, type, lvl); Screens.life('staff'); Screens.buyFx(ok, `#st-${type}-${lvl}`, d.price); };
+    if (G.player.staff[type]) UI.confirm(type === 'agent' ? '🕴🔁' : '🏋🔁', go); else go();
+  },
+
+  // ================= LATAS: beber =================
+  drinkMenu(after) {
+    const p = G.player;
+    Screens._afterDrink = after;
+    UI.popup(`<div class="drink-row">${Object.keys(CANS).map(k => `<button class="drink ${p.cans[k] ? '' : 'off'}" data-tip="${STR.cans[k]}" onclick="Screens.drink('${k}')">${Screens.canSvg(k, 48)}<b>×${p.cans[k]}</b><small>${Screens.canEffect(k)}</small></button>`).join('')}</div>
+      <div class="row-center"><button class="btn-round" onclick="UI.closePopup()">✖</button><button class="btn-round main" onclick="UI.closePopup();Screens.shop('cans')">🛒</button></div>`);
+  },
+  drink(k, skill) {
+    const p = G.player;
+    if (!p.cans[k]) return;
+    if (k === 'skill' && !skill) {
+      UI.popup(`<div class="pop-icon">🧠+1</div><div class="drink-row">${SKILLS.map(s => `<button class="drink" data-tip="${STR.icons[s]}" onclick="Screens.drink('skill','${s}')"><span style="font-size:40px">${Drills.icons[s]}</span><b>${p.skills[s]}</b></button>`).join('')}</div>`);
+      return;
+    }
+    const e0 = p.energy, out = Economy.drink(G, k, skill);
+    Save.write(G); UI.closePopup(); Sound.play('good');
+    const after = Screens._afterDrink; Screens._afterDrink = null;
+    if (after) after(e0, out); else { Screens.hub(); UI.animateBar('#energy-bar', e0, p.energy, 100); }
+  },
+
+  // ================= EVENTOS PÓS-JOGO: patrocínio e parceira(o) =================
+  postEvents(done) {
+    const s = G.lastMatch, queue = [];
+    if (s && s.bootBroke) queue.push(() => Screens.evPopup('👟💥', done2));
+    if (s && s.spons && s.spons.lost) queue.push(() => Screens.evPopup(Sponsors.def(s.spons.lost).icon + '💔', done2));
+    if (s && s.staffEnded && s.staffEnded.length) queue.push(() => Screens.evPopup(s.staffEnded.map(t => t === 'agent' ? '🕴' : '🏋').join('') + '👋', done2));
+    if (s && s.lifeBroke && s.lifeBroke.length) queue.push(() => Screens.evPopup(s.lifeBroke.map(id => Life.def(id).icon).join('') + '🔧', done2));
+    const offer = Sponsors.maybeOffer(G);
+    if (offer) queue.push(() => {
+      UI.popup(`<div class="pop-icon">${offer.icon}</div><div class="spons-name">${Util.esc(offer.name)}</div>
+        <div class="row-center">🪙 ${offer.pay}/👕 · ⏳ ${offer.dur}</div>
+        <div class="row-center"><button class="btn-round" onclick="UI.closePopup();Screens._evNext()">✖</button>
+        <button class="btn-round main" onclick="Sponsors.accept(G,'${offer.id}');Save.write(G);UI.closePopup();Sound.play('coin');Screens._evNext()">✔</button></div>`, { locked: true });
+    });
+    if (Partner.maybeEvent(G)) queue.push(() => {
+      UI.popup(`<div class="pop-icon">💑</div><div class="row-center big">${G.player.gender === 'm' ? '👩' : '👨'}❤</div>
+        <div class="row-center"><button class="btn-round" onclick="UI.closePopup();Screens._evNext()">✖</button>
+        <button class="btn-round main" onclick="Partner.accept(G);Save.write(G);UI.closePopup();Sound.play('star');Screens._evNext()">✔</button></div>`, { locked: true });
+    });
+    let i = 0;
+    function done2() { Screens._evNext(); }
+    Screens._evNext = () => { if (i < queue.length) queue[i++](); else { Save.write(G); done && done(); } };
+    Screens._evNext();
+  },
+  evPopup(icon, next) { UI.popup(`<div class="pop-icon">${icon}</div><button class="btn-main" onclick="UI.closePopup();Screens._evNext()">✔</button>`, { locked: true }); void next; },
 });
 
 // Inicialização: palco, tela cheia no primeiro toque, menu.

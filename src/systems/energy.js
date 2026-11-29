@@ -1,6 +1,6 @@
 // Energia: custos, dreno na partida e recuperação.
 var Energy = {
-  trainCost(g) { return BALANCE.energy.trainCost; },
+  trainCost(g) { return Math.round(BALANCE.energy.trainCost * (1 - Staff.trainCut(g))); },
   canTrain(g) { return g.player.energy >= Energy.trainCost(g); },
   spend(g, amount) {
     const before = g.player.energy;
@@ -16,7 +16,8 @@ var Energy = {
   momentCost(g) {
     return BALANCE.energy.momentCost * Util.skillMap(Skills.effective(g, 'pace'), BALANCE.skills.map.paceDrain);
   },
-  recoveryAmount(g) { return BALANCE.energy.baseRecovery; },
+  // recuperação pós-jogo: base + imóveis + preparador
+  recoveryAmount(g) { return BALANCE.energy.baseRecovery + Life.recoveryBonus(g) + Staff.recBonus(g); },
   recover(g) {
     const before = g.player.energy;
     g.player.energy = Util.clamp(before + Energy.recoveryAmount(g), 0, 100);

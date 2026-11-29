@@ -4,8 +4,8 @@ var Rel = {
   // felicidade = média ponderada das relações + estilo de vida
   happiness(g) {
     const H = BALANCE.relationships.happiness, r = g.player.rel;
-    const rel = Rel.KEYS.reduce((s, k) => s + r[k] * H[k], 0);
-    const life = g.player.lifestyle ?? H.lifestyleStart;
+    const rel = Rel.KEYS.reduce((s, k) => s + (k === 'love' && !g.player.partner ? 50 : r[k]) * H[k], 0);
+    const life = typeof Life !== 'undefined' ? Life.lifestyle(g) : H.lifestyleStart;
     return Math.round(rel * (1 - H.lifestyleWeight) + life * H.lifestyleWeight);
   },
   set(g, k, v) { const b = g.player.rel[k]; g.player.rel[k] = Util.clamp(v, 0, 100); return g.player.rel[k] - b; },
@@ -16,7 +16,7 @@ var Rel = {
     const R = BALANCE.relationships, out = {};
     if (!R.decayEnabled) return out;
     const att = g.player.attention || {};
-    Rel.KEYS.forEach(k => { if (!att[k]) out[k] = Rel.add(g, k, -R.decayPerMatch); });
+    Rel.KEYS.forEach(k => { if (!att[k] && (k !== 'love' || g.player.partner)) out[k] = Rel.add(g, k, -R.decayPerMatch); });
     g.player.attention = {};
     return out;
   },

@@ -77,12 +77,12 @@ test('mata-mata: empate decidido nos pênaltis', () => {
 
 test('relações: decaem sem atenção; social com 2 pares dá +8', () => {
   const G = load(); const g = newGame(G);
-  const love0 = g.player.rel.love, team0 = g.player.rel.team;
+  const love0 = g.player.rel.spons, team0 = g.player.rel.team;
   G.Social.apply(g, 'team', 2);
   assert.strictEqual(g.player.rel.team, team0 + 8);
   G.Rel.decay(g);
   assert.strictEqual(g.player.rel.team, team0 + 8, 'quem recebeu atenção não cai');
-  assert.strictEqual(g.player.rel.love, love0 - 1.5);
+  assert.strictEqual(g.player.rel.spons, love0 - 1.5);
   assert.strictEqual(G.Social.gainFor(1), 4); assert.strictEqual(G.Social.gainFor(0), 1);
 });
 
@@ -181,7 +181,8 @@ test('save v1 é migrado para v2', () => {
   v1.player.clubId = 5;
   delete v1.player.rel.love; delete v1.player.rel.spons; delete v1.player.offers;
   const m = G.Save.migrate(v1);
-  assert.strictEqual(m.saveVersion, 2);
+  assert.strictEqual(m.saveVersion, G.SAVE_VERSION);
+  assert.ok(m.player.cans && m.player.boots.length === 1, 'campos da fase 3 criados');
   assert.ok(m.world.countries.BR);
   assert.strictEqual(m.world.clubs[m.player.clubId].tier, 3);
   assert.strictEqual(m.world.season, 3);

@@ -2,7 +2,7 @@
 // Você controla só o seu jogador; companheiros e adversários são robôs.
 var Moments = {
   run(host, type, g, ctxInfo, onDone) {
-    const pr = Skills.params(g), look = g.player.look;
+    const pr = Skills.params(g), look = { ...g.player.look, boot: Boots.color(g) };
     if (ctxInfo.boos) pr.shake *= BALANCE.relationships.boosShake;   // vaias da torcida em casa
     const q = Util.clamp(ctxInfo.oppStrength / 100, 0.15, 0.95);   // dificuldade vem da força do adversário
     const myColors = ctxInfo.myColors, oppColors = ctxInfo.oppColors;
@@ -56,14 +56,17 @@ var Moments = {
       if (done) return;
       const p = MG.pointer(cv, e); cv.setPointerCapture(e.pointerId);
       if (S.pace) { input.down = true; input.target = MG.toWorld(S.cam, p.sx, p.sy); return; }
+      if (!S.pace && S.kicked && S.ball.moving && pr.swerve) { S.sw = p.sx; return; }   // chuteira com curva: desliza o dedo com a bola no ar
       kc.down(p, MG.toScreen(S.cam, S.ball.x, S.ball.y));
     });
     cv.addEventListener('pointermove', (e) => {
       const p = MG.pointer(cv, e);
       if (S.pace) { if (input.down) input.target = MG.toWorld(S.cam, p.sx, p.sy); return; }
+      if (S.sw != null) { const B = BALANCE.boots; S.ball.spin = Util.clamp(S.ball.spin + (p.sx - S.sw) * B.swervePerPx, -B.swerveMax, B.swerveMax); S.sw = p.sx; return; }
+
       kc.move(p);
     });
-    const up = () => { input.down = false; kc && kc.up(); };
+    const up = () => { input.down = false; if (S) S.sw = null; kc && kc.up(); };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 
     // ---------- física ----------

@@ -165,6 +165,10 @@ var Match = {
     if (motm) p.stats.motm++;
     p.contract.matchesLeft = Math.max(0, p.contract.matchesLeft - 1);
     const skillDecay = Skills.tickDecay(g);
+    const bootBroke = Boots.wear(g);
+    const lifeBroke = Life.wear(g);
+    const spons = Sponsors.tick(g);
+    const staffEnded = Staff.tick(g);
     const captain = Rel.updateCaptain(g);
     const adv = Career.advance(g);
     const requested = Transfers.tick(g);
@@ -172,7 +176,7 @@ var Match = {
     const summary = {
       score: m.score.slice(), mySide: m.mySide, fixture: m.fixture, result, rating, motm,
       perf: m.perf, passes, deltas: relOut, relDecay: decayed, xp, levels, starBefore, starAfter: p.star, pay, decayed: skillDecay,
-      season: adv.season, window: adv.window + requested, skipped: adv.skipped, captain,
+      season: adv.season, window: adv.window + requested, skipped: adv.skipped, captain, bootBroke, lifeBroke, spons, staffEnded,
       competition: m.competition, ko: m.ko, pens: !!fx.pens, advanced,
       reserve: m.reserve, subbedOff: m.subbedOff,
     };

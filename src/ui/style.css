@@ -381,3 +381,55 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hl-stop { left: auto; right: 60px; bottom: 24px; transform: none; }
 .offer-card { width: 330px; }
 .offer-card .contract-card { gap: 6px; padding: 8px 10px; }
+
+/* ===== Fase 3 ===== */
+.ctabs.short { right: 70px; }
+.ctabs.short .ctab { flex: none; width: 96px; }
+.trip { font-size: 28px; margin-left: 10px; align-self: center; }
+.life-bar { flex: 1; display: flex; align-items: center; gap: 8px; font-size: 22px; margin-left: 12px; }
+.can-btn { position: absolute; right: 18px; bottom: 18px; display: flex; align-items: center; gap: 4px; border: 2px solid var(--line); background: var(--card); border-radius: 16px; padding: 4px 10px; font-size: 18px; }
+.can-btn.small { position: static; padding: 2px 8px; }
+.popup .can-btn { position: static; }
+.match-card { position: relative; }
+.cans { display: flex; gap: 14px; height: 100%; }
+.can-card { flex: 1; background: linear-gradient(170deg, var(--card2), var(--card)); border: 2px solid var(--line); border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: space-around; padding: 10px; }
+.can-eff { font-size: 16px; text-align: center; min-height: 40px; }
+.can-stock { font-size: 24px; font-weight: 900; }
+.can-price { font-size: 20px; color: var(--money); font-weight: 800; }
+.btn-sm { min-width: 54px; height: 44px; border-radius: 12px; border: 2px solid var(--line); background: var(--card2); font-size: 17px; padding: 0 8px; }
+.btn-sm.buy { border-color: var(--main); }
+.btn-sm.off { opacity: .45; }
+.eq-mark { font-size: 26px; color: var(--main); }
+.boots-grid { height: 100%; overflow-y: auto; touch-action: pan-y; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; align-content: start; }
+.boot-card { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 8px; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.boot-card.eq { border-color: var(--main); }
+.boot-card.tier2 { background: linear-gradient(170deg, #2a1f3d, var(--card)); }
+.boot-card.tier3 { background: linear-gradient(170deg, #3d3410, var(--card)); }
+.boot-top { display: flex; align-items: center; gap: 8px; }
+.boot-sw { width: 50px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; border: 2px solid #fff5; }
+.boot-bonus { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; font-size: 14px; min-height: 22px; }
+.boot-feat { min-height: 22px; font-size: 18px; display: flex; gap: 4px; }
+.boot-dur { width: 100%; display: flex; align-items: center; gap: 4px; font-size: 14px; justify-content: center; }
+.boot-btns { display: flex; gap: 4px; align-items: center; }
+.boot-btns .btn-sm { min-width: 44px; height: 38px; font-size: 15px; }
+.goods { height: 100%; overflow-y: auto; touch-action: pan-y; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; align-content: start; }
+.good { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.good.own { border-color: var(--main); }
+.good.broken { border-color: var(--danger); }
+.good-ic { font-size: 44px; }
+.good-fx { display: flex; gap: 6px; font-size: 15px; flex-wrap: wrap; justify-content: center; }
+.good-cond { width: 100%; }
+.need { display: flex; gap: 6px; font-size: 14px; }
+.spons-rel { position: absolute; left: 90px; right: 90px; bottom: -62px; display: flex; align-items: center; gap: 8px; font-size: 22px; }
+.staff-rows { display: flex; flex-direction: column; gap: 14px; height: 100%; }
+.staff-row { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.good.staff { justify-content: space-around; }
+.drink-row { display: flex; gap: 12px; }
+.drink { width: 130px; border: 2px solid var(--line); background: var(--card2); border-radius: 16px; display: flex; flex-direction: column; align-items: center; padding: 8px; gap: 4px; }
+.drink.off { opacity: .4; }
+.drink small { font-size: 12px; text-align: center; }
+.spons-name { font-size: 26px; font-weight: 800; }
+.person { cursor: pointer; }
+.trip-btn { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border-radius: 12px; border: 2px solid var(--gold); background: #3a3210; font-size: 22px; }
+.pf-partner { display: flex; align-items: center; gap: 10px; font-size: 26px; }
+.locked-rel { opacity: .45; }

@@ -9,14 +9,26 @@ Object.assign(Screens, {
     UI.show(`
       ${Screens.topBar()}
       <div class="social">
-        ${Rel.KEYS.map(k => `<button class="person ${focus === k ? 'focus' : ''} ${can ? '' : 'off'}" id="so-${k}" data-tip="${STR.icons[k]}" onclick="Screens.memory('${k}')">
-          <span class="person-face" style="border-color:${REL[k].color}">${REL[k].face}</span>
-          ${UI.vbar(p.rel[k], REL[k].color, 'sob-' + k, REL[k].icon, STR.icons[k])}
+        ${Rel.KEYS.map(k => {
+          const locked = k === 'love' && !p.partner;   // namorada(o) surge como acontecimento
+          return `<div class="person ${focus === k ? 'focus' : ''} ${can && !locked ? '' : 'off'}" id="so-${k}" data-tip="${STR.icons[k]}" onclick="${locked ? `UI.toast('💑🔒','${STR.icons.partnerLocked}')` : `Screens.memory('${k}')`}">
+          <span class="person-face" style="border-color:${REL[k].color}">${locked ? '🔒' : REL[k].face}</span>
+          ${UI.vbar(locked ? 0 : p.rel[k], REL[k].color, 'sob-' + k, REL[k].icon, STR.icons[k])}
           <span class="tc-cost ${can ? '' : 'low'}">⚡${cost}</span>
-        </button>`).join('')}
+          ${k === 'team' ? `<button class="trip-btn" id="so-trip" data-tip="${STR.icons.shopping}" onclick="event.stopPropagation();Screens.shopTrip()">🛍</button>` : ''}
+        </div>`;
+        }).join('')}
       </div>
       <div class="social-foot"><span class="happy" data-tip="${STR.icons.happiness}">😊 ${UI.bar(Rel.happiness(G), 100, '#f48fb1')}<b>${Rel.happiness(G)}%</b></span></div>
       <button class="icon-btn back" onclick="Screens.hub()">◄</button>`, 'social');
+  },
+
+  // variante "compras com o time": abre a loja; comprar ou reparar algo conta como sucesso com o time
+  shopTrip() {
+    const p = G.player, S = BALANCE.social;
+    if (p.energy < S.cost) { UI.toast('⚡', STR.icons.energy); return; }
+    Energy.spend(G, S.cost); p.shopTrip = true; Save.write(G);
+    Screens.shop('boots');
   },
 
   // minigame da memória: 4×4, ícones aparecem ~2 s, viram, são embaralhados; ache 2 pares em 2 tentativas

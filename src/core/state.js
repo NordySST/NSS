@@ -1,5 +1,5 @@
 // Estado único e serializável do jogo (GameState). Nada de estado escondido na interface.
-var SAVE_VERSION = 2;
+var SAVE_VERSION = 3;
 var SKILLS = ['pace', 'power', 'technique', 'vision', 'freekick'];
 
 var State = {
@@ -24,7 +24,8 @@ var State = {
         rel: { ...B.rel },
         contract: { wage: B.wage, goalBonus: B.goalBonus, assistBonus: B.assistBonus, matchesLeft: B.contractMatches, star: B.starRating },
         attention: {}, captain: false, captainStreak: 0, offers: [], transferRequest: null, trophies: [],
-        clubHistory: [], lifestyle: BALANCE.relationships.happiness.lifestyleStart,
+        clubHistory: [],
+        ...State.economyFields(opts.look),
         stats: { apps: 0, goals: 0, assists: 0, passes: 0, motm: 0, titles: 0, intl: 0 },
         season: { apps: 0, goals: 0, assists: 0, passes: 0, ratings: [] },
         scheme: 'bal', effort: 2, playedInARow: 0,
@@ -41,6 +42,14 @@ var State = {
   startClub(world, country) {
     const divs = world.countries[country].divisions, lowest = divs[divs.length - 1];
     return RNG.pick(lowest.teams.slice().sort((a, b) => world.clubs[a].strength - world.clubs[b].strength).slice(0, 8));
+  },
+  // campos da Fase 3 (também usados na migração do save)
+  economyFields(look) {
+    return {
+      cans: { classic: 0, skill: 0, social: 0, bolt: 0 },
+      boots: [{ id: 'b0', dur: BOOTS[0].dur }], bootEq: 'b0',
+      owned: {}, sponsors: [], staff: { agent: null, trainer: null }, partner: null,
+    };
   },
   club(g, id) { return g.world.clubs[id ?? g.player.clubId]; },
   division(g) { return League.division(g.world, g.player.clubId); },
